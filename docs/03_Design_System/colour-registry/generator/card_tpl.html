@@ -1,0 +1,160 @@
+<!-- @dsCard group="Foundations" height=820 subtitle="Master Colour Registry v1.1.0 · Fresh Coral approved 2026-12-14" -->
+<div id="cr" class="cr">
+<style>
+.cr{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#171717;font-size:13px;line-height:1.45;background:#fff}
+.cr *{box-sizing:border-box}
+.cr button{font:inherit;color:inherit;cursor:pointer}
+.cr-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:0 0 10px;border-bottom:1px solid #E5E5E5}
+.cr-tabs,.cr-seg{display:flex;gap:2px;background:#F5F5F5;border-radius:8px;padding:2px}
+.cr-tabs button,.cr-seg button{border:0;background:transparent;padding:5px 10px;border-radius:6px;font-size:12px;color:#525252}
+.cr-tabs button[aria-pressed=true],.cr-seg button[aria-pressed=true]{background:#fff;color:#171717;font-weight:600;box-shadow:0 0 0 1px #D4D4D4}
+.cr-main{display:flex;gap:16px;padding-top:12px;min-height:680px}
+.cr-list{flex:1 1 420px;min-width:0}
+.cr-detail{flex:0 0 300px;overflow-x:hidden;overflow-wrap:anywhere;border-inline-start:1px solid #E5E5E5;padding-inline-start:16px;max-height:700px;overflow:auto}
+.cr-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.cr-filters input{flex:1 1 180px;height:32px;border:1px solid #737373;border-radius:8px;padding:0 10px;font:inherit}
+.cr-filters input:focus-visible,.cr button:focus-visible{outline:2px solid #171717;outline-offset:2px}
+.cr-chip{border:1px solid #D4D4D4;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px}
+.cr-chip[aria-pressed=true]{background:#171717;color:#fff;border-color:#171717}
+.cr-rows{max-height:600px;overflow:auto;border-top:1px solid #E5E5E5}
+.cr-row{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1px solid #EEEEEE;background:#fff;padding:6px 4px}
+.cr-row:hover{background:#FAFAFA}.cr-row[aria-current=true]{background:#F5F5F5}
+.cr-sw{width:28px;height:28px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cr-sw.none{background:repeating-linear-gradient(45deg,#fff 0 4px,#EEEEEE 4px 8px)}
+.cr-n{font-size:12px}
+.cr-sub{color:#525252;font-size:12px}
+.cr-hex{font-size:12px;color:#404040}
+.cr-b{font-size:12px;border-radius:4px;padding:1px 6px;border:1px solid #D4D4D4;white-space:nowrap;color:#404040}
+.cr-b.approved{border-color:#171717;color:#171717;font-weight:600}
+.cr-b.deprecated{text-decoration:line-through;color:#737373}
+.cr-b.unresolved,.cr-b.not-defined{border-style:dashed;color:#525252}
+.cr h4{font-size:12px;font-weight:600;margin:14px 0 4px;color:#404040;text-transform:uppercase;letter-spacing:.04em}
+.cr-big{height:84px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);margin-bottom:8px}
+.cr-kv{display:grid;grid-template-columns:52px 1fr auto;gap:4px 8px;align-items:center}
+.cr-copy{border:1px solid #D4D4D4;background:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
+.cr-t{width:100%;border-collapse:collapse;font-size:12px}
+.cr-t th{text-align:start;font-weight:600;color:#525252;border-bottom:1px solid #D4D4D4;padding:5px 6px;position:sticky;top:0;background:#fff}
+.cr-t td{border-bottom:1px solid #EEEEEE;padding:5px 6px;vertical-align:middle}
+.cr-aa{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cr-fail{color:#C53B3B;font-weight:600}
+.cr-scale{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.cr-step{border-radius:6px;height:72px;display:flex;flex-direction:column;justify-content:flex-end;padding:4px;font-size:12px;}
+.cr-step.unused{opacity:.45}
+.cr-demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.cr-btn{height:40px;padding:0 16px;border-radius:8px;border:0;font-weight:600}
+.cr-dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr-card{border:1px solid #E5E5E5;border-radius:10px;padding:10px}
+.cr-ok{font-weight:600;font-size:12px;margin-bottom:6px}
+.cr-note{color:#525252;font-size:12px;margin:8px 0 0}
+</style>
+<div class="cr-top"><div class="cr-tabs" role="group" aria-label="View" id="cr-tabs"></div><div class="cr-seg" role="group" aria-label="Palette" id="cr-pal"></div></div>
+<div id="cr-body"></div>
+<p class="cr-note">Fresh Coral was approved by Tina on 2026-12-14 and is active. Constitution v1.0 shows the superseded Ch02 values for reference. Registry v1.1.0 · files in design-center/colour-registry/.</p>
+</div>
+<script>
+(function(){
+var D=__DATA__;
+var root=document.getElementById('cr');
+var st={tab:'inv',pal:'p',q:'',fam:'All',stat:'all',sel:null,cset:'fresh-coral',cdef:false};
+var PH={};D.P.forEach(function(p){PH[p.n]=p});
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sw(h,big){return h&&h.charAt(0)==='#'||h&&h.indexOf('rgba')===0?'<span class="'+(big?'cr-big':'cr-sw')+'" style="display:block;background:'+h+'"></span>':'<span class="'+(big?'cr-big':'cr-sw')+' none" style="display:block"></span>'}
+function badge(s){return '<span class="cr-b '+esc(String(s).replace(' ','-'))+'">'+esc(s)+'</span>'}
+function sv(n){var s=D.S.filter(function(x){return x.n===n})[0];return s}
+function hexOf(n){var s=sv(n);return s?(st.pal==='a'?s.ah:s.ph):null}
+function copy(t,btn){function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+var TABS=[['inv','Inventory'],['sem','Semantic map'],['scale','Tonal scale'],['ct','Contrast'],['use','Usage and demos']];
+function tabs(){document.getElementById('cr-tabs').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" aria-pressed="'+(st.tab===t[0])+'">'+t[1]+'</button>'}).join('');
+ document.getElementById('cr-pal').innerHTML=[['a','Constitution v1.0'],['p','Fresh Coral (approved)']].map(function(t){return '<button data-pal="'+t[0]+'" aria-pressed="'+(st.pal===t[0])+'">'+t[1]+'</button>'}).join('')}
+function primDetail(p){
+ var used=D.S.filter(function(s){return s.a===p.n||s.p===p.n});
+ var kv=[['HEX',p.h],['RGB',p.rgb],['HSL',p.hsl],['OKLCH',p.ok]].map(function(r){return '<span class="cr-sub">'+r[0]+'</span><span class="cr-hex">'+esc(r[1])+'</span><button class="cr-copy" data-copy="'+esc(r[1])+'">Copy</button>'}).join('');
+ return sw(p.h,1)+'<div class="cr-n" style="font-size:14px;font-weight:600">'+esc(p.n)+'</div><div class="cr-sub">'+esc(p.d)+' · '+esc(p.f)+' · '+badge(p.st)+(p.u?'':' '+badge('unused'))+'</div>'+
+ '<h4>Values</h4><div class="cr-kv">'+kv+'</div>'+(p.w?'<div class="cr-sub" style="margin-top:4px">On white: '+p.w.toFixed(2)+':1 '+(p.w>=4.5?'(text)':p.w>=3?'(non-text only)':'(fill only)')+'</div>':'')+
+ '<h4>Purpose</h4><div>'+esc(p.pu)+'</div>'+(p.pr?'<h4>Prohibited</h4><div>'+esc(p.pr)+'</div>':'')+
+ '<h4>Source</h4><div class="cr-sub">'+esc(p.src)+'</div>'+
+ '<h4>Referenced by</h4>'+(used.length?used.map(function(s){return '<div><button class="cr-copy" data-goto="'+s.n+'" style="border:0;padding:0;text-decoration:underline">'+esc(s.n)+'</button> <span class="cr-sub">'+(s.a===p.n?'approved':'')+(s.a===p.n&&s.p===p.n?' + ':'')+(s.p===p.n?'fresh coral':'')+'</span></div>'}).join(''):'<div class="cr-sub">No semantic token. Do not use directly.</div>')+
+ '<h4>Version</h4><div class="cr-sub">1.0.0 · 2026-12-14</div>'}
+function semDetail(s){
+ var rows=D.CT.filter(function(r){return r.t===s.n||r.bn===s.n});
+ var h=st.pal==='a'?s.ah:s.ph;
+ return sw(h,1)+'<div class="cr-n" style="font-size:14px;font-weight:600">'+esc(s.n)+'</div><div class="cr-sub">'+esc(s.c)+(s.al?' · Design Center alias --'+esc(s.al):'')+'</div>'+
+ '<h4>Values</h4><div style="display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center"><span class="cr-sub">v1.0</span><span>'+sw(s.ah)+'</span><span></span><span class="cr-hex">'+esc(s.a||'not defined')+' '+esc(s.ah||'')+' '+badge(s.sa)+'</span><span class="cr-sub">Fresh Coral</span><span>'+sw(s.ph)+'</span><span></span><span class="cr-hex">'+esc(s.p||'not defined')+' '+esc(s.ph||'')+' '+badge(s.sp)+'</span></div>'+
+ (h&&h.charAt(0)==='#'?'<div class="cr-kv" style="margin-top:6px"><span class="cr-sub">HEX</span><span class="cr-hex">'+h+'</span><button class="cr-copy" data-copy="'+h+'">Copy</button><span class="cr-sub">CSS</span><span class="cr-hex">var(--'+s.n.replace(/\./g,'-')+')</span><button class="cr-copy" data-copy="var(--'+s.n.replace(/\./g,'-')+')">Copy</button></div>':'')+
+ '<h4>Purpose</h4><div>'+esc(s.pu)+'</div>'+(s.pr?'<h4>Prohibited</h4><div>'+esc(s.pr)+'</div>':'')+'<h4>Source</h4><div class="cr-sub">'+esc(s.src)+'</div>'+
+ '<h4>Contrast</h4>'+(rows.length?'<table class="cr-t">'+rows.map(function(r){return '<tr><td>'+(r.s==='approved'?'A':'FC')+'</td><td><span class="cr-aa" style="color:'+r.fg+';background:'+r.bg+'">Aa</span></td><td>'+esc(r.bn)+'</td><td class="'+(r.ok===false?'cr-fail':'')+'">'+r.r.toFixed(2)+(r.th?' / '+r.th:'')+'</td></tr>'}).join('')+'</table>':'<div class="cr-sub">No pair measured.</div>')+
+ '<h4>Used by components</h4>'+(s.cons.length?s.cons.map(function(c){return '<div class="cr-sub">'+esc(c)+'</div>'}).join(''):'<div class="cr-sub">No component mapping.</div>')}
+function inv(){
+ var fams=['All','Brand','Warm neutral','Neutral','Semantic','Reference','Experimental'],stats=['all','approved','pending','proposed','experimental','deprecated'];
+ var q=st.q.toLowerCase();
+ var L=D.P.filter(function(p){return (st.fam==='All'||p.f.indexOf(st.fam)===0)&&(st.stat==='all'||p.st===st.stat)&&(!q||(p.n+' '+p.h+' '+p.pu+' '+p.d).toLowerCase().indexOf(q)>=0)});
+ var sel=st.sel&&PH[st.sel]?PH[st.sel]:L[0];
+ return '<div class="cr-main"><div class="cr-list"><div class="cr-filters"><input id="cr-q" type="search" placeholder="Search name, HEX or purpose" value="'+esc(st.q)+'" aria-label="Search colours"></div>'+
+ '<div class="cr-filters">'+fams.map(function(f){return '<button class="cr-chip" data-fam="'+f+'" aria-pressed="'+(st.fam===f)+'">'+f+'</button>'}).join('')+'</div>'+
+ '<div class="cr-filters">'+stats.map(function(f){return '<button class="cr-chip" data-stat="'+f+'" aria-pressed="'+(st.stat===f)+'">'+f+'</button>'}).join('')+' <span class="cr-sub">'+L.length+' of '+D.P.length+'</span></div>'+
+ '<div class="cr-rows">'+L.map(function(p){return '<button class="cr-row" data-sel="'+p.n+'" aria-current="'+(sel&&sel.n===p.n)+'">'+sw(p.h)+'<span><span class="cr-n">'+esc(p.n)+'</span><br><span class="cr-sub">'+esc(p.pu)+'</span></span><span class="cr-hex">'+esc(p.h)+'</span>'+badge(p.st)+'</button>'}).join('')+'</div></div>'+
+ '<div class="cr-detail">'+(sel?primDetail(sel):'<div class="cr-sub">No match.</div>')+'</div></div>'}
+function sem(){
+ var cats=[];D.S.forEach(function(s){if(cats.indexOf(s.c)<0)cats.push(s.c)});
+ var q=st.q.toLowerCase();
+ var sel=st.sel?sv(st.sel):null; if(!sel) sel=D.S[0];
+ return '<div class="cr-main"><div class="cr-list"><div class="cr-filters"><input id="cr-q" type="search" placeholder="Search tokens" value="'+esc(st.q)+'" aria-label="Search tokens"></div><div class="cr-rows" style="max-height:640px"><table class="cr-t"><thead><tr><th>Token</th><th>Approved</th><th>Fresh Coral</th></tr></thead><tbody>'+
+ cats.map(function(c){var L=D.S.filter(function(s){return s.c===c&&(!q||(s.n+' '+s.pu).toLowerCase().indexOf(q)>=0)});if(!L.length)return '';
+  return '<tr><td colspan="3" style="font-weight:600;background:#FAFAFA">'+c+'</td></tr>'+L.map(function(s){return '<tr data-sel="'+s.n+'" style="cursor:pointer'+(sel.n===s.n?';background:#F5F5F5':'')+'"><td><button class="cr-copy" data-sel="'+s.n+'" style="border:0;padding:0;background:none" aria-label="Show '+s.n+'"><span class="cr-n">'+s.n.replace('color.','')+'</span></button></td><td><span style="display:flex;gap:6px;align-items:center">'+sw(s.ah)+'<span class="cr-hex">'+esc(s.ah||s.sa)+'</span></span></td><td><span style="display:flex;gap:6px;align-items:center">'+sw(s.ph)+'<span class="cr-hex">'+esc(s.ph||s.sp)+'</span>'+(s.ph&&s.ph!==s.ah?badge(s.sp):'')+'</span></td></tr>'}).join('')}).join('')+
+ '</tbody></table></div></div><div class="cr-detail">'+semDetail(sel)+'</div></div>'}
+function scale(){
+ var steps=D.P.filter(function(p){return p.f==='Brand · Coral'}).sort(function(a,b){return +a.n.split('-')[1]- +b.n.split('-')[1]});
+ return '<div style="padding-top:12px"><h4>Coral, OKLCH hue 39.8, anchored on 500</h4><div class="cr-scale">'+steps.map(function(p){var dark=p.w>=4.5;return '<button class="cr-step'+(p.u?'':' unused')+'" data-goto-p="'+p.n+'" style="background:'+p.h+';color:'+(dark?'#fff':'#3A1A10')+';border:0;text-align:start"><b>'+p.n.split('-')[1]+'</b>'+p.h+'</button>'}).join('')+'</div>'+
+ '<table class="cr-t" style="margin-top:10px"><thead><tr><th>Step</th><th>HEX</th><th>OKLCH</th><th>On white</th><th>Role</th><th>Status</th></tr></thead><tbody>'+steps.map(function(p){return '<tr><td>'+p.n+'</td><td class="cr-hex">'+p.h+' <button class="cr-copy" data-copy="'+p.h+'">Copy</button></td><td class="cr-hex">'+p.ok+'</td><td>'+p.w.toFixed(2)+':1</td><td>'+esc(p.pu)+'</td><td>'+badge(p.st)+(p.u?'':' '+badge('unused'))+'</td></tr>'}).join('')+'</tbody></table>'+
+ '<h4>Constitution neutrals (approved, Ch02 §3.3)</h4><div class="cr-scale" style="grid-template-columns:repeat(13,1fr)">'+D.P.filter(function(p){return p.f==='Neutral'&&p.h.charAt(0)==='#'}).map(function(p){return '<button class="cr-step" data-goto-p="'+p.n+'" style="background:'+p.h+';color:'+(p.w>=4.5?'#fff':'#171717')+';border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);text-align:start"><b>'+p.n.split('-')[1]+'</b>'+p.h+'</button>'}).join('')+'</div>'+
+ '<h4>Warm neutrals and surfaces (Fresh Coral, pending)</h4><div class="cr-scale" style="grid-template-columns:repeat(12,1fr)">'+D.P.filter(function(p){return p.f==='Warm neutral'||p.f.indexOf('Brand · Warm')===0||p.f==='Brand · Accent'}).map(function(p){return '<button class="cr-step" data-goto-p="'+p.n+'" style="background:'+p.h+';color:'+(p.w>=4.5?'#fff':'#3A1A10')+';border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);text-align:start"><b>'+p.n+'</b>'+p.h+'</button>'}).join('')+'</div></div>'}
+function ctab(){
+ var L=D.CT.filter(function(r){return r.s===st.cset&&(!st.cdef||r.ok===false)});
+ return '<div style="padding-top:12px"><div class="cr-filters">'+[['approved','Constitution v1.0'],['fresh-coral','Fresh Coral']].map(function(x){return '<button class="cr-chip" data-cset="'+x[0]+'" aria-pressed="'+(st.cset===x[0])+'">'+x[1]+'</button>'}).join('')+'<button class="cr-chip" data-cdef="1" aria-pressed="'+st.cdef+'">Failures only</button><span class="cr-sub">'+L.length+' pairs · WCAG 2.2 AA decides; APCA Lc is supplementary</span></div>'+
+ '<div class="cr-rows" style="max-height:440px"><table class="cr-t"><thead><tr><th>Sample</th><th>Token</th><th>Background</th><th>WCAG</th><th>Needs</th><th>Result</th><th>APCA Lc</th></tr></thead><tbody>'+L.map(function(r){return '<tr><td><span class="cr-aa" style="color:'+r.fg+';background:'+r.bg+'">Aa ●</span></td><td class="cr-n">'+esc(r.t.replace('color.',''))+'<br><span class="cr-hex">'+r.fg+'</span></td><td>'+esc(r.bn)+'<br><span class="cr-hex">'+r.bg+'</span></td><td>'+r.r.toFixed(2)+':1</td><td>'+(r.th?r.th+':1':'—')+'</td><td class="'+(r.ok===false?'cr-fail':'')+'">'+(r.ok===null?'n/a':r.ok?'Pass':'Fail'+(r.cl==='prohibited pairing'?' (prohibited pairing)':''))+'</td><td>'+r.ap+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<h4>Colour-vision and grayscale separation (OKLab ΔE, supplementary, not verified with users)</h4><table class="cr-t"><thead><tr><th>Pair</th><th>Normal</th><th>Protan</th><th>Deutan</th><th>Tritan</th><th>Grayscale</th></tr></thead><tbody>'+D.CV.map(function(r){function c(k,a,b){return '<td><span style="display:inline-flex;gap:2px;vertical-align:middle"><span class="cr-sw" style="width:14px;height:14px;background:'+a+'"></span><span class="cr-sw" style="width:14px;height:14px;background:'+b+'"></span></span> <span class="'+(r[k]<0.05?'cr-fail':'')+'">'+r[k].toFixed(3)+'</span></td>'}
+  return '<tr><td>'+esc(r.pair)+'</td>'+c('normal',r.a,r.b)+['protan','deutan','tritan','grayscale'].map(function(k){return c(k,r.sim[k][0],r.sim[k][1])}).join('')+'</tr>'}).join('')+'</tbody></table><p class="cr-note">ΔE below 0.05 (red) means the pair must also differ by icon, label or weight.</p></div>'}
+function use(){
+ var g=function(n){return hexOf(n)||'#fff'};
+ var prim='<button class="cr-btn" style="background:'+g('color.action.primary.bg')+';color:'+g('color.text.on-action')+'">Confirm booking</button>';
+ var sec='<button class="cr-btn" style="background:#fff;color:'+g('color.text.primary')+';box-shadow:inset 0 0 0 1px '+g('color.border.interactive')+'">Change time</button>';
+ var ter='<button class="cr-btn" style="background:'+g('color.action.tertiary.bg')+';color:'+g('color.text.primary')+'">Details</button>';
+ var txt='<button class="cr-btn" style="background:none;color:'+g('color.action.text.fg')+';text-decoration:underline">View policy</button>';
+ var des='<button class="cr-btn" style="background:'+g('color.action.destructive.bg')+';color:#fff">Cancel booking</button>';
+ var dis='<button class="cr-btn" disabled style="background:'+g('color.action.disabled.bg')+';color:'+g('color.action.disabled.fg')+';cursor:not-allowed">Unavailable</button>';
+ var chips=['10:00','10:30','11:00','11:30'].map(function(t,i){return i===1?'<span class="cr-btn" style="display:inline-flex;align-items:center;height:36px;background:'+g('color.selection.bg')+';color:'+g('color.selection.fg')+';box-shadow:inset 0 0 0 1px '+g('color.selection.border')+'">✓ '+t+'</span>':i===3?'<span class="cr-btn" style="display:inline-flex;align-items:center;height:36px;background:'+g('color.surface.inactive')+';color:'+g('color.text.disabled')+';text-decoration:line-through;font-weight:400">'+t+'</span>':'<span class="cr-btn" style="display:inline-flex;align-items:center;height:36px;background:#fff;color:'+g('color.text.primary')+';box-shadow:inset 0 0 0 1px '+g('color.border.interactive')+';font-weight:400">'+t+'</span>'}).join('');
+ var stat=[['color.feedback.success','✓','Confirmed'],['color.feedback.pending','◷','Pending'],['color.feedback.warning','!','Payment due'],['color.feedback.error','✕','Cancelled']].map(function(x){return '<span style="color:'+g(x[0])+';font-weight:600">'+x[1]+' '+x[2]+'</span>'}).join('<span style="color:#D4D4D4"> · </span>');
+ var panel=hexOf('color.surface.brand-panel');
+ var home='<div class="cr-card" style="padding:0;overflow:hidden;width:220px"><div style="background:'+(panel||'#fff')+';padding:14px;border-bottom:1px solid '+g('color.border.divider')+'"><div style="font-weight:600;color:'+g('color.text.primary')+'">Good morning, Sara</div><div style="color:'+g('color.text.secondary')+';font-size:12px">Book your next visit</div></div><div style="padding:10px"><div style="height:34px;border-radius:8px;background:'+g('color.surface.functional')+';color:'+g('color.text.secondary')+';display:flex;align-items:center;padding:0 10px;font-size:12px">Search salons</div><div style="margin-top:10px;font-weight:600;color:'+g('color.text.primary')+'">Lumière Salon</div><div style="font-size:12px;color:'+g('color.text.secondary')+'">Al Olaya · 4.8</div></div><div style="display:flex;justify-content:space-around;border-top:1px solid '+g('color.border.divider')+';padding:8px;font-size:12px"><span style="color:'+g('color.nav.active')+';font-weight:600">Home</span><span style="color:'+g('color.nav.inactive')+'">Search</span><span style="color:'+g('color.nav.inactive')+'">Bookings</span></div></div>';
+ var summary='<div class="cr-card" style="padding:0;overflow:hidden;width:220px"><div style="padding:12px;border-bottom:1px solid '+g('color.border.divider')+';font-weight:600;color:'+g('color.text.primary')+'">Booking summary</div><div style="padding:10px;font-size:12px;color:'+g('color.text.body')+'"><div style="display:flex;justify-content:space-between"><span>Haircut</span><span>180 ر.س</span></div><div style="display:flex;justify-content:space-between;font-weight:600;color:'+g('color.text.primary')+';margin-top:6px"><span>Total</span><span>180 ر.س</span></div></div><div style="padding:10px;border-top:1px solid '+g('color.border.divider')+'"><div style="height:40px;border-radius:8px;background:'+g('color.action.primary.bg')+';color:'+g('color.text.on-action')+';display:flex;align-items:center;justify-content:center;font-weight:600">Confirm booking</div></div></div>';
+ function dd(ok,title,body,why){return '<div class="cr-card"><div class="cr-ok" style="color:'+(ok?'#171717':'#C53B3B')+'">'+(ok?'✓ Correct':'✕ Incorrect')+' · '+title+'</div>'+body+'<div class="cr-sub" style="margin-top:6px">'+why+'</div></div>'}
+ return '<div style="padding-top:12px"><div class="cr-sub">Showing the '+(st.pal==='a'?'superseded constitution v1.0 values':'approved Fresh Coral palette')+'. Switch the palette at the top right. Dimensions follow Ch05 §12; only colour changes.</div>'+
+ '<h4>Actions</h4><div class="cr-demo">'+prim+sec+ter+txt+des+dis+'</div>'+
+ '<h4>Selection (time slots) and status</h4><div class="cr-demo">'+chips+'</div><div class="cr-demo">'+stat+'</div>'+
+ '<h4>Screen examples</h4><div class="cr-demo" style="align-items:flex-start">'+home+summary+'<div class="cr-sub" style="max-width:240px">Only Home and Confirmation may use the brand panel. Every other screen stays on the white canvas. There are no per-screen palettes and at most one filled action per view.</div></div>'+
+ '<h4>Correct and incorrect use</h4><div class="cr-dd">'+
+ dd(1,'Coral fill, brown label','<button class="cr-btn" style="background:#F5835B;color:#3A1A10">Book</button>','#3A1A10 on #F5835B: 6.20:1.')+
+ dd(0,'White on coral','<button class="cr-btn" style="background:#F5835B;color:#fff">Book</button>','2.54:1, fails 4.5:1.')+
+ dd(1,'Text on the brand panel','<div style="background:#F8D9C4;padding:8px;border-radius:8px;color:#3A1A10;font-weight:600">Your booking is confirmed</div>','text.primary on peach-200: 11.77:1.')+
+ dd(0,'Link on the brand panel','<div style="background:#F8D9C4;padding:8px;border-radius:8px;color:#BB4E24;text-decoration:underline">View details</div>','coral-700 on peach-200: 3.72:1, fails.')+
+ dd(1,'Error with icon and text','<div style="color:#C53B3B;font-weight:600">✕ Card declined</div>','The icon and text carry the meaning, not the hue alone (coral and error are 14.9° apart).')+
+ dd(0,'Coloured cards per category','<div style="display:flex;gap:6px"><span style="background:#FFD6D2;padding:8px;border-radius:8px">Hair</span><span style="background:#F289A3;padding:8px;border-radius:8px">Nails</span></div>','Ch10 AI-03 forbids pastel category backgrounds.')+
+ '</div></div>'}
+function draw(){tabs();var b=document.getElementById('cr-body');
+ b.innerHTML=st.tab==='inv'?inv():st.tab==='sem'?sem():st.tab==='scale'?scale():st.tab==='ct'?ctab():use();
+ var q=document.getElementById('cr-q');if(q){q.addEventListener('input',function(){st.q=q.value;var p=q.selectionStart;draw();var n=document.getElementById('cr-q');n.focus();n.setSelectionRange(p,p)})}}
+root.addEventListener('click',function(e){var t=e.target.closest('button,tr[data-sel]');if(!t||!root.contains(t))return;var d=t.dataset;
+ if(d.copy){copy(d.copy,t);return}
+ if(d.tab){st.tab=d.tab;st.sel=null;st.q=''}
+ else if(d.pal){st.pal=d.pal;st.cset=d.pal==='a'?'approved':'fresh-coral'}
+ else if(d.fam){st.fam=d.fam}else if(d.stat){st.stat=d.stat}
+ else if(d.cset){st.cset=d.cset}else if(d.cdef){st.cdef=!st.cdef}
+ else if(d.goto){st.tab='sem';st.sel=d.goto;st.q=''}
+ else if(d.gotoP){st.tab='inv';st.sel=d.gotoP;st.fam='All';st.stat='all';st.q=''}
+ else if(d.sel){st.sel=d.sel}
+ else return;draw()});
+draw();
+})();
+</script>

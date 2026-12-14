@@ -1,0 +1,108 @@
+<!-- @dsCard group="Foundations" height=860 subtitle="Master Typography Registry v1.0.0 · subject to owner approval" -->
+<div id="ts" class="ts">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ts{--ar:'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif;--en:'IBM Plex Sans',sans-serif;font-family:var(--en);color:#3A1A10;font-size:14px;line-height:22px;background:#fff}
+.ts *{box-sizing:border-box}.ts button,.ts input,.ts select,.ts textarea{font:inherit;color:inherit}
+.ts-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #EDE8E5}
+.ts-tabs{display:flex;flex-wrap:wrap;gap:2px;background:#FFF6EF;border-radius:8px;padding:2px}
+.ts-tabs button{border:0;background:transparent;padding:4px 10px;border-radius:6px;font-size:13px;line-height:20px;color:#7A5A4E;cursor:pointer}
+.ts-tabs button[aria-pressed=true]{background:#fff;color:#3A1A10;font-weight:600;box-shadow:0 0 0 1px #EDE8E5}
+.ts button:focus-visible,.ts input:focus-visible,.ts select:focus-visible,.ts textarea:focus-visible{outline:2px solid #BB4E24;outline-offset:2px}
+.ts-body{padding-top:12px;max-height:770px;overflow:auto}
+.ts-t{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
+.ts-t th{text-align:start;font-weight:600;color:#7A5A4E;border-bottom:1px solid #EDE8E5;padding:6px;position:sticky;top:0;background:#fff;z-index:1}
+.ts-t td{border-bottom:1px solid #EDE8E5;padding:8px 6px;vertical-align:top}
+.ts-ar{font-family:var(--ar)}.ts-en{font-family:var(--en)}
+.ts-sub{color:#7A5A4E;font-size:13px;line-height:20px}
+.ts-code{font-size:12px;line-height:18px;color:#7A5A4E;font-variant-numeric:tabular-nums}
+.ts-copy{border:1px solid #EDE8E5;background:#fff;border-radius:6px;padding:0 8px;font-size:12px;line-height:22px;cursor:pointer}
+.ts-b{font-size:12px;line-height:18px;border:1px solid #EDE8E5;border-radius:4px;padding:0 6px;white-space:nowrap}
+.ts-b.ok{border-color:#3A1A10;font-weight:600}.ts-b.pr{border-style:dashed}
+.ts h3{font-size:13px;line-height:20px;font-weight:600;margin:14px 0 6px;color:#7A5A4E}
+.ts-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px;font-size:13px}
+.ts-ctl label{display:flex;gap:6px;align-items:center}
+.ts-chip{border:1px solid #EDE8E5;background:#fff;border-radius:999px;padding:0 10px;font-size:13px;line-height:26px;cursor:pointer}
+.ts-chip[aria-pressed=true]{background:#F5835B;border-color:#E07048;font-weight:600}
+.ts-stage{border:1px solid #EDE8E5;border-radius:12px;padding:16px;overflow:hidden;background:#fff;margin-inline:auto}
+.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ts-card{border:1px solid #EDE8E5;border-radius:10px;padding:12px}
+.ts-bad{color:#C53B3B;font-weight:600;font-size:13px}.ts-good{font-weight:600;font-size:13px}
+.ts-note{color:#7A5A4E;font-size:12px;line-height:18px;margin-top:10px}
+</style>
+<div class="ts-top"><div class="ts-tabs" id="ts-tabs" role="group" aria-label="View"></div><span class="ts-sub">v1.0.0 · Ch03 · subject to owner approval</span></div>
+<div class="ts-body" id="ts-body"></div>
+<p class="ts-note">Official demos use the registry styles only. The playground's settings are local and never change the registry.</p>
+</div>
+<script>
+(function(){
+var D=__DATA__;
+var root=document.getElementById('ts');
+var st={tab:'face',grp:'All',txt:'صالون Lavender للعناية بالشعر — تبدأ من 120\u00a0ر.س · الحجز رقم SLN-10284',sty:'type.body',w:360,sc:100,surf:'#FFFFFF',lang:'ar'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SEM={};D.S.forEach(function(s){SEM[s[0]]={id:s[0],tid:s[1],name:s[2],s:s[3],l:s[4],w:s[5],use:s[6],pro:s[7],col:s[8],src:s[9]}});
+var COL={'color.text.primary':'#3A1A10','color.text.body':'#3A1A10','color.text.secondary':'#7A5A4E','color.text.muted':'#86685D','color.nav.inactive':'#7A5A4E','color.nav.active':'#BB4E24','color.text.on-action / color.text.primary':'#3A1A10'};
+function css(id,scale){var t=SEM[id];var k=(scale||100)/100;return 'font-size:'+(t.s*k)+'px;line-height:'+(t.l/t.s)+';font-weight:'+t.w+';letter-spacing:0'}
+function cp(v){return '<button class="ts-copy" data-copy="'+esc(v)+'">Copy</button>'}
+var TABS=[['face','Typefaces'],['scale','Scale'],['weights','Weights'],['comp','Components'],['play','Playground'],['num','Numbers and prices'],['screens','Screens'],['dodont','Correct / incorrect'],['tokens','Tokens']];
+function tabs(){document.getElementById('ts-tabs').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" aria-pressed="'+(st.tab===t[0])+'">'+t[1]+'</button>'}).join('')}
+function face(){return '<div class="ts-grid">'+D.FAM.map(function(f,i){var fam=i===0?'var(--ar)':i===1?'var(--en)':"'Noto Sans Arabic',sans-serif";var sample=i===1?'Book a salon appointment 0123456789':'احجزي موعدك في صالون قريب 0123456789';
+ return '<div class="ts-card"><div style="font-family:'+fam+';font-size:24px;line-height:34px;font-weight:600" dir="'+(i===1?'ltr':'rtl')+'">'+esc(f.name)+'</div><div style="font-family:'+fam+';font-size:16px;line-height:24px;margin:6px 0" dir="'+(i===1?'ltr':'rtl')+'">'+sample+'</div>'+
+ [['Language','lang'],['Scripts','scripts'],['Weights','weights'],['Licence','licence'],['Fallback','fallback'],['Resources','resources'],['Loading','loading'],['Limits','limits']].map(function(r){return '<div style="margin-top:6px"><span class="ts-sub">'+r[0]+'</span><div style="font-size:13px;line-height:20px">'+esc(f[r[1]])+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+function scale(){return '<table class="ts-t"><thead><tr><th>ID</th><th>العربية</th><th>English</th><th>Values</th></tr></thead><tbody>'+['type.display','type.page-title','type.section-title','type.content-heading','type.body','type.label','type.secondary','type.caption','type.compact'].map(function(id){var t=SEM[id];
+ return '<tr><td><b>'+t.tid+'</b><br><span class="ts-sub">'+t.name+'</span></td><td dir="rtl" class="ts-ar" style="'+css(id)+';color:#3A1A10">الحجوزات القادمة</td><td dir="ltr" class="ts-en" style="'+css(id)+'">Upcoming bookings</td><td class="ts-code">'+t.s+' / '+t.l+' / '+t.w+'<br>.'+id.replace('.','-')+' '+cp('.'+id.replace('.','-'))+'</td></tr>'}).join('')+'</tbody></table>'}
+function weights(){return '<table class="ts-t"><thead><tr><th>Weight</th><th>العربية 20</th><th>English 20</th><th>Use</th></tr></thead><tbody>'+D.W.map(function(w){return '<tr><td><b>'+w[1]+'</b> '+w[0]+(w[1]===700?' <span class="ts-b pr">exceptional</span>':'')+'</td><td dir="rtl" class="ts-ar" style="font-size:20px;line-height:28px;font-weight:'+w[1]+'">تبدأ من 120&nbsp;ر.س</td><td class="ts-en" style="font-size:20px;line-height:28px;font-weight:'+w[1]+'">From SAR 120</td><td class="ts-sub">'+esc(w[2])+'</td></tr>'}).join('')+'</tbody></table><p class="ts-note">Real font files exist for every weight (Plex Sans Arabic: one static file per weight; Plex Sans: variable wght 100–700). No synthetic bold.</p>'}
+function comp(){var gs=['All'];D.CP.forEach(function(c){if(gs.indexOf(c[0])<0)gs.push(c[0])});
+ var L=D.CP.filter(function(c){return st.grp==='All'||c[0]===st.grp});
+ var EX={'Navigation':'حجوزاتي','Actions':'تأكيد الحجز','Forms':'رقم الجوال','Discovery':'صالون لافندر','Services':'صبغة شعر كاملة','Specialists':'نورة العتيبي','Appointment':'الثلاثاء 15','Booking':'300&nbsp;ر.س','Reviews':'تجربة ممتازة والخدمة سريعة','System states':'لا توجد حجوزات قادمة'};
+ return '<div class="ts-ctl">'+gs.map(function(g){return '<button class="ts-chip" data-grp="'+g+'" aria-pressed="'+(st.grp===g)+'">'+g+'</button>'}).join('')+'</div><table class="ts-t"><thead><tr><th>Element</th><th>Sample</th><th>Logical</th><th>Style</th><th>Status</th></tr></thead><tbody>'+L.map(function(c){var sem=c[5].split(' / ')[0];var t=SEM[sem];
+ return '<tr><td>'+esc(c[1])+'<br><span class="ts-sub">'+esc(c[0])+'</span></td><td dir="rtl" class="ts-ar" style="'+css(sem)+'">'+EX[c[0]]+'</td><td class="ts-code">'+esc(c[2])+' / '+esc(c[3]||'per step')+' / '+esc(c[4])+'</td><td class="ts-code">'+esc(c[5])+'<br>'+esc(c[6])+'</td><td>'+(c[10].indexOf('T-D04')>=0?'<span class="ts-b pr">proposed default</span>':'<span class="ts-b ok">Ch03</span>')+(c[10]&&c[10].indexOf('T-D04')<0?'<div class="ts-sub">'+esc(c[10])+'</div>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
+function play(){var opts=Object.keys(SEM).map(function(k){return '<option value="'+k+'"'+(st.sty===k?' selected':'')+'>'+SEM[k].tid+' · '+SEM[k].name+'</option>'}).join('');
+ var t=SEM[st.sty];var dir=st.lang==='en'?'ltr':'rtl';
+ return '<div class="ts-ctl"><label>Style <select id="ts-sty">'+opts+'</select></label><label>Direction <select id="ts-lang"><option value="ar"'+(st.lang==='ar'?' selected':'')+'>Arabic RTL</option><option value="en"'+(st.lang==='en'?' selected':'')+'>English LTR</option></select></label><label>Width <input id="ts-w" type="range" min="280" max="600" step="10" value="'+st.w+'"> '+st.w+'px</label><label>Text size <input id="ts-sc" type="range" min="100" max="200" step="10" value="'+st.sc+'"> '+st.sc+'%</label><label>Surface <select id="ts-surf">'+[['#FFFFFF','Canvas'],['#FFF6EF','Cream-100'],['#F8D9C4','Peach-200']].map(function(s){return '<option value="'+s[0]+'"'+(st.surf===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></label></div>'+
+ '<textarea id="ts-txt" rows="2" style="width:100%;border:1px solid #9C7F72;border-radius:8px;padding:8px;font-family:var(--ar)" aria-label="Sample text">'+esc(st.txt)+'</textarea>'+
+ '<div class="ts-stage" style="width:'+st.w+'px;max-width:100%;margin-top:10px;background:'+st.surf+'"><div dir="'+dir+'" class="'+(st.lang==='en'?'ts-en':'ts-ar')+'" style="'+css(st.sty,st.sc)+';color:'+(COL[t.col]||'#3A1A10')+';text-align:start;overflow-wrap:anywhere">'+esc(st.txt)+'</div></div>'+
+ '<p class="ts-sub" style="margin-top:8px">'+t.tid+' · '+t.s+'/'+t.l+'/'+t.w+' at '+st.sc+'% = '+(t.s*st.sc/100)+'px · colour '+t.col+'. '+(st.surf==='#F8D9C4'&&t.col!=='color.text.primary'&&t.col!=='color.text.body'?'<span class="ts-bad">This colour is not approved on peach-200.</span>':'')+'</p><p class="ts-note">Text wraps and the box grows. Nothing is clipped or shrunk (Ch03 §11.4, §26.3).</p>'}
+function num(){var R=[['Rating','4.8','type.secondary-strong'],['Review count','128 تقييمًا','type.caption'],['Fixed price','120&nbsp;ر.س','type.body-strong'],['Starting price','تبدأ من 120&nbsp;ر.س','type.body-strong'],['Estimated range','120–180&nbsp;ر.س تقريبًا','type.body-strong'],['Consultation','يُحدد السعر بعد الاستشارة','type.secondary'],['With fraction','120.50&nbsp;ر.س','type.body-strong'],['Large amount','1,250&nbsp;ر.س','type.body-strong'],['Discount','الخصم −20&nbsp;ر.س','type.secondary'],['Percentage','خصم 15%','type.secondary'],['Final total','الإجمالي 300&nbsp;ر.س','type.total'],['Estimated total','الإجمالي التقديري <span style="white-space:nowrap">300–400&nbsp;ر.س</span>','type.total'],['Date','الثلاثاء، 15 ديسمبر 2026','type.body-strong'],['Time','4:30 مساءً','type.body-strong'],['Duration','ساعة و30 دقيقة','type.secondary'],['Phone','<bdi dir="ltr">+966 50 123 4567</bdi>','type.body'],['Booking reference','الحجز رقم <bdi dir="ltr">SLN-10284</bdi>','type.secondary-strong'],['Verification code','<bdi dir="ltr">4 8 1 9</bdi>','type.otp']];
+ return '<table class="ts-t"><thead><tr><th>Type</th><th>Arabic presentation</th><th>Style</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+r[0]+'</td><td dir="rtl" class="ts-ar" style="'+css(r[2])+'">'+r[1]+'</td><td class="ts-code">'+r[2]+'</td></tr>'}).join('')+'</tbody></table><p class="ts-note">Western digits, exact precision, no manual reversal. Phone numbers and references are LTR isolates. Plex digits are fixed-width, so totals line up without tnum. The riyal sign U+20C1 is not in the font yet, so ر.س is used (T-D06).</p>'}
+var SCR=[['Homepage',[['type.page-title','الرئيسية'],['type.body','ابحثي عن صالون أو خدمة','#7A5A4E'],['type.section-title','الصالونات بالقرب منك'],['type.body-strong','صالون لافندر'],['type.secondary','الواحة، الرياض · 2.4 كم','#7A5A4E']]],
+['Explore',[['type.page-title','استكشاف'],['type.caption-strong','الشعر · الأظافر · المكياج'],['type.body-strong','صالون مثال ٢'],['type.caption','128 تقييمًا','#86685D']]],
+['Search results',[['type.nav-title','نتائج البحث'],['type.caption','24 صالونًا في الرياض','#86685D'],['type.body-strong','صالون لافندر'],['type.body-strong','تبدأ من 150&nbsp;ر.س']]],
+['Salon profile',[['type.page-title','صالون لافندر'],['type.secondary','الواحة، الرياض','#7A5A4E'],['type.section-title','الخدمات'],['type.body-strong','صبغة شعر كاملة — <span style="white-space:nowrap">120–180&nbsp;ر.س تقريبًا</span>'],['type.caption','ساعة و30 دقيقة','#7A5A4E']]],
+['Specialist profile',[['type.page-title','نورة العتيبي'],['type.secondary','أخصائية صبغة','#7A5A4E'],['type.secondary-strong','4.9 ★']]],
+['Service selection',[['type.page-title','اختيار الخدمات'],['type.section-title','الشعر'],['type.body-strong','قص وتصفيف · 120&nbsp;ر.س'],['type.secondary','قص الأطراف مع سشوار','#7A5A4E']]],
+['Appointment',[['type.page-title','اختيار الموعد'],['type.content-heading','ديسمبر 2026'],['type.compact','الثلاثاء','#7A5A4E'],['type.body-strong','15'],['type.secondary-strong','4:30 م'],['type.secondary','متاح اليوم 4 مواعيد','#7A5A4E']]],
+['Booking summary',[['type.page-title','ملخص الحجز'],['type.body-strong','صبغة شعر كاملة'],['type.secondary','الدفع في الصالون'],['type.total','الإجمالي التقديري <span style="white-space:nowrap">300–400&nbsp;ر.س</span>']]],
+['Confirmation',[['type.page-title','تم تأكيد حجزك'],['type.secondary','الثلاثاء، 15 ديسمبر · 4:30 مساءً'],['type.secondary-strong','الحجز رقم <bdi dir="ltr">SLN-10284</bdi>']]],
+['My Bookings',[['type.page-title','حجوزاتي'],['type.section-title','القادمة'],['type.body-strong','صالون لافندر'],['type.secondary','بانتظار تأكيد الصالون']]],
+['Registration',[['type.page-title','تسجيل الدخول'],['type.secondary-strong','رقم الجوال'],['type.body','<bdi dir="ltr">+966 50 123 4567</bdi>'],['type.caption','سنرسل لك رمز تحقق','#7A5A4E'],['type.label','متابعة']]],
+['Account',[['type.page-title','حسابي'],['type.body','العنوان'],['type.body','المساعدة'],['type.compact-selected','حسابي','#BB4E24']]],
+['Settings',[['type.nav-title','الإعدادات'],['type.body','تذكير الموعد'],['type.caption','قبل الموعد بساعتين','#7A5A4E']]],
+['In-salon',[['type.page-title','موعدك الآن'],['type.body-strong','صبغة شعر كاملة · نورة'],['type.secondary-strong','الحجز رقم <bdi dir="ltr">SLN-10284</bdi>'],['type.label','عرض رمز الحجز']]]];
+function screens(){return '<div class="ts-ctl"><label>Text size <input id="ts-sc" type="range" min="100" max="200" step="10" value="'+st.sc+'"> '+st.sc+'%</label><span class="ts-sub">Representative hierarchy only; layouts, colours and components are unchanged.</span></div><div class="ts-grid">'+SCR.map(function(s){return '<div class="ts-card" dir="rtl"><div class="ts-sub" dir="ltr" style="margin-bottom:6px">'+s[0]+'</div>'+s[1].map(function(r){return '<div class="ts-ar" style="'+css(r[0],st.sc)+';color:'+(r[2]||'#3A1A10')+';margin-bottom:4px" title="'+r[0]+'">'+r[1]+'</div>'}).join('')+'</div>'}).join('')+'</div>'}
+function dd(){function c(ok,t,body,why){return '<div class="ts-card"><div class="'+(ok?'ts-good':'ts-bad')+'">'+(ok?'✓ Correct':'✕ Incorrect')+' · '+t+'</div><div dir="rtl" class="ts-ar" style="margin:8px 0">'+body+'</div><div class="ts-sub">'+why+'</div></div>'}
+ return '<div class="ts-grid">'+
+ c(1,'Hierarchy','<div style="'+css('type.page-title')+'">ملخص الحجز</div><div style="'+css('type.body-strong')+'">صبغة شعر كاملة</div><div style="'+css('type.secondary')+';color:#7A5A4E">الدفع في الصالون</div>','Page title 24/600, name 16/500, support 14/400.')+
+ c(0,'Excessive boldness','<div style="font-size:16px;line-height:24px;font-weight:700">صبغة شعر كاملة</div><div style="font-size:14px;line-height:22px;font-weight:700">الدفع في الصالون</div>','Everything at 700, so nothing stands out (TC-P08).')+
+ c(0,'Oversized heading','<div style="'+css('type.display')+'">اختيار الموعد</div>','Display 32 on a functional page (TC-P03). Use 24.')+
+ c(0,'Unreadable condition','<div style="font-size:12px;line-height:18px;color:#8B7A72">يُطبق رسوم إلغاء 50&nbsp;ر.س</div>','A fee in 12px disabled grey (TC-P10, TC-P11). Use 14/400 body colour.')+
+ c(0,'Arabic letter spacing','<div style="font-size:16px;line-height:24px;letter-spacing:3px">صالون لافندر</div>','Spacing breaks the joins (TC-P06).')+
+ c(1,'Natural Arabic','<div style="'+css('type.body-strong')+'">صالون لافندر</div>','letter-spacing 0, joins intact.')+
+ c(0,'Hidden qualifier','<div style="'+css('type.body-strong')+'">120&nbsp;ر.س</div>','When the real price is a range (TC-P13).')+
+ c(1,'Qualified price','<div style="'+css('type.body-strong')+'">120–180&nbsp;ر.س تقريبًا</div>','Qualifier stays with the amount.')+
+ '</div>'}
+function tokens(){return '<table class="ts-t"><thead><tr><th>Token</th><th>ID</th><th>Values</th><th>Colour</th><th>Use</th><th>Prohibited</th><th>Source</th></tr></thead><tbody>'+Object.keys(SEM).map(function(k){var t=SEM[k];return '<tr><td class="ts-code">'+k+' '+cp(k)+'<br>--font-size-* / .'+k.replace('.','-')+'</td><td>'+t.tid+'</td><td class="ts-code">'+t.s+'/'+t.l+'/'+t.w+'<br>'+(t.s/16)+'rem / '+(t.l/16)+'rem</td><td class="ts-code">'+t.col+'</td><td>'+esc(t.use)+'</td><td>'+esc(t.pro||'—')+'</td><td class="ts-sub">'+esc(t.src)+'</td></tr>'}).join('')+'</tbody></table><h3>Decisions</h3>'+D.DEC.map(function(d){return '<div style="margin-bottom:6px"><b>'+d[0]+'</b> '+esc(d[1])+' <span class="ts-sub">'+esc(d[4])+'</span></div>'}).join('')}
+function draw(){tabs();var b=document.getElementById('ts-body');var f={face:face,scale:scale,weights:weights,comp:comp,play:play,num:num,screens:screens,dodont:dd,tokens:tokens}[st.tab];b.innerHTML=f();
+ var q=function(id){return document.getElementById(id)};
+ if(q('ts-sty'))q('ts-sty').onchange=function(e){st.sty=e.target.value;draw()};
+ if(q('ts-lang'))q('ts-lang').onchange=function(e){st.lang=e.target.value;if(st.lang==='en'&&/[؀-ۿ]/.test(st.txt))st.txt='Lavender Salon hair care — from SAR 120 · Booking SLN-10284';draw()};
+ if(q('ts-surf'))q('ts-surf').onchange=function(e){st.surf=e.target.value;draw()};
+ if(q('ts-w'))q('ts-w').onchange=function(e){st.w=+e.target.value;draw()};
+ if(q('ts-sc'))q('ts-sc').onchange=function(e){st.sc=+e.target.value;draw()};
+ if(q('ts-txt'))q('ts-txt').onchange=function(e){st.txt=e.target.value;draw()};}
+root.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!root.contains(t))return;var d=t.dataset;
+ if(d.copy){var done=function(){t.textContent='Copied';setTimeout(function(){t.textContent='Copy'},1200)};if(navigator.clipboard)navigator.clipboard.writeText(d.copy).then(done,done);else done();return}
+ if(d.tab){st.tab=d.tab}else if(d.grp){st.grp=d.grp}else return;draw()});
+draw();
+})();
+</script>

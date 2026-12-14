@@ -1,0 +1,264 @@
+/* SALONA Master Colour Registry v1.1.0 — 2026-12-14 — Fresh Coral approved by Tina 2026-12-14.
+   :root = Fresh Coral (active). [data-salona-palette="constitution-v1"] = superseded Ch02 values, for reference.
+   Components use --c-* and --color-* only, never primitives. */
+:root {
+  /* primitives */
+  --p-coral-50: #FBF5F4; /* proposed · unused */
+  --p-coral-100: #F6EBE7; /* proposed · unused */
+  --p-coral-200: #F6D8CE; /* proposed · unused */
+  --p-coral-300: #F9C0AD; /* proposed · unused */
+  --p-coral-400: #F7A588; /* proposed · unused */
+  --p-coral-500: #F5835B; /* approved */
+  --p-coral-600: #E07048; /* approved */
+  --p-coral-700: #BB4E24; /* approved */
+  --p-coral-800: #9D3F1B; /* proposed · unused */
+  --p-coral-900: #722C11; /* proposed · unused */
+  --p-coral-950: #471E0F; /* proposed · unused */
+  --p-coral-550: #EA7A52; /* approved */
+  --p-cream-50: #FFF9F4; /* approved */
+  --p-cream-100: #FFF6EF; /* approved */
+  --p-peach-200: #F8D9C4; /* approved */
+  --p-blush-200: #FFD6D2; /* approved */
+  --p-pink-400: #F289A3; /* approved */
+  --p-warm-900: #3A1A10; /* approved */
+  --p-warm-600: #7A5A4E; /* approved */
+  --p-warm-550: #86685D; /* approved */
+  --p-warm-500: #8B7A72; /* approved */
+  --p-warm-450: #9C7F72; /* approved */
+  --p-warm-200: #EDE8E5; /* approved */
+  --p-border-brand-supplied: #EEBDB8; /* approved */
+  --p-neutral-000: #FFFFFF; /* approved */
+  --p-neutral-050: #FAFAFA; /* approved */
+  --p-neutral-100: #F5F5F5; /* approved */
+  --p-neutral-150: #EEEEEE; /* approved */
+  --p-neutral-200: #E5E5E5; /* approved */
+  --p-neutral-300: #D4D4D4; /* approved */
+  --p-neutral-400: #A3A3A3; /* approved */
+  --p-neutral-500: #737373; /* approved */
+  --p-neutral-600: #525252; /* approved */
+  --p-neutral-700: #404040; /* approved */
+  --p-neutral-800: #262626; /* approved */
+  --p-neutral-900: #171717; /* approved */
+  --p-neutral-950: #0A0A0A; /* approved · unused */
+  --p-green-600: #21835A; /* approved */
+  --p-green-650: #397949; /* approved */
+  --p-amber-600: #A66A16; /* approved */
+  --p-amber-650: #946414; /* approved */
+  --p-amber-500-supplied: #C28E24; /* deprecated */
+  --p-red-600: #C53B3B; /* approved */
+  --p-red-700-supplied: #A23B2F; /* deprecated */
+  --p-brand-text-supplied: #B03E3B; /* deprecated */
+  --p-banner-orange: #DB8C65; /* pending */
+  --p-banner-pink: #D88E9A; /* pending */
+  --p-banner-coral: #D98D86; /* pending */
+  --p-salmon-500: #F8786F; /* experimental · unused */
+  --p-scrim-40: rgba(0, 0, 0, 0.40); /* approved */
+
+  /* semantic — Fresh Coral (active) */
+  --color-brand-primary: var(--p-coral-500);
+  --color-brand-strong: var(--p-coral-600);
+  --color-brand-text: var(--p-coral-700);
+  --color-brand-soft: var(--p-peach-200);
+  --color-brand-subtle: var(--p-cream-100);
+  --color-brand-on-primary: var(--p-warm-900);
+  --color-brand-accent: var(--p-pink-400);
+  --color-brand-border: var(--p-border-brand-supplied);
+  /* --color-logo-primary: UNRESOLVED */
+  --color-logo-mono-dark: var(--p-warm-900);
+  --color-logo-mono-light: var(--p-neutral-000);
+  --color-surface-canvas: var(--p-neutral-000);
+  --color-surface-subtle: var(--p-cream-50);
+  --color-surface-functional: var(--p-cream-100);
+  --color-surface-inactive: var(--p-warm-200);
+  --color-surface-inverse: var(--p-warm-900);
+  --color-surface-toast: var(--p-neutral-800);
+  --color-surface-brand-panel: var(--p-peach-200);
+  --color-surface-scrim: var(--p-scrim-40);
+  --color-text-primary: var(--p-warm-900);
+  --color-text-body: var(--p-warm-900);
+  --color-text-secondary: var(--p-warm-600);
+  --color-text-muted: var(--p-warm-550);
+  --color-text-disabled: var(--p-warm-500);
+  --color-text-inverse: var(--p-neutral-000);
+  --color-text-on-action: var(--p-warm-900);
+  --color-text-link: var(--p-coral-700);
+  --color-text-status: var(--p-warm-900);
+  --color-icon-primary: var(--p-warm-900);
+  --color-icon-secondary: var(--p-warm-600);
+  --color-icon-muted: var(--p-warm-550);
+  --color-icon-disabled: var(--p-warm-500);
+  --color-icon-brand: var(--p-coral-700);
+  --color-icon-on-action: var(--p-warm-900);
+  --color-border-divider: var(--p-warm-200);
+  --color-border-subtle: var(--p-warm-200);
+  --color-border-interactive: var(--p-warm-450);
+  --color-border-selected: var(--p-coral-600);
+  --color-border-focus: var(--p-coral-600);
+  --color-border-error: var(--p-red-600);
+  --color-action-primary-bg: var(--p-coral-500);
+  --color-action-primary-bg-hover: var(--p-coral-550);
+  --color-action-primary-bg-pressed: var(--p-coral-600);
+  --color-action-secondary-bg: var(--p-neutral-000);
+  --color-action-secondary-bg-pressed: var(--p-cream-100);
+  --color-action-tertiary-bg: var(--p-cream-100);
+  --color-action-tertiary-bg-pressed: var(--p-warm-200);
+  --color-action-text-fg: var(--p-coral-700);
+  --color-action-destructive-bg: var(--p-red-600);
+  /* --color-action-destructive-bg-pressed: UNRESOLVED */
+  --color-action-disabled-bg: var(--p-warm-200);
+  --color-action-disabled-fg: var(--p-warm-500);
+  --color-selection-bg: var(--p-coral-500);
+  --color-selection-fg: var(--p-warm-900);
+  --color-selection-border: var(--p-coral-600);
+  --color-selection-unselected-bg: var(--p-neutral-000);
+  --color-nav-active: var(--p-coral-700);
+  --color-nav-inactive: var(--p-warm-600);
+  --color-nav-bg: var(--p-neutral-000);
+  --color-feedback-success: var(--p-green-650);
+  --color-feedback-warning: var(--p-amber-650);
+  --color-feedback-error: var(--p-red-600);
+  --color-feedback-info: var(--p-warm-550);
+  --color-feedback-pending: var(--p-warm-550);
+
+  /* component */
+  --c-button-primary-fill-default: var(--color-action-primary-bg);
+  --c-button-primary-fill-hover: var(--color-action-primary-bg-hover);
+  --c-button-primary-fill-pressed: var(--color-action-primary-bg-pressed);
+  --c-button-primary-label-icon-default-hover-pressed: var(--color-text-on-action);
+  --c-button-primary-focus-ring-focus: var(--color-border-focus);
+  --c-button-primary-fill-disabled: var(--color-action-disabled-bg);
+  --c-button-primary-label-disabled: var(--color-action-disabled-fg);
+  --c-button-secondary-fill-default: var(--color-action-secondary-bg);
+  --c-button-secondary-border-default: var(--color-border-interactive);
+  --c-button-secondary-label-default: var(--color-text-primary);
+  --c-button-secondary-fill-pressed: var(--color-action-secondary-bg-pressed);
+  --c-button-secondary-focus-ring-focus: var(--color-border-focus);
+  --c-button-secondary-spinner-loading: var(--color-text-primary);
+  --c-button-tertiary-fill-default: var(--color-action-tertiary-bg);
+  --c-button-tertiary-label-default: var(--color-text-primary);
+  --c-button-tertiary-fill-pressed: var(--color-action-tertiary-bg-pressed);
+  --c-button-tertiary-focus-ring-focus: var(--color-border-focus);
+  --c-button-tertiary-label-disabled: var(--color-action-disabled-fg);
+  --c-button-text-label-default: var(--color-action-text-fg);
+  --c-button-text-label-underline-pressed: var(--color-action-text-fg);
+  --c-button-text-focus-ring-focus: var(--color-border-focus);
+  --c-button-text-label-disabled: var(--color-action-disabled-fg);
+  --c-button-icon-icon-default: var(--color-icon-primary);
+  --c-button-icon-fill-pressed: var(--color-action-secondary-bg-pressed);
+  --c-button-icon-focus-ring-focus: var(--color-border-focus);
+  --c-button-icon-icon-disabled: var(--color-icon-disabled);
+  --c-button-destructive-fill-default: var(--color-action-destructive-bg);
+  --c-button-destructive-label-default: var(--color-text-inverse);
+  --c-button-destructive-fill-pressed: var(--color-action-destructive-bg-pressed);
+  --c-button-destructive-focus-ring-focus: var(--color-border-focus);
+  --c-textfield-phonefield-otp-fill-default: var(--color-surface-canvas);
+  --c-textfield-phonefield-otp-border-default: var(--color-border-interactive);
+  --c-textfield-phonefield-otp-border-focus: var(--color-border-focus);
+  --c-textfield-phonefield-otp-value-filled: var(--color-text-primary);
+  --c-textfield-phonefield-otp-placeholder-empty: var(--color-text-secondary);
+  --c-textfield-phonefield-otp-label: var(--color-text-body);
+  --c-searchfield-fill-default: var(--color-surface-functional);
+  --c-searchfield-icon-default: var(--color-icon-secondary);
+  --c-searchfield-placeholder-empty: var(--color-text-secondary);
+  --c-searchfield-focus-ring-focus: var(--color-border-focus);
+  --c-checkbox-radio-box-border-unselected: var(--color-border-interactive);
+  --c-checkbox-radio-box-fill-selected: var(--color-selection-bg);
+  --c-checkbox-radio-check-mark-selected: var(--color-selection-fg);
+  --c-checkbox-radio-focus-ring-focus: var(--color-border-focus);
+  --c-checkbox-radio-box-disabled: var(--color-surface-inactive);
+  --c-toggle-track-on: var(--color-selection-bg);
+  --c-toggle-thumb-on-off: var(--color-surface-canvas);
+  --c-toggle-focus-ring-focus: var(--color-border-focus);
+  --c-filterchip-fill-unselected: var(--color-surface-functional);
+  --c-filterchip-label-unselected: var(--color-text-primary);
+  --c-filterchip-label-selected: var(--color-selection-fg);
+  --c-filterchip-focus-ring-focus: var(--color-border-focus);
+  --c-segmentedcontrol-container: var(--color-surface-functional);
+  --c-segmentedcontrol-label-unselected: var(--color-text-secondary);
+  --c-dateselector-timeslots-label-selected: var(--color-selection-fg);
+  --c-dateselector-timeslots-focus-ring-focus: var(--color-border-focus);
+  --c-statusindicator-icon-text-confirmed: var(--color-feedback-success);
+  --c-statusindicator-icon-text-pending: var(--color-feedback-pending);
+  --c-statusindicator-icon-text-attention: var(--color-feedback-warning);
+  --c-statusindicator-icon-text-cancelled-failed: var(--color-feedback-error);
+  --c-statusindicator-text-routine: var(--color-text-status);
+  --c-salondiscoverycard-salonsearchresult-card: var(--color-surface-canvas);
+  --c-salondiscoverycard-salonsearchresult-name: var(--color-text-primary);
+  --c-salondiscoverycard-salonsearchresult-meta: var(--color-text-secondary);
+  --c-salondiscoverycard-salonsearchresult-rating: var(--color-text-primary);
+  --c-salondiscoverycard-salonsearchresult-divider: var(--color-border-divider);
+  --c-servicerow-specialistrow-row: var(--color-surface-canvas);
+  --c-servicerow-specialistrow-title-price: var(--color-text-primary);
+  --c-servicerow-specialistrow-duration: var(--color-text-secondary);
+  --c-servicerow-specialistrow-divider: var(--color-border-divider);
+  --c-bookingcard-card-border: var(--color-border-subtle);
+  --c-bookingcard-date-time: var(--color-text-primary);
+  --c-pricesummary-line-items: var(--color-text-body);
+  --c-pricesummary-total: var(--color-text-primary);
+  --c-pricesummary-divider: var(--color-border-divider);
+  --c-reviewrow-notificationrow-settingsrow-title: var(--color-text-primary);
+  --c-reviewrow-notificationrow-settingsrow-meta: var(--color-text-muted);
+  --c-reviewrow-notificationrow-settingsrow-chevron: var(--color-icon-secondary);
+  --c-reviewrow-notificationrow-settingsrow-destructive-row: var(--color-feedback-error);
+  --c-header-background: var(--color-nav-bg);
+  --c-header-title: var(--color-text-primary);
+  --c-header-icons: var(--color-icon-primary);
+  --c-header-divider-scrolled: var(--color-border-divider);
+  --c-bottomnav-background: var(--color-nav-bg);
+  --c-bottomnav-item-inactive: var(--color-nav-inactive);
+  --c-bottomnav-top-divider: var(--color-border-divider);
+  --c-bookingfooter-background: var(--color-surface-canvas);
+  --c-bookingfooter-price: var(--color-text-primary);
+  --c-bookingfooter-top-divider: var(--color-border-divider);
+  --c-bottomsheet-dialog-popover-surface: var(--color-surface-canvas);
+  --c-bottomsheet-dialog-popover-scrim: var(--color-surface-scrim);
+  --c-bottomsheet-dialog-popover-handle: var(--color-border-subtle);
+  --c-bottomsheet-dialog-popover-title: var(--color-text-primary);
+  --c-bottomsheet-dialog-popover-body: var(--color-text-body);
+  --c-toast-surface: var(--color-surface-toast);
+  --c-toast-text: var(--color-text-inverse);
+  --c-systemstates-empty-icon-empty: var(--color-icon-secondary);
+}
+
+[data-salona-palette="constitution-v1"] {
+  --color-logo-mono-dark: var(--p-neutral-900);
+  --color-surface-subtle: var(--p-neutral-050);
+  --color-surface-functional: var(--p-neutral-100);
+  --color-surface-inactive: var(--p-neutral-150);
+  --color-surface-inverse: var(--p-neutral-900);
+  --color-text-primary: var(--p-neutral-900);
+  --color-text-body: var(--p-neutral-700);
+  --color-text-secondary: var(--p-neutral-600);
+  --color-text-muted: var(--p-neutral-500);
+  --color-text-disabled: var(--p-neutral-400);
+  --color-text-on-action: var(--p-neutral-000);
+  --color-text-link: var(--p-neutral-900);
+  --color-text-status: var(--p-neutral-800);
+  --color-icon-primary: var(--p-neutral-900);
+  --color-icon-secondary: var(--p-neutral-600);
+  --color-icon-muted: var(--p-neutral-500);
+  --color-icon-disabled: var(--p-neutral-400);
+  --color-icon-on-action: var(--p-neutral-000);
+  --color-border-divider: var(--p-neutral-200);
+  --color-border-subtle: var(--p-neutral-300);
+  --color-border-interactive: var(--p-neutral-500);
+  --color-border-selected: var(--p-neutral-900);
+  --color-border-focus: var(--p-neutral-900);
+  --color-action-primary-bg: var(--p-neutral-900);
+  --color-action-primary-bg-pressed: var(--p-neutral-700);
+  --color-action-secondary-bg-pressed: var(--p-neutral-100);
+  --color-action-tertiary-bg: var(--p-neutral-100);
+  --color-action-tertiary-bg-pressed: var(--p-neutral-150);
+  --color-action-text-fg: var(--p-neutral-900);
+  --color-action-disabled-bg: var(--p-neutral-150);
+  --color-action-disabled-fg: var(--p-neutral-400);
+  --color-selection-bg: var(--p-neutral-900);
+  --color-selection-fg: var(--p-neutral-000);
+  --color-selection-border: var(--p-neutral-900);
+  --color-nav-active: var(--p-neutral-900);
+  --color-nav-inactive: var(--p-neutral-600);
+  --color-feedback-success: var(--p-green-600);
+  --color-feedback-warning: var(--p-amber-600);
+  --color-feedback-info: var(--p-neutral-500);
+  --color-feedback-pending: var(--p-neutral-500);
+}

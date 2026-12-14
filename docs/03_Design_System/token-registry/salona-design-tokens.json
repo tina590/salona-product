@@ -1,0 +1,6184 @@
+{
+  "$description": "SALONA Master Design Token Registry (REG-03). Version 1.0.0, 2026-12-14. Subject to final owner approval. Colour: REG-01. Typography: REG-02.",
+  "$extensions": {
+    "salona": {
+      "registry": "REG-03",
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "approval": "pending owner approval",
+      "statuses": {
+        "approved": "Approved in an approved chapter (Ch02, Ch05, Ch06, Ch07, Ch08)",
+        "provisional": "From Ch04, whose header still reads 'Proposed for approval' (U-L1). Used, but not final",
+        "proposed": "Registry technical decision with no chapter value. Needs owner approval",
+        "open": "Conflict or missing value. Owner decision required before use",
+        "deprecated": "Superseded. Do not use for new work",
+        "external": "External platform rule or standard, not a Salona decision"
+      },
+      "references": "REG-01 Master Colour Registry v1.1.0 (approved) · REG-02 Master Typography Registry v1.0.0 (pending approval) · REG-03 this registry",
+      "decisions": [
+        {
+          "id": "TK-D01",
+          "state": "open",
+          "title": "Ch04 still reads 'Proposed for approval'",
+          "finding": "All spacing, margin, grid, breakpoint, test-width and content-width tokens are provisional. Approved Ch05 consumes the 4–24 spacing values, but that does not approve the scale itself.",
+          "recommendation": "Confirm Ch04 as approved, then promote the provisional tokens in one change."
+        },
+        {
+          "id": "TK-D02",
+          "state": "resolved",
+          "title": "Standard button 40 vs 40–44",
+          "finding": "Ch05 CD-01 sets 40 and supersedes Ch04's 44. The Ch04 values 36 and 44 are kept as deprecated tokens only.",
+          "recommendation": "None. 40 is used."
+        },
+        {
+          "id": "TK-D03",
+          "state": "open",
+          "title": "Small button vertical padding 6",
+          "finding": "Ch05 §3.3 gives 6, which is not on the spacing scale. A secondary small button has 6+20+6 = 32 plus a 1px border on each side = 34, above its 32 height.",
+          "recommendation": "Treat heights as min-height with centred content, draw borders inset (box-shadow inset, as the Design Center already does), and do not tokenise vertical padding. Or add 6 to the spacing scale."
+        },
+        {
+          "id": "TK-D04",
+          "state": "resolved",
+          "title": "Motion 120 and 220 ms",
+          "finding": "120 is an explicit Ch07 §14.1 token (--motion-selection), kept as a named override and not rounded. 220 is only the top of the Ch07 §5.5 expand range; §14.1 sets expand to 200, so 220 is not tokenised.",
+          "recommendation": "None."
+        },
+        {
+          "id": "TK-D05",
+          "state": "open",
+          "title": "Scrim opacity 40%",
+          "finding": "Ch02 calls 0.40 an initial value to be checked (colour D-15).",
+          "recommendation": "Confirm 40% after a contrast check against real screens."
+        },
+        {
+          "id": "TK-D06",
+          "state": "open",
+          "title": "Layer numbers",
+          "finding": "No chapter gives z-index values. Order is taken from Ch05 §8.14 and the brief; the numbers 0/1/100/…/600 are a proposal.",
+          "recommendation": "Approve the order and numbers, or replace them with the app's existing values once the app is visible."
+        },
+        {
+          "id": "TK-D07",
+          "state": "resolved",
+          "title": "Brief's 'full' radius",
+          "finding": "Ch02 has two values: circle 50% (avatars, radio) and pill 9999px (toggle track only). No 'full' token is added. The Design Center card that uses 999px is flagged.",
+          "recommendation": "None."
+        },
+        {
+          "id": "TK-D08",
+          "state": "open",
+          "title": "Native units",
+          "finding": "Tokens are CSS px for the web reference. iOS pt and Android dp mapping waits for the app platform (same as T-D09).",
+          "recommendation": "Tell us the app stack."
+        },
+        {
+          "id": "TK-D09",
+          "state": "resolved",
+          "title": "Ch05 §8.15 motion ranges",
+          "finding": "Ch05 calls these indicative and hands motion to Ch07. Ch07 §5.7–5.8 values are used.",
+          "recommendation": "None."
+        },
+        {
+          "id": "TK-D10",
+          "state": "open",
+          "title": "Toast vertical padding 10–12 and checkbox check 14–16",
+          "finding": "Lower ends 10 and 14 are off-scale. The registry uses 12 and 16, which are inside the approved ranges.",
+          "recommendation": "Confirm the upper values."
+        },
+        {
+          "id": "TK-D11",
+          "state": "resolved",
+          "title": "Icon stroke 1.75 is unitless",
+          "finding": "SVG stroke-width uses viewBox units and must scale with the icon. Documented exception to 'no unitless CSS'. Grid columns and z-index are unitless by CSS definition.",
+          "recommendation": "None."
+        }
+      ]
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "No space",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P01",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-0",
+          "purpose": "No space",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Optical correction only",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P02",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-2",
+          "purpose": "Optical correction only",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P03",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-4",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P04",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-8",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P05",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-12",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P06",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-16",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P07",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-20",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Routine spacing (4–24)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P08",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-24",
+          "purpose": "Routine spacing (4–24)",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Selective: major sections",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P09",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-32",
+          "purpose": "Selective: major sections",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Selective",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P10",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-40",
+          "purpose": "Selective",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Selective",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P11",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-48",
+          "purpose": "Selective",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Selective",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-P12",
+          "level": "primitive",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.2 LS-01-A",
+          "css": "--space-64",
+          "purpose": "Selective",
+          "prohibited": "Values off this scale",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "text": {
+      "related": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Name to duration, location, qualifier",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-S01",
+            "level": "semantic",
+            "family": "spacing",
+            "status": "provisional",
+            "src": "Ch04 §4.3; Ch05 §5.5",
+            "css": "--space-text-related",
+            "purpose": "Name to duration, location, qualifier",
+            "range": "4–8 heading to description",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "icon-label": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Icon to label inside controls",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S02",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.3; Ch05 §3.3",
+          "css": "--space-icon-label",
+          "purpose": "Icon to label inside controls",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "inline": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Inline items, related controls",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S03",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.3",
+          "css": "--space-inline",
+          "purpose": "Inline items, related controls",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "label-field": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Ch04 §7.1; Ch05 §4.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S04",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §7.1; Ch05 §4.2",
+          "css": "--space-label-field",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "field-helper": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Ch04 §7.1; Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S05",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §7.1; Ch05 §12",
+          "css": "--space-field-helper",
+          "range": "4–8",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "group": {
+      "compact": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Compact grouping, list items, heading to content",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-S06",
+            "level": "semantic",
+            "family": "spacing",
+            "status": "provisional",
+            "src": "Ch04 §4.3",
+            "css": "--space-group-compact",
+            "purpose": "Compact grouping, list items, heading to content",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "standard": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ordinary grouping, form fields",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-S07",
+            "level": "semantic",
+            "family": "spacing",
+            "status": "provisional",
+            "src": "Ch04 §4.3",
+            "css": "--space-group-standard",
+            "purpose": "Ordinary grouping, form fields",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Ch04 §4.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S08",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.3",
+          "css": "--space-section",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "section-major": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Ch04 §4.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-S09",
+          "level": "semantic",
+          "family": "spacing",
+          "status": "provisional",
+          "src": "Ch04 §4.3",
+          "css": "--space-section-major",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "form": {
+      "field-gap": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ch05 §12 --form-field-gap",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-S10",
+            "level": "semantic",
+            "family": "spacing",
+            "status": "provisional",
+            "src": "Ch05 §12 --form-field-gap",
+            "css": "--space-form-field-gap",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "nav": {
+      "icon-label": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Bottom nav icon to label only",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-S11",
+            "level": "semantic",
+            "family": "spacing",
+            "status": "provisional",
+            "src": "Ch05 §6.6; Ch06",
+            "css": "--space-nav-icon-label",
+            "purpose": "Bottom nav icon to label only",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "size": {
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P01",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.4 sheet handle height; Ch07 §14.2 progress height",
+          "css": "--size-4",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P02",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.8 radio inner indicator",
+          "css": "--size-10",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P03",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §6.3 icon xs; Ch07 §14.2 skeleton text",
+          "css": "--size-12",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P04",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §6.3 icon sm; badge min",
+          "css": "--size-16",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P05",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §6.3 icon md; checkbox, radio, toggle thumb",
+          "css": "--size-20",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P06",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §6.3 icon lg; nav icon",
+          "css": "--size-24",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "26": {
+      "$type": "dimension",
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P07",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.9 toggle height",
+          "css": "--size-26",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P08",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §3.3 small button; chip; add control; icon xl; sheet handle width",
+          "css": "--size-32",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P09",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 chip comfortable",
+          "css": "--size-36",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P10",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §3.3 medium button; compact input; segment; time slot",
+          "css": "--size-40",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P11",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §4 search; toggle width; popover row; iOS target",
+          "css": "--size-44",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P12",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §3.3 primary button; input; list row; avatar; icon display; Ch08 touch target",
+          "css": "--size-48",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "52": {
+      "$type": "dimension",
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P13",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §3.3 large button; input lg; Ch06 header baseline",
+          "css": "--size-52",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P14",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.11 date tile min",
+          "css": "--size-56",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "60": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P15",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch06 bottom nav baseline",
+          "css": "--size-60",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P16",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §5.5 service row min; specialist row",
+          "css": "--size-64",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P17",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §11.2 service row max; Ch05 §5.5 64–80",
+          "css": "--size-80",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P18",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §5.6 image-supported service thumbnail (72–80)",
+          "css": "--size-72",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P19",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 textarea min",
+          "css": "--size-96",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "100": {
+      "$type": "dimension",
+      "$value": {
+        "value": 100,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P20",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 salon search image",
+          "css": "--size-100",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "160": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P21",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §8.1 discovery grid minmax (provisional)",
+          "css": "--size-160",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "180": {
+      "$type": "dimension",
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P22",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.9 popover min width",
+          "css": "--size-180",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "260": {
+      "$type": "dimension",
+      "$value": {
+        "value": 260,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P23",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.9 popover max width",
+          "css": "--size-260",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "360": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P24",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.7 dialog max width",
+          "css": "--size-360",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "480": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P25",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §13.4 auth width",
+          "css": "--size-480",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "560": {
+      "$type": "dimension",
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P26",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §13.4 form width",
+          "css": "--size-560",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "640": {
+      "$type": "dimension",
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P27",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §13.4 booking width",
+          "css": "--size-640",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "720": {
+      "$type": "dimension",
+      "$value": {
+        "value": 720,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P28",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §13.4 reading width",
+          "css": "--size-720",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "1200": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      },
+      "$description": "Component or layout dimension",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-P29",
+          "level": "primitive",
+          "family": "dimension",
+          "status": "provisional",
+          "src": "Ch04 §13.4 wide width",
+          "css": "--size-1200",
+          "purpose": "Component or layout dimension",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P01",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-none",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P02",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-xs",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P03",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-sm",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P04",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-md",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "Cover",
+            "DateSelector",
+            "TimeSlots",
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "image": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P05",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-image",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "Cover",
+            "SearchField",
+            "SystemStates",
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P06",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-lg",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Controlled geometry",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P07",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-xl",
+          "purpose": "Controlled geometry",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "sheet": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Top corners of bottom sheets only",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P08",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-sheet",
+          "purpose": "Top corners of bottom sheets only",
+          "prohibited": "Radii above 16 except sheet top; pill on buttons or cards",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "circle": {
+      "$type": "dimension",
+      "$value": "50%",
+      "$description": "Avatars, radio",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P09",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-circle",
+          "purpose": "Avatars, radio",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Toggle track only (approved geometry exception, Ch05 §7.9)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-P10",
+          "level": "primitive",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch02 §6.2–6.3 VI-03-G",
+          "css": "--radius-pill",
+          "purpose": "Toggle track only (approved geometry exception, Ch05 §7.9)",
+          "prohibited": "Radii above 16 except sheet top; pill on buttons or cards",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "role": {
+      "control": {
+        "$type": "dimension",
+        "$value": "{radius.md}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S01",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-control",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{radius.sm}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S02",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-control-sm",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "image": {
+        "$type": "dimension",
+        "$value": "{radius.image}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S03",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-image",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "container": {
+        "$type": "dimension",
+        "$value": "{radius.lg}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S04",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-container",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "dialog": {
+        "$type": "dimension",
+        "$value": "{radius.xl}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S05",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-dialog",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "sheet": {
+        "$type": "dimension",
+        "$value": "{radius.sheet}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S06",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-sheet",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "avatar": {
+        "$type": "dimension",
+        "$value": "{radius.circle}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S07",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-avatar",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "toggle": {
+        "$type": "dimension",
+        "$value": "{radius.pill}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S08",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-toggle",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "checkbox": {
+        "$type": "dimension",
+        "$value": "{radius.xs}",
+        "$description": "Ch02 §6.3; Ch05",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-S09",
+            "level": "semantic",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch02 §6.3; Ch05",
+            "css": "--radius-role-checkbox",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "border-width": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-P01",
+          "level": "primitive",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-width-0",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-P02",
+          "level": "primitive",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-width-1",
+          "aliases": [
+            "--border-width-default"
+          ],
+          "consumers_design_center": [
+            "Cover",
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-P03",
+          "level": "primitive",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-width-2",
+          "aliases": [
+            "--border-width-selected",
+            "--border-width-focus"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "none": {
+      "$type": "shadow",
+      "$value": "none",
+      "$description": "Use only where §8.3 lists it",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-P01",
+          "level": "primitive",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.2 VI-03-E Zero-Elevation",
+          "css": "--shadow-none",
+          "purpose": "Use only where §8.3 lists it",
+          "prohibited": "Decorative shadows; shadows on cards, sheets, rows",
+          "aliases": [
+            "--elevation-none"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "low": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0, 0, 0, 0.06)",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 3,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Use only where §8.3 lists it",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-P02",
+          "level": "primitive",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.2 VI-03-E Zero-Elevation",
+          "css": "--shadow-low",
+          "purpose": "Use only where §8.3 lists it",
+          "prohibited": "Decorative shadows; shadows on cards, sheets, rows",
+          "aliases": [
+            "--elevation-low"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "medium": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0, 0, 0, 0.08)",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Use only where §8.3 lists it",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-P03",
+          "level": "primitive",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.2 VI-03-E Zero-Elevation",
+          "css": "--shadow-medium",
+          "purpose": "Use only where §8.3 lists it",
+          "prohibited": "Decorative shadows; shadows on cards, sheets, rows",
+          "aliases": [
+            "--elevation-medium"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "high": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0, 0, 0, 0.12)",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Use only where §8.3 lists it",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-P04",
+          "level": "primitive",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.2 VI-03-E Zero-Elevation",
+          "css": "--shadow-high",
+          "purpose": "Use only where §8.3 lists it",
+          "prohibited": "Decorative shadows; shadows on cards, sheets, rows",
+          "aliases": [
+            "--elevation-high"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "opacity": {
+    "scrim": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Scrim behind sheets and dialogs. Ch02 calls 40% an initial value that must be checked (D-15)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-OP-P01",
+          "level": "primitive",
+          "family": "opacity",
+          "status": "open",
+          "src": "Ch02 §3.3; Ch05 §8.7; Ch07 §5.7",
+          "css": "--opacity-scrim",
+          "purpose": "Scrim behind sheets and dialogs. Ch02 calls 40% an initial value that must be checked (D-15)",
+          "aliases": [
+            "--surface-scrim-opacity"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "duration": {
+    "instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P01",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-instant",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-instant",
+            "--motion-instant"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "micro": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P02",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-micro",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-micro",
+            "--motion-micro"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P03",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-fast",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-fast",
+            "--motion-fast"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "standard": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P04",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-standard",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-standard",
+            "--motion-standard"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "medium": {
+      "$type": "duration",
+      "$value": {
+        "value": 260,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P05",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-medium",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-medium",
+            "--motion-medium"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "extended": {
+      "$type": "duration",
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$description": "Transition duration",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P06",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.3 master duration scale",
+          "css": "--duration-extended",
+          "purpose": "Transition duration",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-extended",
+            "--motion-extended"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "display": {
+      "toast": {
+        "$type": "duration",
+        "$value": {
+          "value": 3000,
+          "unit": "ms"
+        },
+        "$description": "Display or loop timing, not a transition",
+        "$extensions": {
+          "salona": {
+            "id": "TK-TM-P01",
+            "level": "primitive",
+            "family": "timing",
+            "status": "approved",
+            "src": "Ch05 §8.10",
+            "css": "--duration-display-toast",
+            "purpose": "Display or loop timing, not a transition",
+            "aliases": [
+              "--duration-toast"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "loading-delay": {
+        "$type": "duration",
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        },
+        "$description": "Display or loop timing, not a transition",
+        "$extensions": {
+          "salona": {
+            "id": "TK-TM-P02",
+            "level": "primitive",
+            "family": "timing",
+            "status": "approved",
+            "src": "Ch07 §14.2",
+            "css": "--duration-display-loading-delay",
+            "purpose": "Display or loop timing, not a transition",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "spinner-cycle": {
+        "$type": "duration",
+        "$value": {
+          "value": 1000,
+          "unit": "ms"
+        },
+        "$description": "Display or loop timing, not a transition",
+        "$extensions": {
+          "salona": {
+            "id": "TK-TM-P03",
+            "level": "primitive",
+            "family": "timing",
+            "status": "approved",
+            "src": "Ch07 §14.2",
+            "css": "--duration-display-spinner-cycle",
+            "purpose": "Display or loop timing, not a transition",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "easing": {
+    "linear": {
+      "$type": "cubicBezier",
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "$description": "Ch07 §5.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P07",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.4",
+          "css": "--ease-linear",
+          "prohibited": "Bounce, overshoot, spring by default",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.0,
+        0.0,
+        0.2,
+        1.0
+      ],
+      "$description": "Ch07 §5.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P08",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.4",
+          "css": "--ease-enter",
+          "prohibited": "Bounce, overshoot, spring by default",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "$description": "Ch07 §5.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P09",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.4",
+          "css": "--ease-exit",
+          "prohibited": "Bounce, overshoot, spring by default",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0.0,
+        0.2,
+        1.0
+      ],
+      "$description": "Ch07 §5.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-P10",
+          "level": "primitive",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.4",
+          "css": "--ease-standard",
+          "prohibited": "Bounce, overshoot, spring by default",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "standard": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "360–599 (narrow is below 360)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BP-P01",
+          "level": "primitive",
+          "family": "breakpoint",
+          "status": "provisional",
+          "src": "Ch04 §13.2 LS-04-A",
+          "css": "--breakpoint-standard",
+          "purpose": "360–599 (narrow is below 360)",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "600–839",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BP-P02",
+          "level": "primitive",
+          "family": "breakpoint",
+          "status": "provisional",
+          "src": "Ch04 §13.2 LS-04-A",
+          "css": "--breakpoint-medium",
+          "purpose": "600–839",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "expanded": {
+      "$type": "dimension",
+      "$value": {
+        "value": 840,
+        "unit": "px"
+      },
+      "$description": "840–1199",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BP-P03",
+          "level": "primitive",
+          "family": "breakpoint",
+          "status": "provisional",
+          "src": "Ch04 §13.2 LS-04-A",
+          "css": "--breakpoint-expanded",
+          "purpose": "840–1199",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      },
+      "$description": "1200 and up",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BP-P04",
+          "level": "primitive",
+          "family": "breakpoint",
+          "status": "provisional",
+          "src": "Ch04 §13.2 LS-04-A",
+          "css": "--breakpoint-wide",
+          "purpose": "1200 and up",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "viewport": {
+    "test": {
+      "320": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P01",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-320",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "360": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P02",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-360",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "390": {
+        "$type": "dimension",
+        "$value": {
+          "value": 390,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P03",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-390",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "430": {
+        "$type": "dimension",
+        "$value": {
+          "value": 430,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P04",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-430",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "600": {
+        "$type": "dimension",
+        "$value": {
+          "value": 600,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P05",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-600",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "768": {
+        "$type": "dimension",
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P06",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-768",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "1024": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P07",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-1024",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "1440": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1440,
+          "unit": "px"
+        },
+        "$description": "Test width, not a breakpoint",
+        "$extensions": {
+          "salona": {
+            "id": "TK-VW-P08",
+            "level": "primitive",
+            "family": "test-width",
+            "status": "provisional",
+            "src": "Ch04 §21.1",
+            "css": "--viewport-test-1440",
+            "purpose": "Test width, not a breakpoint",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "aspect": {
+    "listing": {
+      "$type": "string",
+      "$value": "4 / 3",
+      "$description": "Ch02 §9.4 VI-04",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IM-P01",
+          "level": "primitive",
+          "family": "image",
+          "status": "approved",
+          "src": "Ch02 §9.4 VI-04",
+          "css": "--aspect-listing",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "cover": {
+      "$type": "string",
+      "$value": "16 / 9",
+      "$description": "Ch02 §9.4 VI-04",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IM-P02",
+          "level": "primitive",
+          "family": "image",
+          "status": "approved",
+          "src": "Ch02 §9.4 VI-04",
+          "css": "--aspect-cover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "gallery": {
+      "$type": "string",
+      "$value": "4 / 3",
+      "$description": "Ch02 §9.4 VI-04",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IM-P03",
+          "level": "primitive",
+          "family": "image",
+          "status": "approved",
+          "src": "Ch02 §9.4 VI-04",
+          "css": "--aspect-gallery",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "square": {
+      "$type": "string",
+      "$value": "1 / 1",
+      "$description": "Ch02 §9.4 VI-04",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IM-P04",
+          "level": "primitive",
+          "family": "image",
+          "status": "approved",
+          "src": "Ch02 §9.4 VI-04",
+          "css": "--aspect-square",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "icon": {
+    "stroke": {
+      "$type": "dimension",
+      "$value": 1.75,
+      "$description": "Lucide stroke-width in 24×24 viewBox units",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IC-P01",
+          "level": "primitive",
+          "family": "icon",
+          "status": "approved",
+          "src": "Ch05 §6.2",
+          "css": "--icon-stroke",
+          "purpose": "Lucide stroke-width in 24×24 viewBox units",
+          "note": "Unitless by design: SVG stroke-width in user units scales with the icon. Documented unit exception",
+          "aliases": [
+            "--icon-stroke-default"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "viewbox": {
+      "$type": "dimension",
+      "$value": 24,
+      "$description": "Ch05 §6.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IC-P02",
+          "level": "primitive",
+          "family": "icon",
+          "status": "approved",
+          "src": "Ch05 §6.2",
+          "css": "--icon-viewbox",
+          "note": "SVG viewBox units, unitless",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C07",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-xs",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C08",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-sm",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C09",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-md",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C10",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-lg",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C11",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-xl",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "display": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Ch05 §6.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C12",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.3",
+            "css": "--icon-size-display",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "layer": {
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P01",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-base",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "content": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P02",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-content",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P03",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-sticky",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "navigation": {
+      "$type": "number",
+      "$value": 200,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P04",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-navigation",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "floating": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P05",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-floating",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P06",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-overlay",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P07",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-modal",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "notification": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "Controlled z-index order",
+      "$extensions": {
+        "salona": {
+          "id": "TK-LY-P08",
+          "level": "primitive",
+          "family": "layer",
+          "status": "proposed",
+          "src": "Order from Ch05 §8.14 and brief §20; numbers are a registry proposal (TK-D06)",
+          "css": "--layer-notification",
+          "purpose": "Controlled z-index order",
+          "note": "z-index is unitless by CSS definition",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "touch": {
+    "ios": {
+      "$type": "dimension",
+      "$value": "44pt",
+      "$description": "iOS minimum target",
+      "$extensions": {
+        "salona": {
+          "id": "TK-AC-P01",
+          "level": "primitive",
+          "family": "accessibility",
+          "status": "external",
+          "src": "Ch08 §11.3 (Apple HIG)",
+          "css": "--touch-ios",
+          "purpose": "iOS minimum target",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "android": {
+      "$type": "dimension",
+      "$value": "48dp",
+      "$description": "Android target",
+      "$extensions": {
+        "salona": {
+          "id": "TK-AC-P02",
+          "level": "primitive",
+          "family": "accessibility",
+          "status": "external",
+          "src": "Ch08 §11.3 (Material)",
+          "css": "--touch-android",
+          "purpose": "Android target",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "wcag-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Legal web floor, never the design target",
+      "$extensions": {
+        "salona": {
+          "id": "TK-AC-P03",
+          "level": "primitive",
+          "family": "accessibility",
+          "status": "external",
+          "src": "WCAG 2.2 SC 2.5.8 Target Size (Minimum), AA",
+          "css": "--touch-wcag-min",
+          "purpose": "Legal web floor, never the design target",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": "{size.48}",
+      "$description": "Web interaction area (mobile and desktop standalone)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-AC-S01",
+          "level": "semantic",
+          "family": "accessibility",
+          "status": "approved",
+          "src": "Ch08 §11.3 --touch-target-preferred; Ch05",
+          "css": "--touch-target",
+          "purpose": "Web interaction area (mobile and desktop standalone)",
+          "aliases": [
+            "--touch-target-min"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "focus": {
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Ch08 §13 --focus-offset",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-P04",
+          "level": "primitive",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch08 §13 --focus-offset",
+          "css": "--focus-offset",
+          "aliases": [
+            "--focus-offset"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "scroll-clearance": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Ch08 §13 --focus-scroll-clearance",
+      "$extensions": {
+        "salona": {
+          "id": "TK-AC-P04",
+          "level": "primitive",
+          "family": "accessibility",
+          "status": "approved",
+          "src": "Ch08 §13 --focus-scroll-clearance",
+          "css": "--focus-scroll-clearance",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Ch08 §13",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S07",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch08 §13",
+          "css": "--focus-width",
+          "aliases": [
+            "--focus-width"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}",
+      "$description": "Ch08 §13",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S08",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch08 §13",
+          "css": "--focus-ring-offset",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "safe-area": {
+    "top": {
+      "$type": "string",
+      "$value": "env(safe-area-inset-top, 0px)",
+      "$description": "Real device inset; never hardcoded",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SA-P01",
+          "level": "primitive",
+          "family": "safe-area",
+          "status": "approved",
+          "src": "Ch05 CD-R65; Ch06 dynamic safe area",
+          "css": "--safe-area-top",
+          "purpose": "Real device inset; never hardcoded",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "right": {
+      "$type": "string",
+      "$value": "env(safe-area-inset-right, 0px)",
+      "$description": "Real device inset; never hardcoded",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SA-P02",
+          "level": "primitive",
+          "family": "safe-area",
+          "status": "approved",
+          "src": "Ch05 CD-R65; Ch06 dynamic safe area",
+          "css": "--safe-area-right",
+          "purpose": "Real device inset; never hardcoded",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "bottom": {
+      "$type": "string",
+      "$value": "env(safe-area-inset-bottom, 0px)",
+      "$description": "Real device inset; never hardcoded",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SA-P03",
+          "level": "primitive",
+          "family": "safe-area",
+          "status": "approved",
+          "src": "Ch05 CD-R65; Ch06 dynamic safe area",
+          "css": "--safe-area-bottom",
+          "purpose": "Real device inset; never hardcoded",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "left": {
+      "$type": "string",
+      "$value": "env(safe-area-inset-left, 0px)",
+      "$description": "Real device inset; never hardcoded",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SA-P04",
+          "level": "primitive",
+          "family": "safe-area",
+          "status": "approved",
+          "src": "Ch05 CD-R65; Ch06 dynamic safe area",
+          "css": "--safe-area-left",
+          "purpose": "Real device inset; never hardcoded",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "footer": {
+      "$type": "string",
+      "$value": "{safe-area.bottom}",
+      "$description": "Ch05 §3.9, §8.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SA-S01",
+          "level": "semantic",
+          "family": "safe-area",
+          "status": "approved",
+          "src": "Ch05 §3.9, §8.4",
+          "css": "--safe-area-footer",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "grid": {
+    "columns": {
+      "mobile": {
+        "$type": "dimension",
+        "$value": 4,
+        "$description": "Ch04 §8.1 LS-02-A",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-P01",
+            "level": "primitive",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1 LS-02-A",
+            "css": "--grid-columns-mobile",
+            "note": "Column count, unitless by definition",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": 8,
+        "$description": "Ch04 §8.1 LS-02-A",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-P02",
+            "level": "primitive",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1 LS-02-A",
+            "css": "--grid-columns-tablet",
+            "note": "Column count, unitless by definition",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": 12,
+        "$description": "Ch04 §8.1 LS-02-A",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-P03",
+            "level": "primitive",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1 LS-02-A",
+            "css": "--grid-columns-wide",
+            "note": "Column count, unitless by definition",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "margin": {
+      "narrow": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Ch04 §5.1, §20.4 (<360)",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S01",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §5.1, §20.4 (<360)",
+            "css": "--layout-margin-narrow",
+            "range": "12–16",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "standard": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ch04 §5.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S02",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §5.1",
+            "css": "--layout-margin-standard",
+            "aliases": [
+              "--screen-margin"
+            ],
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ch04 §5.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S03",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §5.1",
+            "css": "--layout-margin-large",
+            "range": "16–20; baseline 16",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Ch04 §5.1, §20.4 (≥600)",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S04",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §5.1, §20.4 (≥600)",
+            "css": "--layout-margin-tablet",
+            "range": "24–32",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.32}",
+        "$description": "Ch04 §5.1, §20.4 (≥1200)",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S05",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §5.1, §20.4 (≥1200)",
+            "css": "--layout-margin-desktop",
+            "range": "32–48",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "gutter": {
+      "mobile": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Ch04 §8.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-S01",
+            "level": "semantic",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1",
+            "css": "--layout-gutter-mobile",
+            "aliases": [
+              "--grid-gutter"
+            ],
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ch04 §8.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-S02",
+            "level": "semantic",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1",
+            "css": "--layout-gutter-tablet",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Ch04 §8.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-S03",
+            "level": "semantic",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1",
+            "css": "--layout-gutter-wide",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "content": {
+      "auth": {
+        "$type": "dimension",
+        "$value": "{size.480}",
+        "$description": "Ch04 §13.4 LS-04-B",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S06",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §13.4 LS-04-B",
+            "css": "--layout-content-auth",
+            "aliases": [
+              "--content-max-auth"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "form": {
+        "$type": "dimension",
+        "$value": "{size.560}",
+        "$description": "Ch04 §13.4 LS-04-B",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S07",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §13.4 LS-04-B",
+            "css": "--layout-content-form",
+            "aliases": [
+              "--content-max-form"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "booking": {
+        "$type": "dimension",
+        "$value": "{size.640}",
+        "$description": "Ch04 §13.4 LS-04-B",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S08",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §13.4 LS-04-B",
+            "css": "--layout-content-booking",
+            "aliases": [
+              "--content-max-booking"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "reading": {
+        "$type": "dimension",
+        "$value": "{size.720}",
+        "$description": "Ch04 §13.4 LS-04-B",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S09",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §13.4 LS-04-B",
+            "css": "--layout-content-reading",
+            "aliases": [
+              "--content-max-reading"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "{size.1200}",
+        "$description": "Ch04 §13.4 LS-04-B",
+        "$extensions": {
+          "salona": {
+            "id": "TK-LO-S10",
+            "level": "semantic",
+            "family": "layout",
+            "status": "provisional",
+            "src": "Ch04 §13.4 LS-04-B",
+            "css": "--layout-content-wide",
+            "aliases": [
+              "--content-max-wide"
+            ],
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "discovery": {
+      "min-column": {
+        "$type": "dimension",
+        "$value": "{size.160}",
+        "$description": "Discovery grid minmax threshold, provisional in Ch04 itself",
+        "$extensions": {
+          "salona": {
+            "id": "TK-GR-S04",
+            "level": "semantic",
+            "family": "grid",
+            "status": "provisional",
+            "src": "Ch04 §8.1",
+            "css": "--layout-discovery-min-column",
+            "purpose": "Discovery grid minmax threshold, provisional in Ch04 itself",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "divider": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Ch02 §7.2 decorative",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S01",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2 decorative",
+          "css": "--border-divider",
+          "colour": "color.border.divider",
+          "consumers_design_center": [
+            "BottomSheet",
+            "Radio",
+            "ScreenTemplates",
+            "Toggle",
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "structural": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Ch02 §7.2 subtle",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S02",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2 subtle",
+          "css": "--border-structural",
+          "colour": "color.border.subtle",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "interactive": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S03",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-interactive",
+          "colour": "color.border.interactive",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "selected": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S04",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-selected",
+          "colour": "color.border.selected",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Ch02 §7.2; Ch08 §10.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S05",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2; Ch08 §10.4",
+          "css": "--border-focus",
+          "colour": "color.focus.ring",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "error": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Ch02 §7.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-S06",
+          "level": "semantic",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch02 §7.2",
+          "css": "--border-error",
+          "colour": "color.feedback.error",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "elevation": {
+    "flat": {
+      "$type": "shadow",
+      "$value": "{shadow.none}",
+      "$description": "Cards, rows, sheets, nav, headers",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-S01",
+          "level": "semantic",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--elevation-flat",
+          "purpose": "Cards, rows, sheets, nav, headers",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "popover": {
+      "$type": "shadow",
+      "$value": "{shadow.medium}",
+      "$description": "Dropdown and popover",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-S02",
+          "level": "semantic",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--elevation-popover",
+          "purpose": "Dropdown and popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "toast": {
+      "$type": "shadow",
+      "$value": "{shadow.medium}",
+      "$description": "When necessary",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-S03",
+          "level": "semantic",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--elevation-toast",
+          "purpose": "When necessary",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "dialog": {
+      "$type": "shadow",
+      "$value": "{shadow.high}",
+      "$description": "Only when needed",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-S04",
+          "level": "semantic",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--elevation-dialog",
+          "purpose": "Only when needed",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "sticky": {
+      "$type": "shadow",
+      "$value": "{shadow.low}",
+      "$description": "Sticky footer, only when content scrolls under it",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-S05",
+          "level": "semantic",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--elevation-sticky",
+          "purpose": "Sticky footer, only when content scrolls under it",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "motion": {
+    "selection": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Filter, date, time selection",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S01",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1 --motion-selection; §5.5 100–120",
+          "css": "--motion-selection",
+          "purpose": "Filter, date, time selection",
+          "note": "Ch07-approved override outside the master scale (TK-D04). Not rounded",
+          "reduced": "0ms",
+          "aliases": [
+            "--duration-selection"
+          ],
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "focus": {
+      "$type": "duration",
+      "$value": "{duration.micro}",
+      "$description": "Ch07 §14.1",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S02",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1",
+          "css": "--motion-focus",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "press": {
+      "$type": "duration",
+      "$value": "{duration.micro}",
+      "$description": "Ch07 §5.5 0–100",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S03",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.5 0–100",
+          "css": "--motion-press",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "toggle": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Ch07 §14.1 (range 150–200)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S04",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1 (range 150–200)",
+          "css": "--motion-toggle",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "icon": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Ch07 §14.1",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S05",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1",
+          "css": "--motion-icon",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "expand": {
+      "$type": "duration",
+      "$value": "{duration.standard}",
+      "$description": "Ch07 §14.1 (range 150–220)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S06",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1 (range 150–220)",
+          "css": "--motion-expand",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "collapse": {
+      "$type": "duration",
+      "$value": "{duration.standard}",
+      "$description": "Ch07 §14.1 (range 150–200)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S07",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §14.1 (range 150–200)",
+          "css": "--motion-collapse",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "sheet": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{duration.medium}",
+        "$description": "Ch07 §5.7",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S08",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.7",
+            "css": "--motion-sheet-enter",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{duration.standard}",
+        "$description": "Ch07 §5.7",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S09",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.7",
+            "css": "--motion-sheet-exit",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "dialog": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{duration.standard}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S10",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--motion-dialog-enter",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{duration.fast}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S11",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--motion-dialog-exit",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "popover": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{duration.fast}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S12",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--motion-popover-enter",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{duration.micro}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S13",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--motion-popover-exit",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "screen": {
+      "$type": "duration",
+      "$value": "{duration.medium}",
+      "$description": "Ch07 §5.5",
+      "$extensions": {
+        "salona": {
+          "id": "TK-MO-S14",
+          "level": "semantic",
+          "family": "motion",
+          "status": "approved",
+          "src": "Ch07 §5.5",
+          "css": "--motion-screen",
+          "reduced": "0ms",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "toast": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{duration.fast}",
+        "$description": "Ch07 §14.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S15",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §14.1",
+            "css": "--motion-toast-enter",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "inline": {
+        "$type": "duration",
+        "$value": "{duration.fast}",
+        "$description": "Ch07 §14.1",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-S16",
+            "level": "semantic",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §14.1",
+            "css": "--motion-feedback-inline",
+            "reduced": "0ms",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "button": {
+    "sm": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Ch05 §3.3 CD-01",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C01",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §3.3 CD-01",
+            "css": "--button-height-sm",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C01",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-padding-sm",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$description": "Ch05 §3.3 (6); Ch04 §6.2 (6–8)",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C02",
+            "level": "component",
+            "family": "spacing",
+            "status": "open",
+            "src": "Ch05 §3.3 (6); Ch04 §6.2 (6–8)",
+            "css": "--button-sm-padding-block",
+            "note": "6 is not on the Ch04 spacing scale (TK-D03)",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.role.control-sm}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-C01",
+            "level": "component",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-sm-radius",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C01",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-sm-icon",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "md": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Ch05 §3.3 CD-01",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C02",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §3.3 CD-01",
+            "css": "--button-height-md",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C03",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-padding-md",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C04",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-md-padding-block",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.role.control}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-C02",
+            "level": "component",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-md-radius",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C02",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-md-icon",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "primary": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Ch05 §3.3 CD-01",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C03",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §3.3 CD-01",
+            "css": "--button-height-primary",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.20}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C05",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-padding-primary",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C06",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-primary-padding-block",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.role.control}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-C03",
+            "level": "component",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-primary-radius",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C03",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-primary-icon",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "lg": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.52}",
+        "$description": "Ch05 §3.3 CD-01",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C04",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §3.3 CD-01",
+            "css": "--button-height-lg",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C07",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-padding-lg",
+            "owner_component": "Button",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C08",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-lg-padding-block",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.role.control}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-RD-C04",
+            "level": "component",
+            "family": "radius",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-lg-radius",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Ch05 §3.3",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C04",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §3.3",
+            "css": "--button-lg-icon",
+            "owner_component": "Button",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "icon-gap": {
+      "$type": "dimension",
+      "$value": "{space.icon-label}",
+      "$description": "Ch05 §3.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C09",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §3.3",
+          "css": "--button-icon-gap",
+          "owner_component": "Button",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "height-sm": {
+      "ch04": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Ch04 §20",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C05",
+            "level": "component",
+            "family": "dimension",
+            "status": "deprecated",
+            "src": "Ch04 §20",
+            "css": "--button-height-sm-ch04",
+            "note": "Superseded by Ch05 CD-01 (32)",
+            "owner_component": "Button",
+            "replaced_by": "button.sm.min-height",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        },
+        "$deprecated": "Superseded by Ch05 CD-01 (32)"
+      }
+    },
+    "height-md": {
+      "ch04": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Ch04 §20",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C06",
+            "level": "component",
+            "family": "dimension",
+            "status": "deprecated",
+            "src": "Ch04 §20",
+            "css": "--button-height-md-ch04",
+            "note": "Superseded by Ch05 CD-01 (40)",
+            "owner_component": "Button",
+            "replaced_by": "button.md.min-height",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        },
+        "$deprecated": "Superseded by Ch05 CD-01 (40)"
+      }
+    }
+  },
+  "footer": {
+    "margin-inline": {
+      "$type": "dimension",
+      "$value": "{layout.margin.standard}",
+      "$description": "Ch05 §3.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C10",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §3.9",
+          "css": "--footer-margin-inline",
+          "owner_component": "BookingFooter",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-top": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §3.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C11",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §3.9",
+          "css": "--footer-padding-top",
+          "owner_component": "BookingFooter",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-bottom": {
+      "$type": "dimension",
+      "$value": "calc(12px + env(safe-area-inset-bottom, 0px))",
+      "$description": "Ch05 §3.9 (12 plus safe area)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C12",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §3.9 (12 plus safe area)",
+          "css": "--footer-padding-bottom",
+          "owner_component": "BookingFooter",
+          "deps": [
+            "space.12",
+            "safe-area.bottom"
+          ],
+          "consumers_design_center": [],
+          "version": "1.0.0",
+          "formula": "calc({space.12} + {safe-area.bottom})"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.sticky}",
+      "$description": "Ch02 §8.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-C01",
+          "level": "component",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3",
+          "css": "--footer-elevation",
+          "owner_component": "BookingFooter",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "input": {
+    "sm": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Ch05 §4.4",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C07",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §4.4",
+            "css": "--input-height-sm",
+            "owner_component": "TextField",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "default": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Ch05 §4.4",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C08",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §4.4",
+            "css": "--input-height-default",
+            "owner_component": "TextField",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "lg": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.52}",
+        "$description": "Ch05 §4.4",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C09",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch05 §4.4",
+            "css": "--input-height-lg",
+            "owner_component": "TextField",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §4.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C05",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §4.2",
+          "css": "--input-radius",
+          "owner_component": "TextField",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §12 (12–16)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C13",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12 (12–16)",
+          "css": "--input-padding-inline",
+          "owner_component": "TextField",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{space.label-field}",
+      "$description": "Ch05 §4.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C14",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §4.2",
+          "css": "--input-label-gap",
+          "owner_component": "TextField",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{space.field-helper}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C15",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--input-helper-gap",
+          "owner_component": "TextField",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "border": {
+      "$type": "dimension",
+      "$value": "{border.interactive}",
+      "$description": "Ch05 §4.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-C01",
+          "level": "component",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch05 §4.2",
+          "css": "--input-border",
+          "owner_component": "TextField",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "border-focus": {
+      "$type": "dimension",
+      "$value": "{border.focus}",
+      "$description": "Ch05 §4.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-BD-C02",
+          "level": "component",
+          "family": "border",
+          "status": "approved",
+          "src": "Ch05 §4.2",
+          "css": "--input-border-focus",
+          "owner_component": "TextField",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "textarea": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.96}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C10",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--textarea-min-height",
+          "owner_component": "TextField",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "search": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.44}",
+      "$description": "Ch05 §12 (Ch04 44–48)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C11",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 (Ch04 44–48)",
+          "css": "--search-height",
+          "owner_component": "SearchField",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.image}",
+      "$description": "Ch05 §4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C06",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §4",
+          "css": "--search-radius",
+          "owner_component": "SearchField",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "chip": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Ch05 §7.3 (32–36)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C12",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.3 (32–36)",
+          "css": "--chip-height",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "height-comfortable": {
+      "$type": "dimension",
+      "$value": "{size.36}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C13",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--chip-height-comfortable",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control-sm}",
+      "$description": "Ch05 §7.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C07",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.3",
+          "css": "--chip-radius",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §7.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C16",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §7.3",
+          "css": "--chip-padding-inline",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline}",
+      "$description": "Ch05 §7.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C17",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §7.3",
+          "css": "--chip-gap",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Ch05 §7.3",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IC-C05",
+          "level": "component",
+          "family": "icon",
+          "status": "approved",
+          "src": "Ch05 §7.3",
+          "css": "--chip-icon",
+          "owner_component": "FilterChip",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Ch05 §7.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C14",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.7",
+          "css": "--checkbox-size",
+          "owner_component": "Checkbox",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.checkbox}",
+      "$description": "Ch05 §7.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C08",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.7",
+          "css": "--checkbox-radius",
+          "owner_component": "Checkbox",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "check": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Ch05 §7.7 (14–16)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IC-C06",
+          "level": "component",
+          "family": "icon",
+          "status": "approved",
+          "src": "Ch05 §7.7 (14–16)",
+          "css": "--checkbox-check",
+          "note": "Range 14–16; 14 is not an icon size, 16 used",
+          "owner_component": "Checkbox",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "radio": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Ch05 §7.8",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C15",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.8",
+          "css": "--radio-size",
+          "owner_component": "Radio",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "indicator": {
+      "$type": "dimension",
+      "$value": "{size.10}",
+      "$description": "Ch05 §7.8",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C16",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.8",
+          "css": "--radio-indicator-size",
+          "owner_component": "Radio",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "toggle": {
+    "width": {
+      "$type": "dimension",
+      "$value": "{size.44}",
+      "$description": "Ch05 §7.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C17",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.9",
+          "css": "--toggle-width",
+          "owner_component": "Toggle",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.26}",
+      "$description": "Ch05 §7.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C18",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.9",
+          "css": "--toggle-height",
+          "owner_component": "Toggle",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "thumb": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Ch05 §7.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C19",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.9",
+          "css": "--toggle-thumb-size",
+          "owner_component": "Toggle",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.toggle}",
+      "$description": "Ch05 §7.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C09",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.9",
+          "css": "--toggle-radius",
+          "owner_component": "Toggle",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "segment": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.40}",
+      "$description": "Ch05 §7.10 (40–44)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C20",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.10 (40–44)",
+          "css": "--segment-height",
+          "owner_component": "SegmentedControl",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §7.10",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C10",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.10",
+          "css": "--segment-radius",
+          "owner_component": "SegmentedControl",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "selected-radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control-sm}",
+      "$description": "Ch05 §7.10",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C11",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.10",
+          "css": "--segment-selected-radius",
+          "owner_component": "SegmentedControl",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "date-tile": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.56}",
+      "$description": "Ch05 §7.11 (56–64)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C21",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.11 (56–64)",
+          "css": "--date-tile-min-height",
+          "owner_component": "DateSelector",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §7.11",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C12",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.11",
+          "css": "--date-tile-radius",
+          "owner_component": "DateSelector",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "time-slot": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.40}",
+      "$description": "Ch05 §7.12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C22",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.12",
+          "css": "--time-slot-min-height",
+          "owner_component": "TimeSlots",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §7.12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C13",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.12",
+          "css": "--time-slot-radius",
+          "owner_component": "TimeSlots",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline}",
+      "$description": "Ch05 §7.12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C18",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §7.12",
+          "css": "--time-slot-gap",
+          "owner_component": "TimeSlots",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "badge": {
+    "min-size": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C23",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--badge-min-size",
+          "owner_component": "StatusIndicator",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.container}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C14",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--card-radius",
+          "owner_component": "BookingCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C19",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--card-padding",
+          "owner_component": "BookingCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.flat}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-C02",
+          "level": "component",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--card-shadow",
+          "owner_component": "BookingCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "list-row": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.48}",
+      "$description": "Ch05 §12 (Ch04 48–56)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C24",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 (Ch04 48–56)",
+          "css": "--list-row-min-height",
+          "owner_component": "SettingsRow",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C20",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--list-row-padding-block",
+          "owner_component": "SettingsRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "service-row": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.64}",
+      "$description": "Ch05 §5.5 (64–80)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C25",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §5.5 (64–80)",
+          "css": "--service-row-min-height",
+          "owner_component": "ServiceRow",
+          "max": "size.80",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §5.5",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C21",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §5.5",
+          "css": "--service-row-padding-block",
+          "owner_component": "ServiceRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "thumb": {
+      "$type": "dimension",
+      "$value": "{size.72}",
+      "$description": "Ch05 §5.6 (72–80, radius 8)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C26",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §5.6 (72–80, radius 8)",
+          "css": "--service-row-thumb",
+          "owner_component": "ServiceRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C22",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--service-row-gap",
+          "owner_component": "ServiceRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "action": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Ch05 §7.13",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C27",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §7.13",
+          "css": "--service-action-visual-size",
+          "owner_component": "ServiceRow",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "action-radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control-sm}",
+      "$description": "Ch05 §7.13",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C15",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §7.13",
+          "css": "--service-row-action-radius",
+          "owner_component": "ServiceRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "salon": {
+    "image-radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.image}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C16",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--salon-image-radius",
+          "owner_component": "SalonDiscoveryCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "image-ratio": {
+      "$type": "string",
+      "$value": "{aspect.listing}",
+      "$description": "Ch02 §9.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-IM-C01",
+          "level": "component",
+          "family": "image",
+          "status": "approved",
+          "src": "Ch02 §9.4",
+          "css": "--salon-image-ratio",
+          "owner_component": "SalonDiscoveryCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "grid-gap": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C23",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--salon-grid-gap",
+          "owner_component": "SalonDiscoveryCard",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "search-image": {
+      "$type": "dimension",
+      "$value": "{size.100}",
+      "$description": "Ch05 §12 (96–112)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C28",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12 (96–112)",
+          "css": "--salon-search-image-size",
+          "owner_component": "SalonSearchResult",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "specialist": {
+    "row-min-height": {
+      "$type": "dimension",
+      "$value": "{size.64}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C29",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--specialist-row-min-height",
+          "owner_component": "SpecialistRow",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "avatar": {
+      "$type": "dimension",
+      "$value": "{size.48}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C30",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--specialist-avatar-size",
+          "owner_component": "SpecialistRow",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "sheet": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.sheet}",
+      "$description": "Ch05 §8.4 (top corners)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C17",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §8.4 (top corners)",
+          "css": "--sheet-radius",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Ch05 §8.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C24",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §8.4",
+          "css": "--sheet-padding",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.section}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C25",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--sheet-section-gap",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "handle-width": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Ch05 §8.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C31",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.4",
+          "css": "--sheet-handle-width",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "handle-height": {
+      "$type": "dimension",
+      "$value": "{size.4}",
+      "$description": "Ch05 §8.4",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C32",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.4",
+          "css": "--sheet-handle-height",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.flat}",
+      "$description": "Ch02 §8.3 (scrim separates)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-C03",
+          "level": "component",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch02 §8.3 (scrim separates)",
+          "css": "--sheet-elevation",
+          "owner_component": "BottomSheet",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "motion": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{motion.sheet.enter}",
+        "$description": "Ch07 §5.7",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-C01",
+            "level": "component",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.7",
+            "css": "--sheet-motion-enter",
+            "owner_component": "BottomSheet",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{motion.sheet.exit}",
+        "$description": "Ch07 §5.7",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-C02",
+            "level": "component",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.7",
+            "css": "--sheet-motion-exit",
+            "owner_component": "BottomSheet",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "dialog": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.360}",
+      "$description": "Ch05 §8.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C33",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.7",
+          "css": "--modal-max-width",
+          "owner_component": "Dialog",
+          "consumers_design_center": [
+            "bundle.css"
+          ],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Ch05 §8.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C26",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §8.7",
+          "css": "--modal-screen-gap",
+          "owner_component": "Dialog",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Ch05 §8.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C27",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §8.7",
+          "css": "--modal-padding",
+          "owner_component": "Dialog",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.dialog}",
+      "$description": "Ch05 §8.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C18",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §8.7",
+          "css": "--modal-radius",
+          "owner_component": "Dialog",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.dialog}",
+      "$description": "Ch05 §8.7",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-C04",
+          "level": "component",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch05 §8.7",
+          "css": "--dialog-elevation",
+          "owner_component": "Dialog",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "motion": {
+      "enter": {
+        "$type": "duration",
+        "$value": "{motion.dialog.enter}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-C03",
+            "level": "component",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--dialog-motion-enter",
+            "owner_component": "Dialog",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{motion.dialog.exit}",
+        "$description": "Ch07 §5.8",
+        "$extensions": {
+          "salona": {
+            "id": "TK-MO-C04",
+            "level": "component",
+            "family": "motion",
+            "status": "approved",
+            "src": "Ch07 §5.8",
+            "css": "--dialog-motion-exit",
+            "owner_component": "Dialog",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "popover": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{size.180}",
+      "$description": "Ch05 §8.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C34",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.9",
+          "css": "--popover-min-width",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.260}",
+      "$description": "Ch05 §8.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C35",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.9",
+          "css": "--popover-max-width",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.container}",
+      "$description": "Ch05 §8.9",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C19",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §8.9",
+          "css": "--popover-radius",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Ch05 §12 (8–12)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C28",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12 (8–12)",
+          "css": "--popover-padding",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "row-min-height": {
+      "$type": "dimension",
+      "$value": "{size.44}",
+      "$description": "Ch05 §8.9 (44–48)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C36",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch05 §8.9 (44–48)",
+          "css": "--popover-row-min-height",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.popover}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-EL-C05",
+          "level": "component",
+          "family": "elevation",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--popover-elevation",
+          "owner_component": "Popover",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "toast": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §8.10",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C20",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §8.10",
+          "css": "--toast-radius",
+          "owner_component": "Toast",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Ch05 §8.10",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C29",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §8.10",
+          "css": "--toast-padding-inline",
+          "owner_component": "Toast",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §8.10 (10–12)",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C30",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §8.10 (10–12)",
+          "css": "--toast-padding-block",
+          "note": "10 is off-scale; 12 used",
+          "owner_component": "Toast",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{duration.display.toast}",
+      "$description": "Ch05 §8.10",
+      "$extensions": {
+        "salona": {
+          "id": "TK-TM-C01",
+          "level": "component",
+          "family": "timing",
+          "status": "approved",
+          "src": "Ch05 §8.10",
+          "css": "--toast-duration",
+          "owner_component": "Toast",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "nav": {
+    "bottom": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.60}",
+        "$description": "Ch06 §8 baseline (56–64), plus safe area",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C37",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch06 §8 baseline (56–64), plus safe area",
+            "css": "--navigation-bottom-height",
+            "owner_component": "BottomNav",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Ch05 §6.6",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C13",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch05 §6.6",
+            "css": "--nav-bottom-icon",
+            "owner_component": "BottomNav",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon-label": {
+        "$type": "dimension",
+        "$value": "{space.nav.icon-label}",
+        "$description": "Ch05 §6.6",
+        "$extensions": {
+          "salona": {
+            "id": "TK-SP-C31",
+            "level": "component",
+            "family": "spacing",
+            "status": "approved",
+            "src": "Ch05 §6.6",
+            "css": "--nav-bottom-icon-label",
+            "owner_component": "BottomNav",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "header": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.52}",
+        "$description": "Ch06 baseline (48–56)",
+        "$extensions": {
+          "salona": {
+            "id": "TK-DM-C38",
+            "level": "component",
+            "family": "dimension",
+            "status": "approved",
+            "src": "Ch06 baseline (48–56)",
+            "css": "--navigation-header-height",
+            "owner_component": "Header",
+            "consumers_design_center": [
+              "bundle.css"
+            ],
+            "version": "1.0.0"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Ch06",
+        "$extensions": {
+          "salona": {
+            "id": "TK-IC-C14",
+            "level": "component",
+            "family": "icon",
+            "status": "approved",
+            "src": "Ch06",
+            "css": "--nav-header-icon",
+            "owner_component": "Header",
+            "consumers_design_center": [],
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "skeleton": {
+    "text-radius": {
+      "$type": "dimension",
+      "$value": "{radius.xs}",
+      "$description": "Ch07 §14.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C21",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch07 §14.2",
+          "css": "--skeleton-text-radius",
+          "owner_component": "SystemStates",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "text-height": {
+      "$type": "dimension",
+      "$value": "{size.12}",
+      "$description": "Ch07 §14.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C39",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch07 §14.2",
+          "css": "--skeleton-text-height",
+          "owner_component": "SystemStates",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "heading-height": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Ch07 §14.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C40",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch07 §14.2",
+          "css": "--skeleton-heading-height",
+          "owner_component": "SystemStates",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "progress": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.4}",
+      "$description": "Ch07 §14.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-DM-C41",
+          "level": "component",
+          "family": "dimension",
+          "status": "approved",
+          "src": "Ch07 §14.2",
+          "css": "--progress-height",
+          "owner_component": "SystemStates",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "loading": {
+    "delay": {
+      "$type": "duration",
+      "$value": "{duration.display.loading-delay}",
+      "$description": "Ch07 §14.2",
+      "$extensions": {
+        "salona": {
+          "id": "TK-TM-C02",
+          "level": "component",
+          "family": "timing",
+          "status": "approved",
+          "src": "Ch07 §14.2",
+          "css": "--loading-delay",
+          "owner_component": "SystemStates",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  "context": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.role.control}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-RD-C22",
+          "level": "component",
+          "family": "radius",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--context-radius",
+          "owner_component": "PriceSummary",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Ch05 §12",
+      "$extensions": {
+        "salona": {
+          "id": "TK-SP-C32",
+          "level": "component",
+          "family": "spacing",
+          "status": "approved",
+          "src": "Ch05 §12",
+          "css": "--context-padding",
+          "owner_component": "PriceSummary",
+          "consumers_design_center": [],
+          "version": "1.0.0"
+        }
+      }
+    }
+  }
+}

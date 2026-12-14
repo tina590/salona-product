@@ -1,0 +1,3786 @@
+{
+ "registry": "REG-05",
+ "name": "SALONA Master Screen Template Registry",
+ "version": "1.0.0",
+ "date": "2026-12-14",
+ "status": "Subject to final product owner approval",
+ "id_prefix": "TP",
+ "id_note": "Brief IDs ST-01..ST-16 collide with Ch07 state IDs ST-01..ST-22 (SR-D01); kept as brief_id aliases.",
+ "references": "Ch01 §6, Ch04 (Proposed), Ch05, Ch06, Ch07, Ch08, Ch09, Ch10 §8–10, §23 · REG-01 Colour v1.1.0 (approved) · REG-02 Typography v1.0.0 · REG-03 Tokens v1.0.0 · REG-04 Components v1.0.0 (pending approval)",
+ "regions": [
+  {
+   "id": "RG-01",
+   "name": "Header",
+   "responsibility": "Screen identity and navigation actions",
+   "components": "CR-NV-01 (HD-01…05), CR-NV-03, BT-07",
+   "source": "Ch06 §3.7–3.8; Ch10 §9.3"
+  },
+  {
+   "id": "RG-02",
+   "name": "Context",
+   "responsibility": "Where the customer is in a task or which entity the screen is about: location, branch, active query, booking draft, step",
+   "components": "CL-14, SL-04, LD-06",
+   "source": "Ch06 §7.2–7.7; Ch09 §8.3"
+  },
+  {
+   "id": "RG-03",
+   "name": "Discovery",
+   "responsibility": "Search entry, categories, filters and sorting",
+   "components": "IN-02, CL-04, SL-01, SL-02, SL-03",
+   "source": "Ch06 §3.3; Ch09 §5–6"
+  },
+  {
+   "id": "RG-04",
+   "name": "Content",
+   "responsibility": "Primary customer information for the screen",
+   "components": "CL-01, CL-02, CL-07, CL-08, CL-09, CL-10",
+   "source": "Ch10 §9.3 Primary content"
+  },
+  {
+   "id": "RG-05",
+   "name": "Selection",
+   "responsibility": "Customer decisions between eligible options",
+   "components": "CL-03, CL-05, CL-15, SL-06, SL-07, SL-10, IN-10",
+   "source": "Ch09 §8.4–8.7; Ch06 §5.11"
+  },
+  {
+   "id": "RG-06",
+   "name": "Configuration",
+   "responsibility": "Variants, add-ons and other required or optional service settings",
+   "components": "CL-15, SL-07, SL-06, OV-01, OV-02",
+   "source": "Ch06 §5.11–5.12; Ch09 §8.3, §8.5"
+  },
+  {
+   "id": "RG-07",
+   "name": "Commercial",
+   "responsibility": "Prices, qualifiers, totals and payment arrangement",
+   "components": "CR-TX-02, CL-12",
+   "source": "Ch09 §9.1–9.5"
+  },
+  {
+   "id": "RG-08",
+   "name": "Supporting",
+   "responsibility": "Additional relevant information: policies, hours, descriptions, help",
+   "components": "CL-14, OV-01, CR-FD-02",
+   "source": "Ch10 §9.3 Supporting content; Ch06 §5.8"
+  },
+  {
+   "id": "RG-09",
+   "name": "Feedback",
+   "responsibility": "Loading, empty, error, unknown and outcome feedback",
+   "components": "LD-01…06, CR-SS-01…04, OV-05, OV-06",
+   "source": "Ch07 FB-01–05, LD, ES, EP"
+  },
+  {
+   "id": "RG-10",
+   "name": "Action",
+   "responsibility": "Primary commitment or next action",
+   "components": "BT-01, BT-02, CR-TX-01",
+   "source": "Ch10 §9.3 Action region; Ch05 §4"
+  },
+  {
+   "id": "RG-11",
+   "name": "Navigation",
+   "responsibility": "Primary destination navigation",
+   "components": "CR-NV-02 (PN-01…04)",
+   "source": "Ch06 §3.2, §3.5, §3.9"
+  },
+  {
+   "id": "RG-12",
+   "name": "Overlay",
+   "responsibility": "Temporary interfaces that preserve the underlying context",
+   "components": "OV-02, OV-03, OV-04, OV-05, OV-06, OV-07",
+   "source": "Ch06 §3.9, §4.1; Ch05 §10"
+  }
+ ],
+ "headers": [
+  {
+   "id": "HD-01",
+   "name": "Home",
+   "content": "Location, notifications, shortcuts",
+   "used_by": "TP-01"
+  },
+  {
+   "id": "HD-02",
+   "name": "Primary destination",
+   "content": "Page title (page-title 24/34/600)",
+   "used_by": "TP-02 Explore root, TP-12 Bookings root, TP-13 Account root"
+  },
+  {
+   "id": "HD-03",
+   "name": "Child",
+   "content": "Back + compact title (nav-title 18/26/600)",
+   "used_by": "TP-03, TP-06, TP-13 children, TP-14, TP-16"
+  },
+  {
+   "id": "HD-04",
+   "name": "Contextual",
+   "content": "Back, entity title, entity actions",
+   "used_by": "TP-02 search results, TP-04, TP-12 booking details"
+  },
+  {
+   "id": "HD-05",
+   "name": "Focused task",
+   "content": "Task title with back or exit (distinct behaviours)",
+   "used_by": "TP-05, TP-07, TP-08, TP-09, TP-10"
+  },
+  {
+   "id": "—",
+   "name": "No header: dedicated outcome layout",
+   "content": "Outcome uses its own completion layout (Ch06 §3.9, FB-05)",
+   "used_by": "TP-11"
+  }
+ ],
+ "content_types": [
+  {
+   "id": "CT-01",
+   "name": "Vertical list",
+   "use": "Repeated rows separated by dividers",
+   "components": "CL-02, CL-03, CL-05, CL-08, CL-09, CL-10, CL-11",
+   "tokens": "list-row.*, service-row.*, space.group.compact"
+  },
+  {
+   "id": "CT-02",
+   "name": "Horizontal collection",
+   "use": "Scrollable row of cards inside a titled section",
+   "components": "CL-01, CL-04, CL-06",
+   "tokens": "salon.*, space.group.standard"
+  },
+  {
+   "id": "CT-03",
+   "name": "Responsive grid",
+   "use": "Cards in columns from 4/8/12-column grid; min column 160 (provisional)",
+   "components": "CL-01",
+   "tokens": "grid.columns.*, layout.gutter.*, layout.discovery.min-column"
+  },
+  {
+   "id": "CT-04",
+   "name": "Sectioned profile",
+   "use": "Titled sections in the approved profile order",
+   "components": "CL-03, CL-05, CL-09, CL-14, CR-CT-01",
+   "tokens": "space.section, space.section-major"
+  },
+  {
+   "id": "CT-05",
+   "name": "Form stack",
+   "use": "One column of labelled fields with helper and error text",
+   "components": "IN-01…IN-10, SL-06",
+   "tokens": "space.form.field-gap, layout.content.form"
+  },
+  {
+   "id": "CT-06",
+   "name": "Selection list",
+   "use": "Single or multiple choice between eligible options with visible selected state and check mark",
+   "components": "CL-03, CL-05, CL-15, SL-06, SL-07",
+   "tokens": "list-row.*, border.selected"
+  },
+  {
+   "id": "CT-07",
+   "name": "Scheduling",
+   "use": "Date strip and time-slot grid on one screen where practical",
+   "components": "SL-10, IN-09, IN-10",
+   "tokens": "date-tile.*, time-slot.*"
+  },
+  {
+   "id": "CT-08",
+   "name": "Summary",
+   "use": "Grouped read-only sections, each with its own edit action",
+   "components": "CL-12, CL-14, CR-TX-02, BT-04",
+   "tokens": "space.section"
+  },
+  {
+   "id": "CT-09",
+   "name": "Reading document",
+   "use": "Long text at a readable measure",
+   "components": "CL-14, OV-01",
+   "tokens": "layout.content.reading"
+  },
+  {
+   "id": "CT-10",
+   "name": "Status block",
+   "use": "Outcome or recovery message with status and next action",
+   "components": "CR-SS-01…04, SL-04",
+   "tokens": "space.section-major"
+  },
+  {
+   "id": "CT-11",
+   "name": "Settings groups",
+   "use": "Grouped settings rows with toggles and links",
+   "components": "CL-11, SL-08",
+   "tokens": "list-row.*"
+  }
+ ],
+ "action_regions": [
+  {
+   "id": "PA-01",
+   "name": "Inline action",
+   "rule": "Action inside the content flow (expand, view all, edit section)",
+   "components": "BT-02, BT-03, BT-04",
+   "source": "Ch05 §4; Ch06 §4.6"
+  },
+  {
+   "id": "PA-02",
+   "name": "Full-width action",
+   "rule": "Full-width primary at the end of a short task; stays visible above the keyboard",
+   "components": "BT-01",
+   "source": "Ch05 §4; footer.margin-inline"
+  },
+  {
+   "id": "PA-03",
+   "name": "Sticky action",
+   "rule": "Fixed footer with one primary action; content scrolls behind with clearance",
+   "components": "BT-01, CR-TX-01",
+   "source": "footer.*, safe-area.footer, layer.sticky"
+  },
+  {
+   "id": "PA-04",
+   "name": "Commercial summary + action",
+   "rule": "Sticky footer showing selection count, total with qualifier and the next step",
+   "components": "CR-TX-01, CR-TX-02",
+   "source": "Ch09 §8.4, §9.2; footer.*"
+  },
+  {
+   "id": "PA-05",
+   "name": "Primary + supporting group",
+   "rule": "One filled primary with secondary or text actions; one filled action per view",
+   "components": "BT-01, BT-02, BT-04, BT-05, BT-06",
+   "source": "Ch05 §4; REG-01 one-fill rule"
+  },
+  {
+   "id": "PA-06",
+   "name": "Confirmation",
+   "rule": "Final commitment: total and qualifier, الدفع في الصالون, booking-model label (تأكيد الحجز or إرسال طلب الحجز), no extra confirmation dialog",
+   "components": "CR-TX-01, CR-TX-02, BT-01",
+   "source": "Ch09 §9.4–9.5, §10.1; Ch06 §5.14"
+  }
+ ],
+ "density": [
+  {
+   "id": "DN-L",
+   "name": "Low",
+   "character": "One task, generous spacing",
+   "examples": "Authentication, OTP, booking confirmation"
+  },
+  {
+   "id": "DN-M",
+   "name": "Medium",
+   "character": "Salona default",
+   "examples": "Homepage, salon, specialist and service profiles"
+  },
+  {
+   "id": "DN-H",
+   "name": "High",
+   "character": "Scannable rows, compact controls",
+   "examples": "Service list, date and time selection, booking history, notifications, settings"
+  }
+ ],
+ "states": [
+  {
+   "state": "default",
+   "ch07": "ST-02 Ready / ST-10 Populated"
+  },
+  {
+   "state": "loading",
+   "ch07": "ST-07 Loading"
+  },
+  {
+   "state": "partial",
+   "ch07": "ST-08 Partial"
+  },
+  {
+   "state": "empty",
+   "ch07": "ST-11 Empty"
+  },
+  {
+   "state": "selected",
+   "ch07": "ST-05 Selected"
+  },
+  {
+   "state": "disabled",
+   "ch07": "ST-06 Disabled"
+  },
+  {
+   "state": "validation error",
+   "ch07": "ST-13 Validation error"
+  },
+  {
+   "state": "retrieval failure",
+   "ch07": "ST-14 Operation error / ST-15 Offline"
+  },
+  {
+   "state": "processing",
+   "ch07": "ST-16 Processing"
+  },
+  {
+   "state": "pending",
+   "ch07": "ST-17 Pending"
+  },
+  {
+   "state": "verified success",
+   "ch07": "ST-18 Verified success"
+  },
+  {
+   "state": "verified failure",
+   "ch07": "ST-19 Verified failure"
+  },
+  {
+   "state": "unknown",
+   "ch07": "ST-20 Unknown outcome"
+  },
+  {
+   "state": "recovery",
+   "ch07": "ER-01…12 recovery patterns"
+  }
+ ],
+ "anatomy_rules": [
+  {
+   "id": "CMB-01",
+   "rule": "Every destination has a header region (outcome and temporary interfaces use their own)",
+   "source": "Ch06 §3.7, §3.9",
+   "failures": []
+  },
+  {
+   "id": "CMB-02",
+   "rule": "Sticky commercial or confirmation action never stacks with bottom navigation",
+   "source": "Ch06 §3.9; SR-D04",
+   "failures": []
+  },
+  {
+   "id": "CMB-03",
+   "rule": "A commercial summary + action or confirmation region needs a commercial region",
+   "source": "Ch09 §9.2–9.4",
+   "failures": []
+  },
+  {
+   "id": "CMB-04",
+   "rule": "Focused booking tasks, authentication and outcome prohibit bottom navigation",
+   "source": "Ch06 §3.9",
+   "failures": []
+  },
+  {
+   "id": "CMB-05",
+   "rule": "Configuration appears only together with a selection or commercial region",
+   "source": "Ch06 §5.11–5.12",
+   "failures": []
+  },
+  {
+   "id": "CMB-06",
+   "rule": "Temporary interfaces are overlays and never carry navigation",
+   "source": "Ch06 §4.1",
+   "failures": []
+  },
+  {
+   "id": "CMB-07",
+   "rule": "Every template has a feedback region for its applicable states",
+   "source": "Ch07; Ch10 §8.9",
+   "failures": []
+  },
+  {
+   "id": "CMB-08",
+   "rule": "Templates with retrieval failure also define recovery",
+   "source": "Ch07 ER; Ch06 §6.4",
+   "failures": []
+  }
+ ],
+ "templates": [
+  {
+   "id": "TP-01",
+   "brief_id": "ST-01",
+   "name": "Root discovery",
+   "ar": "الاكتشاف الرئيسي",
+   "fam": "Discovery",
+   "modules": [
+    "Home"
+   ],
+   "cls": "SH-01 Root",
+   "mode": "Browsing",
+   "ch10": "—",
+   "dc": "Homepage",
+   "basis": "approved",
+   "src": "Ch06 §3.3, §3.7 HD-01, §3.9, §4.2, §7.7; Ch09 §5.2, §11.5–11.7; Ch01 §6.2",
+   "purpose": "Start point for discovery and returning-customer shortcuts. Leads to search, nearby salons and the customer's own upcoming booking.",
+   "header": "HD-01",
+   "nav": "Visible",
+   "density": "Medium",
+   "width": "layout.content.wide",
+   "scroll": "Vertical page scroll; horizontal collections inside sections",
+   "content": [
+    "CT-02",
+    "CT-03",
+    "CT-01"
+   ],
+   "action": "—",
+   "req": [
+    "CR-NV-01",
+    "IN-02",
+    "CL-01",
+    "CR-NV-02"
+   ],
+   "opt": [
+    "CL-04",
+    "CL-07",
+    "CR-CT-01",
+    "CR-TX-02",
+    "CL-13",
+    "BT-07"
+   ],
+   "cond": [
+    "CL-14",
+    "SL-05",
+    "LD-04",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "hier": [
+    "Search entry",
+    "Upcoming appointment preview (when one exists)",
+    "Unfinished booking continuation أكملي حجزك (when an eligible draft exists)",
+    "Nearby salons",
+    "Discovery collections",
+    "Recently viewed and favourites shortcut"
+   ],
+   "hier_note": "Exact section order follows the approved homepage specification (not yet available, SR-D10).",
+   "inter": [
+    "Search field opens Explore search (Ch06 §3.3)",
+    "Card opens the canonical salon profile (Ch06 §4.3)",
+    "Continuation shows the draft is not confirmed (Ch06 §7.7)",
+    "No intrusive promotional pop-ups"
+   ],
+   "loc": [
+    "Header and collections mirror in RTL; horizontal collections start at the inline start",
+    "Distance and prices use Ch08 numerals and ر.س placement"
+   ],
+   "a11y": [
+    "One h1 (screen name, can be visually hidden when HD-01 shows location)",
+    "Sections are landmarks with headings",
+    "Carousels are lists with visible scroll affordance; not auto-advancing"
+   ],
+   "accept": [
+    "Bottom navigation visible with الرئيسية active",
+    "No peach header panel or decorative arches (owner preference)",
+    "Every listing shows identity, price with qualifier, location, rating and count (Ch09 §7.1)",
+    "Continuation component only when an eligible draft exists"
+   ],
+   "scen": [
+    "NS-01",
+    "NS-03",
+    "NS-07",
+    "NS-28",
+    "NS-29"
+   ],
+   "screens": [
+    "SCR-HOME"
+   ],
+   "journeys": [
+    "Nearby discovery"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Required",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Not used",
+    "RG-11": "Required",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-02",
+   "brief_id": "ST-02",
+   "name": "Search and exploration",
+   "ar": "البحث والاستكشاف",
+   "fam": "Discovery",
+   "modules": [
+    "Explore"
+   ],
+   "cls": "SH-01 Root (Explore) / SH-02 Collection (results)",
+   "mode": "Browsing",
+   "ch10": "Collection (search)",
+   "dc": "Search results",
+   "basis": "approved",
+   "src": "Ch06 §3.3, §3.9, §4.2, §7.4–7.5; Ch09 §5.3–5.5, §6, §7.1–7.3; Ch01 §6.2",
+   "purpose": "Find salons and services by query, category, filter and sort, and compare them in consistent listings.",
+   "header": "HD-02 (Explore root) / HD-04 (results with query)",
+   "nav": "Visible on Explore; visible where appropriate on results",
+   "density": "Medium–high",
+   "width": "layout.content.wide",
+   "scroll": "Vertical results; discovery controls may stay pinned under the header",
+   "content": [
+    "CT-01",
+    "CT-03"
+   ],
+   "action": "—",
+   "req": [
+    "CR-NV-01",
+    "IN-02",
+    "CL-02",
+    "CR-NV-02"
+   ],
+   "opt": [
+    "CL-04",
+    "SL-01",
+    "SL-02",
+    "SL-03",
+    "CR-CT-01",
+    "CR-TX-02"
+   ],
+   "cond": [
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-04"
+   ],
+   "hier": [
+    "Query and applied filters",
+    "Result count and sort",
+    "Results with comparable information: service, price, qualifier, duration, location, rating, count, availability"
+   ],
+   "hier_note": "A service-specific search shows the matching service price, not a salon-wide starting price (Ch09 §7.1).",
+   "inter": [
+    "Filters open in a bottom sheet (TP-15) and preserve query",
+    "Returning from a profile restores query, filters, sort and scroll (Ch06 §7.4)",
+    "Map view only where supported (Ch06 §4.2, not specified here)"
+   ],
+   "loc": [
+    "Query text keeps its own direction (bidi isolation)",
+    "Chip order follows reading direction"
+   ],
+   "a11y": [
+    "Result count announced politely after changes",
+    "Filter chips expose selected state and check mark",
+    "Sort and filter reachable without gestures"
+   ],
+   "accept": [
+    "Search results reuse CL-02, not a new card",
+    "Applied filters visible and removable",
+    "No-results state offers a way to broaden the search"
+   ],
+   "scen": [
+    "NS-02",
+    "NS-04",
+    "NS-05",
+    "NS-06",
+    "NS-07"
+   ],
+   "screens": [
+    "SCR-EXPLORE",
+    "SCR-SEARCH"
+   ],
+   "journeys": [
+    "Service search",
+    "Salon comparison"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Required",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Not used",
+    "RG-11": "Required",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-03",
+   "brief_id": "ST-03",
+   "name": "Collection",
+   "ar": "القائمة",
+   "fam": "Collection",
+   "modules": [
+    "Account",
+    "Bookings",
+    "Explore"
+   ],
+   "cls": "SH-02 Collection",
+   "mode": "Contextual",
+   "ch10": "Collection",
+   "dc": "Collection",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Collection; Ch06 §4.1, §4.2; Ch09 §11.8, §14.3; Ch01 §6.2",
+   "purpose": "A list of items of one kind: favourites, notifications, reviews or booking history.",
+   "header": "HD-03 (child) or HD-02 when the collection is a primary destination",
+   "nav": "Context-dependent",
+   "density": "Medium–high / High",
+   "width": "layout.content.booking",
+   "scroll": "Vertical list; paging or incremental loading",
+   "content": [
+    "CT-01"
+   ],
+   "action": "—",
+   "req": [
+    "CR-NV-01"
+   ],
+   "opt": [
+    "SL-01",
+    "SL-09",
+    "SL-05",
+    "CR-FD-02"
+   ],
+   "cond": [
+    "CL-02",
+    "CL-08",
+    "CL-09",
+    "CL-10",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-05",
+    "OV-06"
+   ],
+   "hier": [
+    "Collection title and count",
+    "Optional segment or filter",
+    "Items, most relevant first"
+   ],
+   "hier_note": "Item component depends on content: CL-02 favourites, CL-10 notifications, CL-09 reviews, CL-08 booking history.",
+   "inter": [
+    "Removing a favourite is direct and reversible with undo snackbar (Ch06 §5.15)",
+    "Items open their canonical destination"
+   ],
+   "loc": [
+    "Dates and times in salon-local time, Ch08 formats"
+   ],
+   "a11y": [
+    "List semantics with item count",
+    "Undo reachable by keyboard and screen reader before it times out"
+   ],
+   "accept": [
+    "One item component per collection",
+    "Empty state names what is missing and how to add it"
+   ],
+   "scen": [
+    "NS-07",
+    "NS-34"
+   ],
+   "screens": [
+    "SCR-FAVOURITES",
+    "SCR-NOTIFICATIONS"
+   ],
+   "journeys": [
+    "Favourite management"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Optional",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Not used",
+    "RG-11": "Conditional",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-04",
+   "brief_id": "ST-04",
+   "name": "Entity profile",
+   "ar": "ملف الجهة",
+   "fam": "Entity",
+   "modules": [
+    "Explore",
+    "Home"
+   ],
+   "cls": "SH-03 Entity",
+   "mode": "Contextual",
+   "ch10": "Entity",
+   "dc": "Entity profile",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Entity; Ch06 §4.3 canonical destinations, §3.7 HD-04; Ch09 §7.4–7.7; Ch01 §6.2",
+   "purpose": "Canonical profile of a salon, specialist or service. Each destination has one implementation reused from every entry point.",
+   "header": "HD-04 (back, entity title, favourite/share) — existing template used HD-03 (SR-D05)",
+   "nav": "Context-dependent; hidden while the sticky booking action shows (SR-D04)",
+   "density": "Medium",
+   "width": "layout.content.booking",
+   "scroll": "Vertical sectioned scroll; header title appears after the identity block scrolls away",
+   "content": [
+    "CT-04",
+    "CT-01",
+    "CT-02"
+   ],
+   "action": "PA-04",
+   "req": [
+    "CR-NV-01",
+    "CR-CT-01",
+    "CL-03"
+   ],
+   "opt": [
+    "CL-04",
+    "CL-05",
+    "CL-06",
+    "CL-09",
+    "CL-14",
+    "OV-01",
+    "CR-FD-02"
+   ],
+   "cond": [
+    "CR-TX-01",
+    "CR-TX-02",
+    "LD-03",
+    "LD-04",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-07",
+    "CR-NV-02"
+   ],
+   "hier": [
+    "Identity (name, branch, verification)",
+    "Photography",
+    "Rating and location",
+    "Services with price, qualifier and duration",
+    "Specialists",
+    "Availability",
+    "Reviews",
+    "Working hours, facilities, policies",
+    "Address and contact"
+   ],
+   "hier_note": "The approved salon profile module sets the final section sequence (Ch09 §7.6).",
+   "inter": [
+    "Adding a service shows the sticky commercial action with count and total",
+    "Gallery opens full-screen (OV-07) with nav hidden",
+    "Expand descriptions inline (OV-01)"
+   ],
+   "loc": [
+    "Mixed Latin brand names isolated",
+    "Working hours with Arabic day names and salon-local time"
+   ],
+   "a11y": [
+    "Each section has a heading for rotor navigation",
+    "Images have meaningful alt text or are decorative",
+    "Sticky action never covers the last item (focus.scroll-clearance)"
+   ],
+   "accept": [
+    "Same profile from Home, Explore and deep link (NS-03, NS-04, NS-08)",
+    "Price qualifiers never hidden",
+    "No reviews state handled without fake ratings"
+   ],
+   "scen": [
+    "NS-03",
+    "NS-04",
+    "NS-08",
+    "NS-10"
+   ],
+   "screens": [
+    "SCR-SALON",
+    "SCR-SERVICE",
+    "SCR-SPECIALIST"
+   ],
+   "journeys": [
+    "Nearby discovery",
+    "Service search",
+    "Salon evaluation",
+    "Service selection"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Conditional",
+    "RG-06": "Conditional",
+    "RG-07": "Conditional",
+    "RG-08": "Required",
+    "RG-09": "Conditional",
+    "RG-10": "Conditional",
+    "RG-11": "Conditional",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-05",
+   "brief_id": "ST-05",
+   "name": "Authentication",
+   "ar": "تسجيل الدخول",
+   "fam": "Task",
+   "modules": [
+    "Account",
+    "Booking"
+   ],
+   "cls": "SH-04 Task",
+   "mode": "Focused task",
+   "ch10": "—",
+   "dc": "Authentication",
+   "basis": "approved",
+   "src": "Ch06 §3.9 (nav hidden), §5.5–5.6; Ch09 §4.7; Ch05 IN-03/IN-04; Ch01 §6.2 (Low)",
+   "purpose": "Verify the customer's mobile number when a protected action needs it, then return to the stage they came from.",
+   "header": "HD-05 (close or back; distinct behaviours)",
+   "nav": "Hidden",
+   "density": "Low",
+   "width": "layout.content.auth",
+   "scroll": "Usually fits; scrolls when keyboard and enlarged text need it",
+   "content": [
+    "CT-05"
+   ],
+   "action": "PA-02",
+   "req": [
+    "CR-NV-01",
+    "IN-03",
+    "BT-01"
+   ],
+   "opt": [
+    "BT-04",
+    "CL-14"
+   ],
+   "cond": [
+    "IN-04",
+    "LD-02",
+    "CR-SS-02",
+    "OV-05"
+   ],
+   "hier": [
+    "Why sign-in is needed now (context)",
+    "Mobile number with +966 default",
+    "Primary continue action",
+    "Terms and privacy reference"
+   ],
+   "hier_note": "OTP step reuses this template with IN-04.",
+   "inter": [
+    "Return to the valid booking stage after verification; never auto-submit (Ch06 §5.6)",
+    "Resend code is a text action with countdown",
+    "Paste and SMS autofill supported for OTP"
+   ],
+   "loc": [
+    "Phone number and OTP digits always LTR inside RTL layout",
+    "Country code fixed at +966 by default and editable"
+   ],
+   "a11y": [
+    "Field labels persist (not placeholder-only)",
+    "Errors announced and tied to the field",
+    "OTP is one accessible group, not six unlabeled boxes"
+   ],
+   "accept": [
+    "No onboarding questionnaire (brief §47)",
+    "Guest browsing never forced through this screen (Ch06 §5.5)",
+    "Interrupted sign-in resumes the booking (FX-11)"
+   ],
+   "scen": [
+    "NS-09",
+    "NS-16",
+    "NS-31",
+    "NS-32"
+   ],
+   "screens": [
+    "SCR-AUTH",
+    "SCR-OTP"
+   ],
+   "journeys": [
+    "Booking submission"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Not used"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "not applicable",
+    "partial": "not applicable",
+    "empty": "not applicable",
+    "selected": "not applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "applicable",
+    "verified failure": "applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-06",
+   "brief_id": "ST-06",
+   "name": "Standard form",
+   "ar": "نموذج قياسي",
+   "fam": "Task",
+   "modules": [
+    "Account",
+    "Bookings"
+   ],
+   "cls": "SH-04 Task / SH-06 Supporting",
+   "mode": "Focused task",
+   "ch10": "Form",
+   "dc": "Form",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Form; Ch06 §5.10–5.11, §7.14; Ch05 §5 inputs",
+   "purpose": "Enter or edit information in one form: profile details, review submission, contact details.",
+   "header": "HD-03 (back) or HD-05 inside a task",
+   "nav": "Context-dependent",
+   "density": "Low–medium (SR-D08)",
+   "width": "layout.content.form",
+   "scroll": "Vertical; focused field scrolls into view above keyboard",
+   "content": [
+    "CT-05"
+   ],
+   "action": "PA-02",
+   "req": [
+    "CR-NV-01",
+    "IN-01",
+    "BT-01"
+   ],
+   "opt": [
+    "IN-03",
+    "IN-05",
+    "IN-06",
+    "IN-07",
+    "IN-08",
+    "IN-09",
+    "SL-06",
+    "SL-07",
+    "BT-02"
+   ],
+   "cond": [
+    "LD-02",
+    "CR-SS-02",
+    "OV-03",
+    "OV-05",
+    "IN-12",
+    "LD-06"
+   ],
+   "hier": [
+    "Form purpose",
+    "Fields in task order with labels and helper text",
+    "Save or submit"
+   ],
+   "hier_note": "Reuse verified information instead of asking again (Ch06 §5.10).",
+   "inter": [
+    "Validation on submit and on blur for format errors",
+    "Unsaved-changes warning only when changes are meaningful (Ch06 §7.14)"
+   ],
+   "loc": [
+    "Email and numbers LTR inside RTL fields",
+    "Labels on the inline start"
+   ],
+   "a11y": [
+    "Focus moves to the first error on submit",
+    "Required fields marked in text, not colour alone"
+   ],
+   "accept": [
+    "One form, one primary action",
+    "No pre-selected optional marketing consent (Ch06 §5.9)"
+   ],
+   "scen": [
+    "NS-33",
+    "NS-34"
+   ],
+   "screens": [
+    "SCR-REVIEW-SUBMIT",
+    "SCR-PROFILE-EDIT"
+   ],
+   "journeys": [
+    "Review submission"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Optional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Conditional",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "not applicable",
+    "empty": "not applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "applicable",
+    "verified failure": "applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-07",
+   "brief_id": "ST-07",
+   "name": "Focused selection",
+   "ar": "اختيار مركّز",
+   "fam": "Booking task",
+   "modules": [
+    "Booking"
+   ],
+   "cls": "SH-04 Task",
+   "mode": "Focused task",
+   "ch10": "Focused selection",
+   "dc": "Service selection",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Focused selection; Ch06 §3.9, §5.4, §5.11; Ch09 §8.3–8.6; Ch01 §6.2",
+   "purpose": "Choose services, specialist or branch for a booking, with the running total always visible.",
+   "header": "HD-05",
+   "nav": "Hidden (replaced by the action footer)",
+   "density": "High (services) / Medium–high (specialists)",
+   "width": "layout.content.booking",
+   "scroll": "Vertical list; category tabs may pin under the header",
+   "content": [
+    "CT-06",
+    "CT-01"
+   ],
+   "action": "PA-04",
+   "req": [
+    "CR-NV-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02"
+   ],
+   "opt": [
+    "CL-04",
+    "SL-09",
+    "SL-01",
+    "CL-14"
+   ],
+   "cond": [
+    "CL-05",
+    "CL-15",
+    "SL-07",
+    "SL-06",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "hier": [
+    "Booking context (salon, branch)",
+    "Options with name, price and qualifier, duration",
+    "Selected state with check mark",
+    "Running count and total with qualifier"
+   ],
+   "hier_note": "Single eligible branch or specialist is resolved without a selection step (Ch09 §8.3).",
+   "inter": [
+    "Selection is immediate and reversible",
+    "Optional paid additions default unselected (Ch09 §8.5)",
+    "Changing a service revalidates only affected selections (Ch06 §5.12)"
+   ],
+   "loc": [
+    "Totals and qualifiers in the Ch08 format with ر.س"
+   ],
+   "a11y": [
+    "Selected state announced; not colour alone",
+    "Footer total announced politely on change"
+   ],
+   "accept": [
+    "No bottom navigation",
+    "Flexible specialist never shown as a named assignment (Ch09 §8.6)",
+    "Total never shown as final when uncertain (Ch09 §9.2)"
+   ],
+   "scen": [
+    "NS-11",
+    "NS-13",
+    "NS-14",
+    "NS-15"
+   ],
+   "screens": [
+    "SCR-BOOK-SERVICES",
+    "SCR-BOOK-SPECIALIST"
+   ],
+   "journeys": [
+    "Service selection",
+    "Rebooking"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Optional",
+    "RG-04": "Optional",
+    "RG-05": "Required",
+    "RG-06": "Conditional",
+    "RG-07": "Required",
+    "RG-08": "Conditional",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-08",
+   "brief_id": "ST-08",
+   "name": "Configuration",
+   "ar": "إعداد الخدمة",
+   "fam": "Booking task",
+   "modules": [
+    "Booking"
+   ],
+   "cls": "SH-04 Task (conditional stage)",
+   "mode": "Focused task or Temporary",
+   "ch10": "Focused selection / Temporary interface",
+   "dc": "— (new)",
+   "basis": "proposed",
+   "src": "Ch06 §5.4, §5.11 (inline or bottom sheet), §5.12; Ch09 §8.3, §8.5",
+   "purpose": "Resolve required variants and optional add-ons for a selected service, only when the service needs it.",
+   "header": "HD-05 when shown as a step; OV-02 sheet title when temporary",
+   "nav": "Hidden",
+   "density": "Medium",
+   "width": "layout.content.booking",
+   "scroll": "Fits in a sheet; scrolls when options are long",
+   "content": [
+    "CT-06"
+   ],
+   "action": "PA-04",
+   "req": [
+    "CL-15",
+    "CR-TX-02",
+    "BT-01"
+   ],
+   "opt": [
+    "CL-14",
+    "OV-01",
+    "CR-NV-01"
+   ],
+   "cond": [
+    "SL-07",
+    "SL-06",
+    "OV-02",
+    "CR-SS-02",
+    "CR-TX-01"
+   ],
+   "hier": [
+    "Service being configured",
+    "Required variant (one choice)",
+    "Optional add-ons with +price and +duration",
+    "Updated total"
+   ],
+   "hier_note": "Default presentation is inline or a bottom sheet (Ch06 §5.11). A full-screen configuration step needs approval (SR-D06).",
+   "inter": [
+    "Skipped entirely when the service has no variants (NS-11)",
+    "Required variant blocks continue until chosen, with a clear message"
+   ],
+   "loc": [
+    "+50 ر.س format for additions"
+   ],
+   "a11y": [
+    "Variant group is a radio group with a group label",
+    "Add-ons are checkboxes with price in the accessible name"
+   ],
+   "accept": [
+    "Never auto-selects paid add-ons",
+    "Price and duration change shown before continuing"
+   ],
+   "scen": [
+    "NS-11",
+    "NS-12",
+    "NS-15"
+   ],
+   "screens": [
+    "SCR-BOOK-CONFIG"
+   ],
+   "journeys": [
+    "Service selection"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Not used",
+    "RG-05": "Required",
+    "RG-06": "Required",
+    "RG-07": "Required",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "not applicable",
+    "empty": "not applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-09",
+   "brief_id": "ST-09",
+   "name": "Scheduling",
+   "ar": "اختيار الموعد",
+   "fam": "Booking task",
+   "modules": [
+    "Booking",
+    "Bookings"
+   ],
+   "cls": "SH-04 Task",
+   "mode": "Focused task",
+   "ch10": "Focused selection (appointment)",
+   "dc": "Appointment selection",
+   "basis": "approved",
+   "src": "Ch06 §5.11 (date and time on one screen), §7.10; Ch09 §8.7; Ch01 §6.2 (High)",
+   "purpose": "Choose a verified available date and time in salon-local time, for a new booking or a reschedule.",
+   "header": "HD-05",
+   "nav": "Hidden",
+   "density": "High",
+   "width": "layout.content.booking",
+   "scroll": "Date strip scrolls horizontally; slots scroll vertically",
+   "content": [
+    "CT-07"
+   ],
+   "action": "PA-04",
+   "req": [
+    "CR-NV-01",
+    "SL-10",
+    "IN-10",
+    "CR-TX-01"
+   ],
+   "opt": [
+    "CL-05",
+    "CL-14",
+    "CR-TX-02"
+   ],
+   "cond": [
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "hier": [
+    "Booking context and duration",
+    "Dates with availability",
+    "Time slots, unavailable ones distinguishable",
+    "Selected appointment in the footer"
+   ],
+   "hier_note": "A selected appointment is not necessarily reserved (Ch09 §8.7); hold behaviour follows the booking engine.",
+   "inter": [
+    "Changing date retrieves new slots and keeps unaffected choices",
+    "Unavailable slot on return asks for a replacement (NS-22)"
+   ],
+   "loc": [
+    "Arabic day and month names; time with صباحًا/مساءً per Ch08",
+    "Date strip starts at the inline start"
+   ],
+   "a11y": [
+    "Each slot has full date and time in its accessible name",
+    "Unavailable slots are disabled and announced as unavailable"
+   ],
+   "accept": [
+    "Date and time on one screen where practical",
+    "Times in salon-local time",
+    "Reschedule keeps the existing booking context (Ch06 §5.15)"
+   ],
+   "scen": [
+    "NS-14",
+    "NS-22"
+   ],
+   "screens": [
+    "SCR-BOOK-TIME",
+    "SCR-RESCHEDULE"
+   ],
+   "journeys": [
+    "Appointment selection",
+    "Rescheduling",
+    "Rebooking"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Not used",
+    "RG-05": "Required",
+    "RG-06": "Not used",
+    "RG-07": "Conditional",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-10",
+   "brief_id": "ST-10",
+   "name": "Transaction review",
+   "ar": "مراجعة الحجز",
+   "fam": "Booking task",
+   "modules": [
+    "Booking"
+   ],
+   "cls": "SH-04 Task",
+   "mode": "Focused task",
+   "ch10": "Transaction review",
+   "dc": "Booking review",
+   "basis": "approved",
+   "src": "Ch10 §10.8; Ch09 §9.2–9.5, §10.1; Ch06 §5.8, §5.14, §7.13; Ch01 §6.2",
+   "purpose": "One coherent summary of the material commercial commitment, followed by one explicit booking action.",
+   "header": "HD-05",
+   "nav": "Hidden",
+   "density": "Medium–high",
+   "width": "layout.content.booking",
+   "scroll": "Vertical summary; confirmation footer fixed",
+   "content": [
+    "CT-08"
+   ],
+   "action": "PA-06",
+   "req": [
+    "CR-NV-01",
+    "CL-12",
+    "CR-TX-02",
+    "CL-14",
+    "CR-TX-01",
+    "BT-01"
+   ],
+   "opt": [
+    "IN-07",
+    "BT-04",
+    "OV-01"
+   ],
+   "cond": [
+    "LD-02",
+    "CR-SS-02",
+    "CR-SS-03",
+    "OV-02"
+   ],
+   "hier": [
+    "Salon and branch",
+    "Services, variants and authorized add-ons",
+    "Specialist or assignment policy",
+    "Date, time and duration",
+    "Price, qualifiers and total",
+    "Payment arrangement: الدفع في الصالون",
+    "Cancellation and rescheduling conditions",
+    "Final action"
+   ],
+   "hier_note": "Each section has its own edit action that does not reset the booking (Ch09 §9.4).",
+   "inter": [
+    "Final label: تأكيد الحجز (instant) or إرسال طلب الحجز (request-based), known before submit",
+    "No extra confirmation dialog after the final action (Ch06 §5.14)",
+    "Processing state disables repeat submission"
+   ],
+   "loc": [
+    "Total range and qualifier in Ch08 format",
+    "Booking model stated in plain Arabic"
+   ],
+   "a11y": [
+    "Summary uses headings and description lists",
+    "Processing and outcome announced"
+   ],
+   "accept": [
+    "No card entry or deposit unless separately approved (Ch09 §9.5)",
+    "Cancellation terms visible before commitment",
+    "Uncertain totals never shown as final"
+   ],
+   "scen": [
+    "NS-16",
+    "NS-23",
+    "NS-25",
+    "NS-26"
+   ],
+   "screens": [
+    "SCR-BOOK-REVIEW"
+   ],
+   "journeys": [
+    "Booking submission",
+    "Rebooking"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Not used",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Required",
+    "RG-08": "Required",
+    "RG-09": "Conditional",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "not applicable",
+    "selected": "not applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "applicable",
+    "unknown": "applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-11",
+   "brief_id": "ST-11",
+   "name": "Transaction outcome",
+   "ar": "نتيجة الحجز",
+   "fam": "Outcome",
+   "modules": [
+    "Booking",
+    "Bookings"
+   ],
+   "cls": "SH-05 Outcome",
+   "mode": "Outcome",
+   "ch10": "Outcome",
+   "dc": "Confirmation",
+   "basis": "approved",
+   "src": "Ch06 §3.9, §7.8, §7.13; Ch09 §10.1–10.4; Ch07 FB-05, ST-17–ST-20; Ch01 §6.2 (Low)",
+   "purpose": "Communicate the authoritative booking result and the next action on one screen.",
+   "header": "None (dedicated outcome layout) with a close action",
+   "nav": "Hidden",
+   "density": "Low",
+   "width": "layout.content.booking",
+   "scroll": "Usually fits; booking record scrolls if long",
+   "content": [
+    "CT-10",
+    "CT-08"
+   ],
+   "action": "PA-05",
+   "req": [
+    "CR-SS-04",
+    "SL-04",
+    "BT-01"
+   ],
+   "opt": [
+    "CL-12",
+    "CL-14",
+    "BT-02",
+    "BT-04"
+   ],
+   "cond": [
+    "CR-SS-03",
+    "CR-SS-02",
+    "LD-01"
+   ],
+   "hier": [
+    "Status headline",
+    "Booking reference",
+    "Salon, services, date and time",
+    "Amount or qualifier and payment arrangement",
+    "Next action"
+   ],
+   "hier_note": "Variants: request submitted, pending acceptance, confirmed, rescheduled, cancelled, completed, verified failure, unknown.",
+   "inter": [
+    "Back does not return to the submitted review (NS-27)",
+    "Unknown outcome verifies before any retry (Ch06 §7.13)"
+   ],
+   "loc": [
+    "Arabic copy from Ch09 §10.2; booking reference LTR"
+   ],
+   "a11y": [
+    "Status headline is the h1 and is announced on arrival",
+    "Status uses icon and text, not colour alone"
+   ],
+   "accept": [
+    "Request submitted is never presented as confirmed",
+    "Confirmation distinct from payment confirmation (Ch09 §9.5)",
+    "Unknown state offers عرض حجوزاتي and no blind retry"
+   ],
+   "scen": [
+    "NS-26",
+    "NS-27"
+   ],
+   "screens": [
+    "SCR-BOOK-OUTCOME"
+   ],
+   "journeys": [
+    "Booking submission",
+    "Rescheduling",
+    "Cancellation",
+    "Rebooking"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Optional",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Optional",
+    "RG-08": "Optional",
+    "RG-09": "Required",
+    "RG-10": "Required",
+    "RG-11": "Prohibited",
+    "RG-12": "Not used"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "not applicable",
+    "empty": "not applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "not applicable",
+    "processing": "not applicable",
+    "pending": "applicable",
+    "verified success": "applicable",
+    "verified failure": "applicable",
+    "unknown": "applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-12",
+   "brief_id": "ST-12",
+   "name": "Booking management",
+   "ar": "إدارة الحجوزات",
+   "fam": "Management",
+   "modules": [
+    "Bookings"
+   ],
+   "cls": "SH-01 Root (Bookings) / SH-03 Entity (booking details)",
+   "mode": "Browsing / Contextual",
+   "ch10": "Collection (booking history)",
+   "dc": "— (Collection + Entity)",
+   "basis": "proposed",
+   "src": "Ch06 §4.2 Bookings, §4.3, §5.15; Ch09 §10.4–10.5, §12.7, §17.2–17.3",
+   "purpose": "See upcoming, pending and previous bookings, open one booking record and manage it: reschedule, cancel, rebook, review.",
+   "header": "HD-02 (حجوزاتي root) / HD-04 (booking details)",
+   "nav": "Visible on root; context-dependent on details",
+   "density": "Medium–high (upcoming) / High (history)",
+   "width": "layout.content.booking",
+   "scroll": "Vertical",
+   "content": [
+    "CT-01",
+    "CT-08",
+    "CT-10"
+   ],
+   "action": "PA-05",
+   "req": [
+    "CR-NV-01",
+    "SL-09",
+    "CL-07",
+    "SL-04"
+   ],
+   "opt": [
+    "CL-08",
+    "CL-12",
+    "CL-14",
+    "BT-02",
+    "BT-04"
+   ],
+   "cond": [
+    "BT-05",
+    "BT-06",
+    "OV-03",
+    "OV-02",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "CR-SS-03",
+    "CR-NV-02"
+   ],
+   "hier": [
+    "Segment: upcoming, pending requests, previous",
+    "Booking cards with status, salon, date, services",
+    "Booking details: reference, status, appointment, services, price, payment, policies",
+    "Management actions"
+   ],
+   "hier_note": "Reschedule reuses TP-09; cancellation reuses TP-15 with consequences; review submission reuses TP-06.",
+   "inter": [
+    "Cancellation explains consequences before commitment (Ch09 §10.5)",
+    "Rescheduling preserves the existing booking context",
+    "Rebook restores eligible choices and revalidates"
+   ],
+   "loc": [
+    "Status labels from Ch09 §10.2",
+    "Dates in salon-local time"
+   ],
+   "a11y": [
+    "Segmented control exposes selected tab",
+    "Destructive action is distinct and confirmed proportionately"
+   ],
+   "accept": [
+    "Pending requests separate from confirmed bookings",
+    "No invented cancellation deadlines or fees (Ch09 §10.5)",
+    "Empty state leads to discovery"
+   ],
+   "scen": [
+    "NS-09",
+    "NS-27",
+    "NS-30"
+   ],
+   "screens": [
+    "SCR-BOOKINGS",
+    "SCR-BOOKING"
+   ],
+   "journeys": [
+    "Upcoming booking access",
+    "Rescheduling",
+    "Cancellation",
+    "Rebooking",
+    "Review submission"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Optional",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Optional",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Conditional",
+    "RG-11": "Required",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "applicable",
+    "verified success": "applicable",
+    "verified failure": "applicable",
+    "unknown": "applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-13",
+   "brief_id": "ST-13",
+   "name": "Account and settings",
+   "ar": "الحساب والإعدادات",
+   "fam": "Account",
+   "modules": [
+    "Account"
+   ],
+   "cls": "SH-01 Root (Account) / SH-06 Supporting (settings)",
+   "mode": "Browsing / Contextual",
+   "ch10": "Settings",
+   "dc": "Settings",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Settings; Ch06 §4.2 Account; Ch09 §14.5, §18.3–18.4; Ch01 §6.2 (High)",
+   "purpose": "Personal information, favourites, notification preferences, language, help, legal and account management.",
+   "header": "HD-02 (حسابي root) / HD-03 (settings child)",
+   "nav": "Visible on root; context-dependent on children",
+   "density": "High",
+   "width": "layout.content.form",
+   "scroll": "Vertical grouped list",
+   "content": [
+    "CT-11"
+   ],
+   "action": "PA-01",
+   "req": [
+    "CR-NV-01",
+    "CL-11"
+   ],
+   "opt": [
+    "SL-08",
+    "SL-07",
+    "CR-FD-02",
+    "BT-06"
+   ],
+   "cond": [
+    "OV-03",
+    "OV-02",
+    "OV-05",
+    "CR-SS-02",
+    "CR-NV-02",
+    "LD-01"
+   ],
+   "hier": [
+    "Customer identity",
+    "Groups: account, preferences, support and legal",
+    "Sign out and account management last"
+   ],
+   "hier_note": "Account deletion follows Ch09 §18.4 with proportionate confirmation.",
+   "inter": [
+    "Toggles apply immediately with feedback",
+    "Language change re-renders direction without losing context"
+   ],
+   "loc": [
+    "Language switch flips direction; icons that imply direction mirror"
+   ],
+   "a11y": [
+    "Toggles are switches with state",
+    "Groups have headings"
+   ],
+   "accept": [
+    "No pre-selected marketing consent",
+    "Sign out clears private context (NS-31)"
+   ],
+   "scen": [
+    "NS-31",
+    "NS-32",
+    "NS-35",
+    "NS-36"
+   ],
+   "screens": [
+    "SCR-ACCOUNT",
+    "SCR-SETTINGS",
+    "SCR-NOTIF-PREFS",
+    "SCR-ACCOUNT-MANAGE"
+   ],
+   "journeys": [],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Optional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Optional",
+    "RG-11": "Conditional",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "not applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "applicable",
+    "verified failure": "applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-14",
+   "brief_id": "ST-14",
+   "name": "Supporting content",
+   "ar": "محتوى مساند",
+   "fam": "Supporting",
+   "modules": [
+    "Account",
+    "Explore",
+    "Booking"
+   ],
+   "cls": "SH-06 Supporting",
+   "mode": "Contextual",
+   "ch10": "Supporting content",
+   "dc": "Supporting information",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Supporting content; Ch06 §4.2, §5.15 customer support",
+   "purpose": "Help, terms, privacy and policies at a readable measure, reachable from the relevant context.",
+   "header": "HD-03",
+   "nav": "Context-dependent",
+   "density": "Medium",
+   "width": "layout.content.reading",
+   "scroll": "Vertical reading",
+   "content": [
+    "CT-09",
+    "CT-01"
+   ],
+   "action": "PA-01",
+   "req": [
+    "CR-NV-01",
+    "CL-14"
+   ],
+   "opt": [
+    "OV-01",
+    "CL-11",
+    "BT-04",
+    "CR-FD-02"
+   ],
+   "cond": [
+    "LD-03",
+    "CR-SS-02",
+    "CR-NV-02"
+   ],
+   "hier": [
+    "Title",
+    "Last updated (where applicable)",
+    "Sections with headings",
+    "Related links or contact"
+   ],
+   "hier_note": "Legal text comes from the approved source; this template sets layout only.",
+   "inter": [
+    "Long sections expand inline",
+    "Links open in-app where possible and keep the return path"
+   ],
+   "loc": [
+    "Reading measure applies to both scripts; Arabic line height from REG-02"
+   ],
+   "a11y": [
+    "Real headings, not bold paragraphs",
+    "Supports enlarged text without horizontal scroll"
+   ],
+   "accept": [
+    "Reading width ≤ layout.content.reading",
+    "No decorative cards around text"
+   ],
+   "scen": [
+    "NS-33",
+    "NS-34"
+   ],
+   "screens": [
+    "SCR-HELP",
+    "SCR-TERMS",
+    "SCR-PRIVACY"
+   ],
+   "journeys": [
+    "Customer support"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Conditional",
+    "RG-03": "Not used",
+    "RG-04": "Required",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Required",
+    "RG-09": "Conditional",
+    "RG-10": "Not used",
+    "RG-11": "Conditional",
+    "RG-12": "Conditional"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "not applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-15",
+   "brief_id": "ST-15",
+   "name": "Temporary interface",
+   "ar": "واجهة مؤقتة",
+   "fam": "Temporary",
+   "modules": [
+    "All"
+   ],
+   "cls": "Not a destination (Ch06 §4.1)",
+   "mode": "Temporary",
+   "ch10": "Temporary interface",
+   "dc": "—",
+   "basis": "approved",
+   "src": "Ch10 §10.8 Temporary interface; Ch06 §3.9, §4.1; Ch05 §10 OV-01–07",
+   "purpose": "Filters, sorting, variant choice, cancellation confirmation, gallery and messages over the current screen, without leaving it.",
+   "header": "Sheet or dialog title with close (inside OV-02/OV-03); OV-07 full-screen has its own close",
+   "nav": "Underlying context kept; nav hidden in full-screen gallery",
+   "density": "Medium",
+   "width": "sheet full width; dialog.max-width",
+   "scroll": "Sheet content scrolls; dialog fits",
+   "content": [
+    "CT-06",
+    "CT-09"
+   ],
+   "action": "PA-05",
+   "req": [
+    "OV-02"
+   ],
+   "opt": [
+    "SL-01",
+    "SL-07",
+    "SL-06",
+    "BT-01",
+    "BT-02",
+    "BT-04"
+   ],
+   "cond": [
+    "OV-03",
+    "OV-04",
+    "OV-05",
+    "OV-06",
+    "OV-07",
+    "BT-05"
+   ],
+   "hier": [
+    "Title",
+    "Options or message",
+    "Apply / confirm and cancel"
+   ],
+   "hier_note": "Temporary interfaces are not destinations and get no screen ID.",
+   "inter": [
+    "Focus moves in, is contained and returns on close",
+    "Escape and scrim tap close where dismissal is safe"
+   ],
+   "loc": [
+    "Sheet handle and actions mirror; close sits at the inline end"
+   ],
+   "a11y": [
+    "Dialog role and accessible name",
+    "Scrim not the only way to close"
+   ],
+   "accept": [
+    "Underlying context preserved (Ch06 §3.9)",
+    "No stacked dialogs"
+   ],
+   "scen": [
+    "NS-05",
+    "NS-06"
+   ],
+   "screens": [
+    "SCR-CANCEL",
+    "SCR-GALLERY"
+   ],
+   "journeys": [
+    "Cancellation"
+   ],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Not used",
+    "RG-03": "Not used",
+    "RG-04": "Optional",
+    "RG-05": "Optional",
+    "RG-06": "Optional",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Conditional",
+    "RG-10": "Optional",
+    "RG-11": "Prohibited",
+    "RG-12": "Required"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "applicable",
+    "partial": "applicable",
+    "empty": "applicable",
+    "selected": "applicable",
+    "disabled": "applicable",
+    "validation error": "applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  },
+  {
+   "id": "TP-16",
+   "brief_id": "ST-16",
+   "name": "System recovery",
+   "ar": "الاستعادة",
+   "fam": "System",
+   "modules": [
+    "All"
+   ],
+   "cls": "Screen-level state EP-03 (not a destination)",
+   "mode": "Contextual",
+   "ch10": "—",
+   "dc": "—",
+   "basis": "proposed",
+   "src": "Ch07 EP-03, ER-01–12, ST-14/15/21/22; Ch06 §6.3–6.5, §7.10",
+   "purpose": "Explain why the destination cannot show and give a meaningful way forward: retry, sign in, fallback destination.",
+   "header": "HD-03 with a meaningful fallback back target (Ch06 §6.5)",
+   "nav": "Context-dependent",
+   "density": "Low",
+   "width": "layout.content.form",
+   "scroll": "Usually fits",
+   "content": [
+    "CT-10"
+   ],
+   "action": "PA-05",
+   "req": [
+    "CR-SS-02",
+    "BT-01"
+   ],
+   "opt": [
+    "BT-04",
+    "CR-NV-01",
+    "CR-NV-03"
+   ],
+   "cond": [
+    "CR-SS-01",
+    "LD-02",
+    "CR-NV-02"
+   ],
+   "hier": [
+    "What happened in plain language",
+    "What the customer can do",
+    "Retry or fallback action"
+   ],
+   "hier_note": "Cases: offline, invalid link, removed salon, unavailable service, expired offer, unauthorized, authentication required, expired draft.",
+   "inter": [
+    "Never a dead end (Ch06 §6.4)",
+    "Private information is never exposed by a link alone (Ch06 §6.3)"
+   ],
+   "loc": [
+    "Copy from Ch07 ER register"
+   ],
+   "a11y": [
+    "Message announced on arrival",
+    "Retry keeps focus on the action"
+   ],
+   "accept": [
+    "Every case has a next action",
+    "Fallback is Explore, Home, حجوزاتي or the relevant recovery (Ch06 §6.5)"
+   ],
+   "scen": [
+    "NS-08",
+    "NS-09",
+    "NS-10",
+    "NS-25"
+   ],
+   "screens": [
+    "SCR-RECOVERY"
+   ],
+   "journeys": [],
+   "impl": "Unknown (no app access)",
+   "verify": "Not run",
+   "approval": "Proposed in REG-05 v1.0.0 (awaiting owner approval)",
+   "regions": {
+    "RG-01": "Required",
+    "RG-02": "Not used",
+    "RG-03": "Not used",
+    "RG-04": "Optional",
+    "RG-05": "Not used",
+    "RG-06": "Not used",
+    "RG-07": "Not used",
+    "RG-08": "Optional",
+    "RG-09": "Required",
+    "RG-10": "Required",
+    "RG-11": "Conditional",
+    "RG-12": "Prohibited"
+   },
+   "states": {
+    "default": "applicable",
+    "loading": "not applicable",
+    "partial": "not applicable",
+    "empty": "not applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable",
+    "validation error": "not applicable",
+    "retrieval failure": "applicable",
+    "processing": "applicable",
+    "pending": "not applicable",
+    "verified success": "not applicable",
+    "verified failure": "not applicable",
+    "unknown": "not applicable",
+    "recovery": "applicable"
+   }
+  }
+ ],
+ "screens": [
+  {
+   "id": "SCR-SPLASH",
+   "en": "Splash",
+   "ar": "شاشة البداية",
+   "module": "App launch",
+   "role": "System",
+   "template": "—",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "None",
+   "components": [],
+   "states": [],
+   "exc": "No template: system launch (Ch09 §4.2), SR-D12",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-HOME",
+   "en": "Home",
+   "ar": "الرئيسية",
+   "module": "Home",
+   "role": "SH-01",
+   "template": "TP-01",
+   "id_src": "Ch06 §4.8",
+   "mock": "Main",
+   "mock_cards": [
+    "BookingCard",
+    "BottomNav",
+    "Header",
+    "SalonDiscoveryCard",
+    "SearchField"
+   ],
+   "nav": "Visible (PN-01)",
+   "commercial": "Listing prices with qualifiers",
+   "components": [
+    "CR-NV-01",
+    "IN-02",
+    "CL-01",
+    "CR-NV-02",
+    "CL-14",
+    "SL-05",
+    "LD-04",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "Section order awaits homepage spec (SR-D10)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-EXPLORE",
+   "en": "Explore",
+   "ar": "استكشاف",
+   "module": "Explore",
+   "role": "SH-01",
+   "template": "TP-02",
+   "id_src": "Ch06 §4.8",
+   "mock": "Explore",
+   "mock_cards": [
+    "BottomNav",
+    "FilterChip",
+    "Header",
+    "SalonDiscoveryCard",
+    "SearchField"
+   ],
+   "nav": "Visible (PN-02)",
+   "commercial": "Listing prices with qualifiers",
+   "components": [
+    "CR-NV-01",
+    "IN-02",
+    "CL-02",
+    "CR-NV-02",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-04"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-SEARCH",
+   "en": "Search results",
+   "ar": "نتائج البحث",
+   "module": "Explore",
+   "role": "SH-02",
+   "template": "TP-02",
+   "id_src": "Ch06 §4.8",
+   "mock": "Search",
+   "mock_cards": [
+    "BottomNav",
+    "BottomSheet",
+    "FilterChip",
+    "Header",
+    "SalonSearchResult",
+    "SearchField",
+    "SystemStates"
+   ],
+   "nav": "Visible where appropriate",
+   "commercial": "Matching service price",
+   "components": [
+    "CR-NV-01",
+    "IN-02",
+    "CL-02",
+    "CR-NV-02",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-04"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-SALON",
+   "en": "Salon profile",
+   "ar": "تفاصيل الصالون",
+   "module": "Explore",
+   "role": "SH-03",
+   "template": "TP-04",
+   "id_src": "Ch06 §4.8",
+   "mock": "Salon",
+   "mock_cards": [
+    "BookingFooter",
+    "BottomSheet",
+    "Button",
+    "Header",
+    "Radio",
+    "ServiceRow",
+    "Toast"
+   ],
+   "nav": "Context-dependent",
+   "commercial": "Service prices, running total",
+   "components": [
+    "CR-NV-01",
+    "CR-CT-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02",
+    "LD-03",
+    "LD-04",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-07",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "Nav vs sticky action (SR-D04); header HD-03/HD-04 (SR-D05)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-SERVICE",
+   "en": "Service details",
+   "ar": "تفاصيل الخدمة",
+   "module": "Explore",
+   "role": "SH-03",
+   "template": "TP-04",
+   "id_src": "Ch06 §4.8",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "Price, qualifier, variants",
+   "components": [
+    "CR-NV-01",
+    "CR-CT-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02",
+    "LD-03",
+    "LD-04",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-07",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-SPECIALIST",
+   "en": "Specialist profile",
+   "ar": "تفاصيل الأخصائية",
+   "module": "Explore",
+   "role": "SH-03",
+   "template": "TP-04",
+   "id_src": "Ch06 §4.8",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "Specialist-specific price where applicable",
+   "components": [
+    "CR-NV-01",
+    "CR-CT-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02",
+    "LD-03",
+    "LD-04",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02",
+    "OV-07",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-SERVICES",
+   "en": "Service selection",
+   "ar": "اختيار الخدمات",
+   "module": "Booking",
+   "role": "SH-04",
+   "template": "TP-07",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "Running total",
+   "components": [
+    "CR-NV-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02",
+    "CL-05",
+    "CL-15",
+    "SL-07",
+    "SL-06",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "May be inline on the salon profile (booking engine decides, Ch06 §5.4)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-CONFIG",
+   "en": "Service configuration",
+   "ar": "إعداد الخدمة",
+   "module": "Booking",
+   "role": "SH-04",
+   "template": "TP-08",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "Variant price, +add-ons",
+   "components": [
+    "CL-15",
+    "CR-TX-02",
+    "BT-01",
+    "SL-07",
+    "SL-06",
+    "OV-02",
+    "CR-SS-02",
+    "CR-TX-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "Conditional; usually a sheet (SR-D06)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-SPECIALIST",
+   "en": "Specialist selection",
+   "ar": "اختيار الأخصائية",
+   "module": "Booking",
+   "role": "SH-04",
+   "template": "TP-07",
+   "id_src": "REG-05 proposed",
+   "mock": "Time",
+   "mock_cards": [
+    "BookingFooter",
+    "Button",
+    "DateSelector",
+    "Header",
+    "SpecialistRow",
+    "TimeSlots"
+   ],
+   "nav": "Hidden",
+   "commercial": "Specialist-specific price",
+   "components": [
+    "CR-NV-01",
+    "CL-03",
+    "CR-TX-01",
+    "CR-TX-02",
+    "CL-05",
+    "CL-15",
+    "SL-07",
+    "SL-06",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "Shown on the appointment screen in the mockup",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-TIME",
+   "en": "Appointment selection",
+   "ar": "اختيار الموعد",
+   "module": "Booking",
+   "role": "SH-04",
+   "template": "TP-09",
+   "id_src": "REG-05 proposed",
+   "mock": "Time",
+   "mock_cards": [
+    "BookingFooter",
+    "Button",
+    "DateSelector",
+    "Header",
+    "SpecialistRow",
+    "TimeSlots"
+   ],
+   "nav": "Hidden",
+   "commercial": "Total in footer",
+   "components": [
+    "CR-NV-01",
+    "SL-10",
+    "IN-10",
+    "CR-TX-01",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-AUTH",
+   "en": "Sign in",
+   "ar": "تسجيل الدخول",
+   "module": "Authentication",
+   "role": "SH-04",
+   "template": "TP-05",
+   "id_src": "REG-05 proposed (Ch06 §4.3 lists authentication as canonical)",
+   "mock": "SignIn",
+   "mock_cards": [
+    "Button",
+    "Header",
+    "TextField"
+   ],
+   "nav": "Hidden",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "IN-03",
+    "BT-01",
+    "IN-04",
+    "LD-02",
+    "CR-SS-02",
+    "OV-05"
+   ],
+   "states": [
+    "default",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-OTP",
+   "en": "Verification code",
+   "ar": "رمز التحقق",
+   "module": "Authentication",
+   "role": "SH-04",
+   "template": "TP-05",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "IN-03",
+    "BT-01",
+    "IN-04",
+    "LD-02",
+    "CR-SS-02",
+    "OV-05"
+   ],
+   "states": [
+    "default",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-REVIEW",
+   "en": "Booking review",
+   "ar": "مراجعة الحجز",
+   "module": "Booking",
+   "role": "SH-04",
+   "template": "TP-10",
+   "id_src": "REG-05 proposed",
+   "mock": "Review",
+   "mock_cards": [
+    "BookingFooter",
+    "Button",
+    "Checkbox",
+    "Header",
+    "PriceSummary",
+    "ServiceRow"
+   ],
+   "nav": "Hidden",
+   "commercial": "Full commercial summary, payment arrangement",
+   "components": [
+    "CR-NV-01",
+    "CL-12",
+    "CR-TX-02",
+    "CL-14",
+    "CR-TX-01",
+    "BT-01",
+    "LD-02",
+    "CR-SS-02",
+    "CR-SS-03",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified failure",
+    "unknown",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOK-OUTCOME",
+   "en": "Booking outcome",
+   "ar": "نتيجة الحجز",
+   "module": "Booking",
+   "role": "SH-05",
+   "template": "TP-11",
+   "id_src": "REG-05 proposed",
+   "mock": "Confirmed",
+   "mock_cards": [
+    "Button",
+    "Header",
+    "PriceSummary",
+    "StatusIndicator"
+   ],
+   "nav": "Hidden",
+   "commercial": "Amount or qualifier, payment arrangement",
+   "components": [
+    "CR-SS-04",
+    "SL-04",
+    "BT-01",
+    "CR-SS-03",
+    "CR-SS-02",
+    "LD-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "pending",
+    "verified success",
+    "verified failure",
+    "unknown",
+    "recovery"
+   ],
+   "exc": "Rescheduled copy not in Ch09 §10.2 (SR-D07)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOKINGS",
+   "en": "My bookings",
+   "ar": "حجوزاتي",
+   "module": "Bookings",
+   "role": "SH-01",
+   "template": "TP-12",
+   "id_src": "Ch06 §4.8",
+   "mock": "Bookings",
+   "mock_cards": [
+    "BookingCard",
+    "BottomNav",
+    "Button",
+    "Header",
+    "Popover",
+    "SegmentedControl",
+    "StatusIndicator",
+    "SystemStates"
+   ],
+   "nav": "Visible (PN-03)",
+   "commercial": "Price per booking",
+   "components": [
+    "CR-NV-01",
+    "SL-09",
+    "CL-07",
+    "SL-04",
+    "BT-05",
+    "BT-06",
+    "OV-03",
+    "OV-02",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "CR-SS-03",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "pending",
+    "verified success",
+    "verified failure",
+    "unknown",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-BOOKING",
+   "en": "Booking details",
+   "ar": "تفاصيل الحجز",
+   "module": "Bookings",
+   "role": "SH-03",
+   "template": "TP-12",
+   "id_src": "Ch06 §4.8",
+   "mock": "Manage",
+   "mock_cards": [
+    "BookingCard",
+    "Button",
+    "Dialog",
+    "Header",
+    "PriceSummary",
+    "StatusIndicator"
+   ],
+   "nav": "Context-dependent",
+   "commercial": "Booked price, payment arrangement, policies",
+   "components": [
+    "CR-NV-01",
+    "SL-09",
+    "CL-07",
+    "SL-04",
+    "BT-05",
+    "BT-06",
+    "OV-03",
+    "OV-02",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "CR-SS-03",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "pending",
+    "verified success",
+    "verified failure",
+    "unknown",
+    "recovery"
+   ],
+   "exc": "Mockup is a colour review board showing four statuses at once",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-RESCHEDULE",
+   "en": "Reschedule",
+   "ar": "تعديل الموعد",
+   "module": "Bookings",
+   "role": "SH-04",
+   "template": "TP-09",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "Price protection (Ch09 §9.6)",
+   "components": [
+    "CR-NV-01",
+    "SL-10",
+    "IN-10",
+    "CR-TX-01",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-CANCEL",
+   "en": "Cancel booking",
+   "ar": "إلغاء الحجز",
+   "module": "Bookings",
+   "role": "Temporary",
+   "template": "TP-15",
+   "id_src": "REG-05 proposed",
+   "mock": "Manage",
+   "mock_cards": [
+    "BookingCard",
+    "Button",
+    "Dialog",
+    "Header",
+    "PriceSummary",
+    "StatusIndicator"
+   ],
+   "nav": "Underlying kept",
+   "commercial": "Applicable fees only where policy sets them",
+   "components": [
+    "OV-02",
+    "OV-03",
+    "OV-04",
+    "OV-05",
+    "OV-06",
+    "OV-07",
+    "BT-05"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "recovery"
+   ],
+   "exc": "Temporary interface; ID only if the booking engine makes it a screen",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-REVIEW-SUBMIT",
+   "en": "Review submission",
+   "ar": "تقييم الزيارة",
+   "module": "Bookings",
+   "role": "SH-04",
+   "template": "TP-06",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "IN-01",
+    "BT-01",
+    "LD-02",
+    "CR-SS-02",
+    "OV-03",
+    "OV-05",
+    "IN-12",
+    "LD-06"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-ACCOUNT",
+   "en": "Account",
+   "ar": "حسابي",
+   "module": "Account",
+   "role": "SH-01",
+   "template": "TP-13",
+   "id_src": "Ch06 §4.8",
+   "mock": "Account",
+   "mock_cards": [
+    "BottomNav",
+    "Header",
+    "SettingsRow",
+    "TextField",
+    "Toggle"
+   ],
+   "nav": "Visible (PN-04)",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-11",
+    "OV-03",
+    "OV-02",
+    "OV-05",
+    "CR-SS-02",
+    "CR-NV-02",
+    "LD-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-PROFILE-EDIT",
+   "en": "Personal information",
+   "ar": "المعلومات الشخصية",
+   "module": "Account",
+   "role": "SH-04",
+   "template": "TP-06",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "IN-01",
+    "BT-01",
+    "LD-02",
+    "CR-SS-02",
+    "OV-03",
+    "OV-05",
+    "IN-12",
+    "LD-06"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-FAVOURITES",
+   "en": "Favourites",
+   "ar": "المفضلة",
+   "module": "Account",
+   "role": "SH-02",
+   "template": "TP-03",
+   "id_src": "Ch06 §4.8",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "Listing prices",
+   "components": [
+    "CR-NV-01",
+    "CL-02",
+    "CL-08",
+    "CL-09",
+    "CL-10",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-05",
+    "OV-06"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-NOTIFICATIONS",
+   "en": "Notifications",
+   "ar": "الإشعارات",
+   "module": "Home",
+   "role": "SH-02",
+   "template": "TP-03",
+   "id_src": "Ch06 §4.8",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-02",
+    "CL-08",
+    "CL-09",
+    "CL-10",
+    "LD-05",
+    "CR-SS-01",
+    "CR-SS-02",
+    "OV-05",
+    "OV-06"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-SETTINGS",
+   "en": "Settings",
+   "ar": "الإعدادات",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-13",
+   "id_src": "Ch06 §4.8",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-11",
+    "OV-03",
+    "OV-02",
+    "OV-05",
+    "CR-SS-02",
+    "CR-NV-02",
+    "LD-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-NOTIF-PREFS",
+   "en": "Notification preferences",
+   "ar": "تفضيلات الإشعارات",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-13",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-11",
+    "OV-03",
+    "OV-02",
+    "OV-05",
+    "CR-SS-02",
+    "CR-NV-02",
+    "LD-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-ACCOUNT-MANAGE",
+   "en": "Account management",
+   "ar": "إدارة الحساب",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-13",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-11",
+    "OV-03",
+    "OV-02",
+    "OV-05",
+    "CR-SS-02",
+    "CR-NV-02",
+    "LD-01"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "verified success",
+    "verified failure",
+    "recovery"
+   ],
+   "exc": "Deletion per Ch09 §18.4",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-HELP",
+   "en": "Help",
+   "ar": "المساعدة",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-14",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-14",
+    "LD-03",
+    "CR-SS-02",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-TERMS",
+   "en": "Terms",
+   "ar": "الشروط والأحكام",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-14",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-14",
+    "LD-03",
+    "CR-SS-02",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-PRIVACY",
+   "en": "Privacy",
+   "ar": "سياسة الخصوصية",
+   "module": "Account",
+   "role": "SH-06",
+   "template": "TP-14",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-NV-01",
+    "CL-14",
+    "LD-03",
+    "CR-SS-02",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "retrieval failure",
+    "recovery"
+   ],
+   "exc": "",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-GALLERY",
+   "en": "Full-screen gallery",
+   "ar": "معرض الصور",
+   "module": "Explore",
+   "role": "Temporary",
+   "template": "TP-15",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Hidden",
+   "commercial": "None",
+   "components": [
+    "OV-02",
+    "OV-03",
+    "OV-04",
+    "OV-05",
+    "OV-06",
+    "OV-07",
+    "BT-05"
+   ],
+   "states": [
+    "default",
+    "loading",
+    "partial",
+    "empty",
+    "selected",
+    "disabled",
+    "validation error",
+    "retrieval failure",
+    "processing",
+    "recovery"
+   ],
+   "exc": "OV-07; nav hidden (Ch06 §3.9)",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  },
+  {
+   "id": "SCR-RECOVERY",
+   "en": "Recovery",
+   "ar": "الاستعادة",
+   "module": "All",
+   "role": "State",
+   "template": "TP-16",
+   "id_src": "REG-05 proposed",
+   "mock": null,
+   "mock_cards": [],
+   "nav": "Context-dependent",
+   "commercial": "None",
+   "components": [
+    "CR-SS-02",
+    "BT-01",
+    "CR-SS-01",
+    "LD-02",
+    "CR-NV-02"
+   ],
+   "states": [
+    "default",
+    "retrieval failure",
+    "processing",
+    "recovery"
+   ],
+   "exc": "Screen-level state, may not need its own route",
+   "impl": "Unknown (no app access)",
+   "verify": "Not run"
+  }
+ ],
+ "journeys": [
+  {
+   "journey": "Nearby discovery",
+   "templates": [
+    "TP-01",
+    "TP-04"
+   ]
+  },
+  {
+   "journey": "Service search",
+   "templates": [
+    "TP-02",
+    "TP-04"
+   ]
+  },
+  {
+   "journey": "Salon comparison",
+   "templates": [
+    "TP-02"
+   ]
+  },
+  {
+   "journey": "Salon evaluation",
+   "templates": [
+    "TP-04"
+   ]
+  },
+  {
+   "journey": "Favourite management",
+   "templates": [
+    "TP-03"
+   ]
+  },
+  {
+   "journey": "Service selection",
+   "templates": [
+    "TP-04",
+    "TP-07",
+    "TP-08"
+   ]
+  },
+  {
+   "journey": "Appointment selection",
+   "templates": [
+    "TP-09"
+   ]
+  },
+  {
+   "journey": "Booking submission",
+   "templates": [
+    "TP-05",
+    "TP-10",
+    "TP-11"
+   ]
+  },
+  {
+   "journey": "Upcoming booking access",
+   "templates": [
+    "TP-12"
+   ]
+  },
+  {
+   "journey": "Rescheduling",
+   "templates": [
+    "TP-12",
+    "TP-09",
+    "TP-11"
+   ]
+  },
+  {
+   "journey": "Cancellation",
+   "templates": [
+    "TP-12",
+    "TP-15",
+    "TP-11"
+   ]
+  },
+  {
+   "journey": "Rebooking",
+   "templates": [
+    "TP-12",
+    "TP-07",
+    "TP-09",
+    "TP-10",
+    "TP-11"
+   ]
+  },
+  {
+   "journey": "Customer support",
+   "templates": [
+    "TP-14"
+   ]
+  },
+  {
+   "journey": "Review submission",
+   "templates": [
+    "TP-12",
+    "TP-06"
+   ]
+  }
+ ],
+ "fixtures": {
+  "label": "FICTIONAL TEST CONTENT — not production data",
+  "items": [
+   {
+    "id": "FX-01",
+    "name": "Long Arabic salon name",
+    "ar": "صالون لمسات الأميرة للعناية بالجمال والتجميل النسائي – فرع حي الملقا الشمالي",
+    "en": "Lamasat Al-Amira Beauty & Women's Care Salon – North Al-Malqa Branch",
+    "tests": "Header truncation, card wrapping, 320 width"
+   },
+   {
+    "id": "FX-02",
+    "name": "Mixed brands",
+    "ar": "صالون Blossom & Co للأظافر · منتجات L'Oréal Professionnel",
+    "en": "Blossom & Co Nail Salon · L'Oréal Professionnel products",
+    "tests": "Bidi isolation of Latin inside Arabic (Ch08)"
+   },
+   {
+    "id": "FX-03",
+    "name": "Price types",
+    "ar": "80 ر.س · تبدأ من 250 ر.س · 200–350 ر.س تقريبًا · يُحدد السعر بعد الاستشارة · +50 ر.س",
+    "en": "SAR 80 · From SAR 250 · About SAR 200–350 · Price set after consultation · +SAR 50",
+    "tests": "Ch09 §9.1 price types; totals that are not final"
+   },
+   {
+    "id": "FX-04",
+    "name": "Long service description",
+    "ar": "صبغة شعر كاملة بتقنية الألوان المتعددة مع حماية لفروة الرأس وعلاج مغذٍّ بعد الصبغة. تشمل الخدمة استشارة قصيرة لتحديد اللون المناسب، وقد تختلف المدة حسب طول الشعر وكثافته.",
+    "en": "Full multi-tone hair colour with scalp protection and a nourishing after-colour treatment. Includes a short consultation to choose the shade; duration may vary with hair length and density.",
+    "tests": "Expand/collapse, three-line clamp"
+   },
+   {
+    "id": "FX-05",
+    "name": "Missing photos",
+    "ar": "(no image)",
+    "en": "(no image)",
+    "tests": "Image placeholder, no broken image, alt text"
+   },
+   {
+    "id": "FX-06",
+    "name": "No reviews",
+    "ar": "0 reviews",
+    "en": "0 reviews",
+    "tests": "Rating summary hidden or empty copy from Ch07 ES register"
+   },
+   {
+    "id": "FX-07",
+    "name": "Many reviews",
+    "ar": "4.8 · 1,248",
+    "en": "4.8 · 1,248",
+    "tests": "Number formatting, review list paging"
+   },
+   {
+    "id": "FX-08",
+    "name": "No appointments",
+    "ar": "0 upcoming, 0 previous",
+    "en": "0 upcoming, 0 previous",
+    "tests": "Bookings empty state with discovery action"
+   },
+   {
+    "id": "FX-09",
+    "name": "Multiple bookings",
+    "ar": "3 upcoming · 1 pending request · 5 previous",
+    "en": "3 upcoming · 1 pending request · 5 previous",
+    "tests": "Segment counts, status distinction"
+   },
+   {
+    "id": "FX-10",
+    "name": "Long cancellation terms",
+    "ar": "نص تجريبي لشروط إلغاء طويلة تحددها سياسة الصالون، يُعرض قبل الالتزام ويمكن توسيعه لقراءة التفاصيل كاملة.",
+    "en": "Sample long cancellation terms set by the salon's own policy, shown before commitment and expandable to read in full.",
+    "tests": "Terms visible before commitment (Ch06 §5.8); no invented policy"
+   },
+   {
+    "id": "FX-11",
+    "name": "Authentication interruption",
+    "ar": "Session expires on the review step",
+    "en": "Session expires on the review step",
+    "tests": "Re-authenticate and return to review; never auto-submit (Ch06 §5.6)"
+   },
+   {
+    "id": "FX-12",
+    "name": "Unknown outcome",
+    "ar": "Network lost after submission",
+    "en": "Network lost after submission",
+    "tests": "CR-SS-03 copy from Ch06 §7.13; no duplicate booking"
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "id": "SR-D01",
+   "subject": "Template ID prefix",
+   "status": "Open",
+   "detail": "The brief names templates ST-01–ST-16, but Ch07 already uses ST-01–ST-22 for system states, and REG-04 maps states to those IDs. Recommendation: TP-01–TP-16 with the same numbers; the brief ID is kept as an alias. One constant in the generator switches it."
+  },
+  {
+   "id": "SR-D02",
+   "subject": "Screen IDs not in Ch06 §4.8",
+   "status": "Open",
+   "detail": "Ch06 §4.8 proposes 12 SCR IDs. The booking, authentication, legal and help screens have none; REG-05 proposes 20 IDs marked 'REG-05 proposed'. All must be reconciled with the codebase routes (Ch06 §16.2) before use."
+  },
+  {
+   "id": "SR-D03",
+   "subject": "Design Center section limit",
+   "status": "Resolved (reversible)",
+   "detail": "The Design Center holds 24 sections and all were used. Version history (18) was merged into Change management (17), sections 19–24 moved up one, and Screen templates became section 24."
+  },
+  {
+   "id": "SR-D04",
+   "subject": "Bottom nav and sticky action together",
+   "status": "Open",
+   "detail": "Ch06 §3.9 hides nav in focused booking and lets the action footer replace it. The salon profile is 'context-dependent'. Proposed rule: nav and the sticky commercial action never stack; once a service is selected the footer replaces the nav."
+  },
+  {
+   "id": "SR-D05",
+   "subject": "Entity header",
+   "status": "Open",
+   "detail": "The existing Entity template uses HD-03; Ch06 §3.7 defines HD-04 for back + entity title + actions. Proposed: HD-04 when favourite or share actions exist, otherwise HD-03."
+  },
+  {
+   "id": "SR-D06",
+   "subject": "Configuration presentation",
+   "status": "Open",
+   "detail": "Ch06 §5.11 sets inline or bottom sheet for configuration. A full-screen configuration step is not specified and is not introduced without approval (no new booking steps, brief §47)."
+  },
+  {
+   "id": "SR-D07",
+   "subject": "Rescheduled outcome copy",
+   "status": "Open",
+   "detail": "Ch09 §10.2 lists Arabic copy for nine states but not for rescheduled. Copy needed from the owner or Ch03."
+  },
+  {
+   "id": "SR-D08",
+   "subject": "Form density",
+   "status": "Open",
+   "detail": "Ch01 §6.2 has no Form row. Low–medium carried from the existing template, marked for confirmation."
+  },
+  {
+   "id": "SR-D09",
+   "subject": "Layout values provisional",
+   "status": "Open",
+   "detail": "Margins, widths, grid and max widths come from REG-03, which takes them from Ch04 (still 'Proposed', TK-D01)."
+  },
+  {
+   "id": "SR-D10",
+   "subject": "Homepage section order",
+   "status": "Open",
+   "detail": "Ch06 §7.7 and Ch09 §11.5–11.6 defer exact order to the approved homepage specification, which is not available."
+  },
+  {
+   "id": "SR-D11",
+   "subject": "Implementation and tests",
+   "status": "Open",
+   "detail": "No app and no Functional Blueprint available (CM-D01, CM-D02). Implementation is Unknown and every test is Not run."
+  },
+  {
+   "id": "SR-D12",
+   "subject": "Splash screen",
+   "status": "Open",
+   "detail": "Ch09 §4.2 defines a splash; none of the 16 templates covers it. Proposed: no template (system launch)."
+  },
+  {
+   "id": "SR-D13",
+   "subject": "Wide-screen navigation",
+   "status": "Open",
+   "detail": "Ch06 specifies bottom navigation only. Behaviour at 840+ widths is not specified; previews keep bottom nav inside the content width."
+  }
+ ]
+}

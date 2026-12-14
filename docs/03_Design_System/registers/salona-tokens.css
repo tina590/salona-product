@@ -1,0 +1,249 @@
+/* ==========================================================================
+   SALONA DESIGN TOKENS — consolidated light-mode web reference
+   Source of truth: Module 00, Product Design Constitution v1.0 (Ch02–Ch07).
+   Every value below is copied from a chapter. Nothing is invented.
+   Status legend in comments:  [A] approved   [P] proposed (Ch04 status)
+   Unresolved values are listed in UNRESOLVED.md and are NOT defined here.
+   ========================================================================== */
+:root {
+  /* --- Neutral primitives · Ch02 §3.3 · VI-01 [A] --- */
+  --neutral-000:#FFFFFF; --neutral-050:#FAFAFA; --neutral-100:#F5F5F5;
+  --neutral-150:#EEEEEE; --neutral-200:#E5E5E5; --neutral-300:#D4D4D4;
+  --neutral-400:#A3A3A3; --neutral-500:#737373; --neutral-600:#525252;
+  --neutral-700:#404040; --neutral-800:#262626; --neutral-900:#171717;
+  --neutral-950:#0A0A0A;
+
+  /* --- Text · Ch02 §3.4 · VI-01 [A] --- */
+  --text-primary:var(--neutral-900); --text-body:var(--neutral-700);
+  --text-secondary:var(--neutral-600); --text-muted:var(--neutral-500);
+  --text-disabled:var(--neutral-400); --text-inverse:var(--neutral-000);
+
+  /* --- Brand · Ch02 §3.5 — HEX UNRESOLVED (§17.1). Intentionally undefined:
+         --brand-primary --brand-strong --brand-soft --brand-subtle --brand-on-primary */
+
+  /* --- Semantic · Ch02 §4.2 · VI-01-S [A, contrast pairings pending] --- */
+  --semantic-success:#21835A; --semantic-warning:#A66A16;
+  --semantic-error:#C53B3B;   --semantic-info:var(--neutral-500);
+
+  /* --- Surfaces · Ch02 §5.2, §5.6–5.7 · VI-02 [A] --- */
+  --surface-canvas:var(--neutral-000); --surface-subtle:var(--neutral-050);
+  --surface-functional:var(--neutral-100); --surface-inactive:var(--neutral-150);
+  --surface-inverse:var(--neutral-900);
+  --surface-navigation:var(--surface-canvas); --surface-toolbar:var(--surface-canvas);
+  --surface-sticky-action:var(--surface-canvas); --surface-modal:var(--surface-canvas);
+  --surface-sheet:var(--surface-canvas); --surface-popover:var(--surface-canvas);
+  --surface-scrim:rgba(0,0,0,0.40); /* initial value, verify on real screens */
+
+  /* --- Interaction · Ch02 §4.5 [A] --- */
+  --action-primary:var(--neutral-900); --action-primary-pressed:var(--neutral-700);
+  --action-primary-foreground:var(--neutral-000);
+  --action-disabled-background:var(--neutral-150); --action-disabled-foreground:var(--neutral-400);
+  --action-selected-background:var(--neutral-900); --action-selected-foreground:var(--neutral-000);
+
+  /* --- Radius · Ch02 §6.2 · VI-03-G [A] --- */
+  --radius-none:0; --radius-xs:4px; --radius-sm:6px; --radius-md:8px;
+  --radius-image:10px; --radius-lg:12px; --radius-xl:16px; --radius-sheet:24px;
+  --radius-circle:50%; --radius-pill:9999px;
+
+  /* --- Borders · Ch02 §7.2 [A] --- */
+  --border-none:transparent; --border-divider:var(--neutral-200);
+  --border-subtle:var(--neutral-300); --border-interactive:var(--neutral-500);
+  --border-selected:var(--neutral-900); --border-focus:var(--neutral-900);
+  --border-error:var(--semantic-error);
+  --border-width-none:0; --border-width-default:1px;
+  --border-width-selected:2px; --border-width-focus:2px;
+
+  /* --- Elevation · Ch02 §8.2 · VI-03-E [A] --- */
+  --elevation-none:none;
+  --elevation-low:0 1px 3px rgba(0,0,0,0.06);
+  --elevation-medium:0 4px 12px rgba(0,0,0,0.08);
+  --elevation-high:0 8px 24px rgba(0,0,0,0.12);
+
+  /* --- Typography · Ch03 §3, §4.1, §5.1, §25.2 [A] --- */
+  --font-arabic:"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;
+  --font-english:"IBM Plex Sans",sans-serif;
+  --font-weight-regular:400; --font-weight-medium:500;
+  --font-weight-semibold:600; --font-weight-bold:700; /* 700 exceptional only */
+  /* TYPE-01..09  size / line-height / weight */
+  --type-01-size:32px; --type-01-lh:44px; --type-01-wt:600; /* display */
+  --type-02-size:24px; --type-02-lh:34px; --type-02-wt:600; /* page title */
+  --type-03-size:20px; --type-03-lh:28px; --type-03-wt:600; /* section */
+  --type-04-size:18px; --type-04-lh:26px; --type-04-wt:500; /* content heading */
+  --type-05-size:16px; --type-05-lh:24px; --type-05-wt:400; /* body */
+  --type-06-size:15px; --type-06-lh:22px; --type-06-wt:500; /* functional label */
+  --type-07-size:14px; --type-07-lh:22px; --type-07-wt:400; /* secondary */
+  --type-08-size:13px; --type-08-lh:20px; --type-08-wt:400; /* caption */
+  --type-09-size:12px; --type-09-lh:18px; --type-09-wt:500; /* compact noncritical */
+  /* Ch03 §25.2 illustrative aliases */
+  --font-size-display:var(--type-01-size); --font-size-page-title:var(--type-02-size);
+  --font-size-section-title:var(--type-03-size); --font-size-content-title:var(--type-04-size);
+  --font-size-body:var(--type-05-size); --font-size-label:var(--type-06-size);
+  --font-size-secondary:var(--type-07-size); --font-size-caption:var(--type-08-size);
+  --font-size-small:var(--type-09-size);
+  /* Aliases referenced by Ch05/06/07 under different names (see UNRESOLVED.md U-T1) */
+  --font-size-small-label:var(--font-size-small);
+  --font-size-content-heading:var(--font-size-content-title);
+
+  /* --- Spacing · Ch04 §4.2–4.3 · LS-01 [P] --- */
+  --space-0:0; --space-2:2px; --space-4:4px; --space-8:8px; --space-12:12px;
+  --space-16:16px; --space-20:20px; --space-24:24px; --space-32:32px;
+  --space-40:40px; --space-48:48px; --space-64:64px;
+  --spacing-text-related:var(--space-4); --spacing-icon-label:var(--space-8);
+  --spacing-inline:var(--space-8); --spacing-component-compact:var(--space-12);
+  --spacing-component-standard:var(--space-16); --spacing-list-items:var(--space-12);
+  --spacing-form-fields:var(--space-16); --spacing-section:var(--space-24);
+  --spacing-section-major:var(--space-32);
+  --screen-margin:var(--space-16); --screen-margin-wide:var(--space-24);
+  --grid-gutter:var(--space-12); --grid-gutter-expanded:var(--space-16);
+  --touch-target-min:48px;
+  --content-max-auth:480px; --content-max-form:560px; --content-max-booking:640px;
+  --content-max-reading:720px; --content-max-wide:1200px;
+
+  /* --- Buttons · Ch05 §12 · CD-01 [A] (supersedes Ch04 §20 button heights) --- */
+  --button-height-sm:32px; --button-height-md:40px;
+  --button-height-primary:48px; --button-height-lg:52px;
+  --button-padding-sm:var(--space-12); --button-padding-md:var(--space-16);
+  --button-padding-primary:var(--space-20); --button-padding-lg:var(--space-24);
+  --button-radius-sm:var(--radius-sm); --button-radius-default:var(--radius-md);
+  --button-font-sm:var(--font-size-caption); --button-font-md:var(--font-size-label);
+  --button-font-lg:var(--font-size-body); --button-font-weight:500;
+  --button-primary-bg:var(--action-primary); --button-primary-text:var(--text-inverse);
+  --button-secondary-bg:var(--surface-canvas); --button-secondary-text:var(--text-primary);
+  --button-secondary-border:var(--border-interactive);
+  --button-tertiary-bg:var(--surface-functional); --button-tertiary-text:var(--text-primary);
+  --button-destructive-bg:var(--semantic-error); --button-destructive-text:var(--text-inverse);
+  --button-disabled-bg:var(--surface-inactive); --button-disabled-text:var(--text-disabled);
+
+  /* --- Inputs · Ch05 §12 · CD-02 [A] --- */
+  --input-height-sm:40px; --input-height-default:48px; --input-height-lg:52px;
+  --search-height:44px; --textarea-min-height:96px;
+  --input-radius:var(--radius-md); --search-radius:var(--radius-image);
+  --input-padding-inline:var(--space-12); --input-label-gap:var(--space-8);
+  --input-helper-gap:var(--space-4); --form-field-gap:var(--space-16);
+  --input-font-size:var(--font-size-body); --input-font-weight:400;
+  --input-label-size:var(--font-size-secondary); --input-label-weight:500;
+  --input-background:var(--surface-canvas); --search-background:var(--surface-functional);
+  --input-disabled-background:var(--surface-inactive);
+  --input-border:var(--border-interactive); --input-border-focus:var(--border-focus);
+  --input-border-error:var(--semantic-error);
+  --input-border-width:1px; --input-focus-width:2px;
+
+  /* --- Cards & lists · Ch05 §12 · CD-03 [A] --- */
+  --card-radius:var(--radius-lg); --card-padding:var(--space-16);
+  --card-border:var(--border-subtle); --card-shadow:var(--elevation-none);
+  --list-row-min-height:48px; --list-row-padding-block:var(--space-12);
+  --list-row-divider:var(--border-divider);
+  --service-row-min-height:64px; --service-row-gap:var(--space-8);
+  --service-action-visual-size:32px;
+  --salon-image-radius:var(--radius-image); --salon-image-gap:var(--space-8);
+  --salon-grid-gap:var(--space-12); --salon-search-image-size:100px;
+  --specialist-row-min-height:64px; --specialist-avatar-size:48px;
+  --booking-card-radius:var(--radius-lg); --booking-card-padding:var(--space-16);
+  --selection-card-radius:var(--radius-md); --selection-card-padding:var(--space-12);
+  --context-background:var(--surface-functional); --context-radius:var(--radius-md);
+  --context-padding:var(--space-12);
+
+  /* --- Icons · Ch05 §12 · CD-04 [A]; library = Lucide (Ch06 §3.5) --- */
+  --icon-size-xs:12px; --icon-size-sm:16px; --icon-size-md:20px;
+  --icon-size-lg:24px; --icon-size-xl:32px; --icon-size-display:48px;
+  --icon-stroke-default:1.75;
+  --icon-primary:var(--text-primary); --icon-secondary:var(--text-secondary);
+  --icon-muted:var(--text-muted); --icon-disabled:var(--text-disabled);
+  --icon-success:var(--semantic-success); --icon-warning:var(--semantic-warning);
+  --icon-error:var(--semantic-error); --icon-label-gap:var(--space-8);
+
+  /* --- Selection controls · Ch05 §12 · CD-05 [A] --- */
+  --chip-height:32px; --chip-height-comfortable:36px; --chip-radius:var(--radius-sm);
+  --chip-padding-inline:var(--space-12); --chip-gap:var(--space-8);
+  --chip-font-size:var(--font-size-caption);
+  --selection-background:var(--surface-canvas); --selection-border:var(--border-interactive);
+  --selection-active-background:var(--action-selected-background);
+  --selection-active-foreground:var(--action-selected-foreground);
+  --selection-disabled-background:var(--surface-inactive);
+  --checkbox-size:20px; --checkbox-radius:var(--radius-xs);
+  --radio-size:20px; --radio-indicator-size:10px;
+  --toggle-width:44px; --toggle-height:26px; --toggle-thumb-size:20px;
+  --segment-height:40px; --segment-radius:var(--radius-md);
+  --date-tile-min-height:56px; --time-slot-min-height:40px;
+  --time-slot-radius:var(--radius-md); --time-slot-gap:var(--space-8);
+  --badge-min-size:16px; --badge-font-size:var(--font-size-small-label);
+
+  /* --- Temporary interfaces · Ch05 §12 · CD-06 [A] --- */
+  --overlay-scrim:var(--surface-scrim);
+  --sheet-radius:var(--radius-sheet); --sheet-padding:var(--space-16);
+  --sheet-section-gap:var(--space-24);
+  --sheet-handle-width:32px; --sheet-handle-height:4px; --sheet-handle-color:var(--neutral-300);
+  --modal-radius:var(--radius-xl); --modal-padding:var(--space-24);
+  --modal-max-width:360px; --modal-screen-gap:var(--space-24);
+  --popover-radius:var(--radius-lg); --popover-padding:var(--space-8);
+  --popover-elevation:var(--elevation-medium);
+  --toast-background:var(--neutral-800); --toast-foreground:var(--text-inverse);
+  --toast-radius:var(--radius-md); --toast-duration:3000ms;
+  --component-touch-target:var(--touch-target-min);
+
+  /* --- Navigation · Ch06 §3.5, §3.8, §8.6 · NV-01 [A] --- */
+  --navigation-bottom-height:60px; --navigation-header-height:52px;
+  --navigation-background:var(--surface-canvas);
+  --navigation-selected-color:var(--text-primary);
+  --navigation-unselected-color:var(--text-muted);
+  --navigation-divider:var(--border-divider);
+  --navigation-icon-size:var(--icon-size-lg);
+  --navigation-label-size:var(--font-size-small-label);
+  --navigation-label-weight:500; --navigation-selected-weight:600;
+  --navigation-icon-label-gap:var(--space-4); --navigation-inline-padding:var(--space-16);
+
+  /* --- Motion · Ch07 §5.3–5.4, §14.1 · IS-02 [A] --- */
+  --motion-instant:0ms; --motion-micro:100ms; --motion-fast:150ms;
+  --motion-standard:200ms; --motion-medium:260ms; --motion-extended:320ms;
+  --ease-linear:linear; --ease-enter:cubic-bezier(0,0,0.2,1);
+  --ease-exit:cubic-bezier(0.4,0,1,1); --ease-standard:cubic-bezier(0.4,0,0.2,1);
+  --motion-selection:120ms; --motion-toggle:var(--motion-fast);
+  --motion-icon:var(--motion-fast); --motion-focus:var(--motion-micro);
+  --motion-screen-enter:var(--motion-medium); --motion-screen-exit:var(--motion-medium);
+  --motion-sheet-enter:var(--motion-medium); --motion-sheet-exit:var(--motion-standard);
+  --motion-dialog-enter:var(--motion-standard); --motion-dialog-exit:var(--motion-fast);
+  --motion-popover-enter:var(--motion-fast); --motion-popover-exit:var(--motion-micro);
+  --motion-expand:var(--motion-standard); --motion-collapse:var(--motion-standard);
+  --motion-toast-enter:var(--motion-fast); --motion-inline-feedback:var(--motion-fast);
+  --feedback-button-scale:1; --feedback-icon-scale:1;
+
+  /* --- Loading · Ch07 §14.2 · IS-03 [A] --- */
+  --skeleton-primary:var(--neutral-200); --skeleton-secondary:var(--neutral-150);
+  --skeleton-image:var(--surface-functional);
+  --skeleton-text-radius:4px; --skeleton-text-height:12px; --skeleton-heading-height:20px;
+  --loading-icon-sm:16px; --loading-icon-md:20px; --loading-icon-lg:24px;
+  --loading-indicator-delay:150ms; --loading-spinner-cycle:1000ms;
+  --progress-height:4px; --progress-track:var(--surface-inactive);
+  --progress-fill:var(--text-primary); --loading-content-transition:var(--motion-fast);
+
+  /* --- System states · Ch07 §14.3–14.4 · IS-04/05/06 [A] --- */
+  --state-background:var(--surface-canvas); --state-context-background:var(--surface-functional);
+  --state-text-primary:var(--text-primary); --state-text-secondary:var(--text-secondary);
+  --state-neutral:var(--text-muted); --state-success:var(--semantic-success);
+  --state-warning:var(--semantic-warning); --state-error:var(--semantic-error);
+  --state-icon-inline:16px; --state-icon-standard:20px;
+  --state-icon-focused:32px; --state-icon-screen:48px;
+  --state-title-weight:600; --state-context-radius:var(--radius-md);
+  --state-icon-gap:var(--space-8); --state-text-gap:var(--space-8);
+  --state-action-gap:var(--space-16); --state-section-gap:var(--space-24);
+  --state-error-border-width:1px;
+  --empty-icon-default:var(--state-icon-focused); --empty-icon-focused:var(--state-icon-screen);
+  --empty-title-size:var(--font-size-content-heading);
+  --empty-description-size:var(--font-size-secondary);
+  --empty-section-padding:var(--space-24);
+  --outcome-title-size:var(--font-size-page-title);
+  --outcome-description-size:var(--font-size-secondary);
+  --outcome-icon-gap:var(--space-16); --outcome-action-gap:var(--space-12);
+  --outcome-enter-duration:var(--motion-fast);
+}
+
+/* Responsive margins · Ch04 §20.4 [P] */
+@media (max-width:359px){ :root{ --screen-margin:12px; } }
+@media (min-width:600px){ :root{ --screen-margin:24px; --grid-gutter:16px; } }
+@media (min-width:1200px){ :root{ --screen-margin:32px; --grid-gutter:24px; } }
+
+/* Reduced motion · Ch07 §14.5 [A] */
+@media (prefers-reduced-motion:reduce){
+  :root{ --motion-micro:0ms; --motion-fast:0ms; --motion-standard:0ms;
+         --motion-medium:0ms; --motion-extended:0ms; --motion-selection:0ms; }
+}

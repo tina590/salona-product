@@ -1,0 +1,5595 @@
+{
+ "$description": "SALONA Master Colour Registry v1.1.0 (2026-12-14). Fresh Coral approved by Tina 2026-12-14. Semantic $value = constitution v1.0 value when one exists (kept for traceability); Fresh Coral values are in $extensions modes.",
+ "primitive": {
+  "coral-50": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9843,
+     0.9608,
+     0.9569
+    ],
+    "hex": "#FBF5F4"
+   },
+   "$description": "Not consumed. Kept for scale completeness.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-50",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed. Kept for scale completeness.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-100": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9647,
+     0.9216,
+     0.9059
+    ],
+    "hex": "#F6EBE7"
+   },
+   "$description": "Not consumed.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-100",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-200": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9647,
+     0.8471,
+     0.8078
+    ],
+    "hex": "#F6D8CE"
+   },
+   "$description": "Not consumed (brand panels use peach-200, a supplied warm value).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-200",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed (brand panels use peach-200, a supplied warm value).",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-300": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9765,
+     0.7529,
+     0.6784
+    ],
+    "hex": "#F9C0AD"
+   },
+   "$description": "Not consumed.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-300",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-400": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9686,
+     0.6471,
+     0.5333
+    ],
+    "hex": "#F7A588"
+   },
+   "$description": "Not consumed.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-400",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-500": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9608,
+     0.5137,
+     0.3569
+    ],
+    "hex": "#F5835B"
+   },
+   "$description": "Primary action fill, selected fill, brand mark on white.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-500",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Primary action fill, selected fill, brand mark on white.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.8784,
+     0.4392,
+     0.2824
+    ],
+    "hex": "#E07048"
+   },
+   "$description": "Pressed fill, selected and focus outline (merges the supplied outline #E2724A, ΔE 0.006).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-600",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Pressed fill, selected and focus outline (merges the supplied outline #E2724A, ΔE 0.006).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-700": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7333,
+     0.3059,
+     0.1412
+    ],
+    "hex": "#BB4E24"
+   },
+   "$description": "Brand text and links on white/cream (replaces supplied #B03E3B, which sits on the error-red hue, 0.3° apart).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-700",
+     "status": "approved",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Brand text and links on white/cream (replaces supplied #B03E3B, which sits on the error-red hue, 0.3° apart).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-800": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.6157,
+     0.2471,
+     0.1059
+    ],
+    "hex": "#9D3F1B"
+   },
+   "$description": "Not consumed. Reserved for brand text on peach if ever required (6.6:1 on white).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-800",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed. Reserved for brand text on peach if ever required (6.6:1 on white).",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-900": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.4471,
+     0.1725,
+     0.0667
+    ],
+    "hex": "#722C11"
+   },
+   "$description": "Not consumed.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-900",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-950": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.2784,
+     0.1176,
+     0.0588
+    ],
+    "hex": "#471E0F"
+   },
+   "$description": "Not consumed.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-950",
+     "status": "proposed",
+     "source": "Generated OKLCH tonal step (registry v1.0.0), hue 39.8 anchored on coral-500",
+     "permitted": "Not consumed.",
+     "prohibited": "",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "coral-550": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9176,
+     0.4784,
+     0.3216
+    ],
+    "hex": "#EA7A52"
+   },
+   "$description": "Hover fill for primary action (pointer devices only).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CORAL-550",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Hover fill for primary action (pointer devices only).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "cream-50": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.9765,
+     0.9569
+    ],
+    "hex": "#FFF9F4"
+   },
+   "$description": "Optional warm page ground (surface-canvas in palette).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CREAM-50",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Optional warm page ground (surface-canvas in palette).",
+     "prohibited": "Behind focusable controls unless the focus ring is coral-700 (coral-600 is 3.05:1, a narrow pass).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "cream-100": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.9647,
+     0.9373
+    ],
+    "hex": "#FFF6EF"
+   },
+   "$description": "Subtle surface: search field, info container, unselected chip.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-CREAM-100",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Subtle surface: search field, info container, unselected chip.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "peach-200": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9725,
+     0.851,
+     0.7686
+    ],
+    "hex": "#F8D9C4"
+   },
+   "$description": "Brand surface: home and outcome header panels, image placeholder.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-PEACH-200",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Brand surface: home and outcome header panels, image placeholder.",
+     "prohibited": "Links or coral text on it (≤3.7:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "blush-200": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.8392,
+     0.8235
+    ],
+    "hex": "#FFD6D2"
+   },
+   "$description": "Decorative arch only.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BLUSH-200",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14 (surface-brand-strong); Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Decorative arch only.",
+     "prohibited": "Any text or control surface (hue 25, reads as error tint).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "pink-400": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.949,
+     0.5373,
+     0.6392
+    ],
+    "hex": "#F289A3"
+   },
+   "$description": "Secondary brand accent: decorative arches and illustration only.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-PINK-400",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Secondary brand accent: decorative arches and illustration only.",
+     "prohibited": "Text, icons, controls, status (2.36:1 on white).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-900": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.2275,
+     0.102,
+     0.0627
+    ],
+    "hex": "#3A1A10"
+   },
+   "$description": "Text and icon ink; label on coral fills.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-900",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Text and icon ink; label on coral fills.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.4784,
+     0.3529,
+     0.3059
+    ],
+    "hex": "#7A5A4E"
+   },
+   "$description": "Secondary text, inactive navigation.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-600",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Secondary text, inactive navigation.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-550": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.5255,
+     0.4078,
+     0.3647
+    ],
+    "hex": "#86685D"
+   },
+   "$description": "Muted text: captions, timestamps, placeholder (adjusted; supplied #8B7A72 fails 4.10:1).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-550",
+     "status": "approved",
+     "source": "Registry correction of supplied #8B7A72 (2026-12-14); Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Muted text: captions, timestamps, placeholder (adjusted; supplied #8B7A72 fails 4.10:1).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-500": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.5451,
+     0.4784,
+     0.4471
+    ],
+    "hex": "#8B7A72"
+   },
+   "$description": "Disabled text only.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-500",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Disabled text only.",
+     "prohibited": "Any essential text (4.10:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-450": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.6118,
+     0.498,
+     0.4471
+    ],
+    "hex": "#9C7F72"
+   },
+   "$description": "Control borders: inputs, unselected chips/dates/slots (3.69:1).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-450",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Control borders: inputs, unselected chips/dates/slots (3.69:1).",
+     "prohibited": "Text.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "warm-200": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9294,
+     0.9098,
+     0.898
+    ],
+    "hex": "#EDE8E5"
+   },
+   "$description": "Dividers and disabled fills.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-WARM-200",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Dividers and disabled fills.",
+     "prohibited": "Essential boundaries (decorative only).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "border-brand-supplied": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9333,
+     0.7412,
+     0.7216
+    ],
+    "hex": "#EEBDB8"
+   },
+   "$description": "Decorative brand outline only.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BORDER-BRAND-SUPPLIED",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Decorative brand outline only.",
+     "prohibited": "Essential boundaries (1.6:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-000": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hex": "#FFFFFF"
+   },
+   "$description": "Canvas, sheets, dialogs, popovers, text on dark.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-000",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Canvas, sheets, dialogs, popovers, text on dark.",
+     "prohibited": "Text on light surfaces.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-050": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9804,
+     0.9804,
+     0.9804
+    ],
+    "hex": "#FAFAFA"
+   },
+   "$description": "Subtle surface (Ch02).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-050",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Subtle surface (Ch02).",
+     "prohibited": "Text.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-100": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9608,
+     0.9608,
+     0.9608
+    ],
+    "hex": "#F5F5F5"
+   },
+   "$description": "Functional surface (Ch02).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-100",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Functional surface (Ch02).",
+     "prohibited": "Text; a background for #737373 body text.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-150": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9333,
+     0.9333,
+     0.9333
+    ],
+    "hex": "#EEEEEE"
+   },
+   "$description": "Inactive surface, skeleton secondary.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-150",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Inactive surface, skeleton secondary.",
+     "prohibited": "Essential boundaries.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-200": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.898,
+     0.898,
+     0.898
+    ],
+    "hex": "#E5E5E5"
+   },
+   "$description": "Dividers, skeleton.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-200",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Dividers, skeleton.",
+     "prohibited": "Essential boundaries, text.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-300": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.8314,
+     0.8314,
+     0.8314
+    ],
+    "hex": "#D4D4D4"
+   },
+   "$description": "Subtle border, sheet handle.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-300",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Subtle border, sheet handle.",
+     "prohibited": "Essential boundaries (1.5:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-400": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.6392,
+     0.6392,
+     0.6392
+    ],
+    "hex": "#A3A3A3"
+   },
+   "$description": "Disabled text/icon on inactive controls.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-400",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Disabled text/icon on inactive controls.",
+     "prohibited": "Any meaningful text (2.52:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-500": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.451,
+     0.451,
+     0.451
+    ],
+    "hex": "#737373"
+   },
+   "$description": "Muted text on white only, interactive border, pending icon.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-500",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Muted text on white only, interactive border, pending icon.",
+     "prohibited": "Body text on #F5F5F5 (4.34:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.3216,
+     0.3216,
+     0.3216
+    ],
+    "hex": "#525252"
+   },
+   "$description": "Secondary text.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-600",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Secondary text.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-700": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.251,
+     0.251,
+     0.251
+    ],
+    "hex": "#404040"
+   },
+   "$description": "Body text, pressed primary.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-700",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Body text, pressed primary.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-800": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.149,
+     0.149,
+     0.149
+    ],
+    "hex": "#262626"
+   },
+   "$description": "Toast surface, status text.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-800",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Toast surface, status text.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-900": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0902,
+     0.0902,
+     0.0902
+    ],
+    "hex": "#171717"
+   },
+   "$description": "Primary text, primary action fill (current approved).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-900",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Primary text, primary action fill (current approved).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "neutral-950": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0392,
+     0.0392,
+     0.0392
+    ],
+    "hex": "#0A0A0A"
+   },
+   "$description": "Reserved.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-NEUTRAL-950",
+     "status": "approved",
+     "source": "Ch02 §3.3 (VI-01)",
+     "permitted": "Reserved.",
+     "prohibited": "Not consumed.",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "green-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.1294,
+     0.5137,
+     0.3529
+    ],
+    "hex": "#21835A"
+   },
+   "$description": "Success icon and text (current approved).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-GREEN-600",
+     "status": "approved",
+     "source": "Ch02 §4.2 (VI-01-S)",
+     "permitted": "Success icon and text (current approved).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "green-650": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.2235,
+     0.4745,
+     0.2863
+    ],
+    "hex": "#397949"
+   },
+   "$description": "Proposed success replacement.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-GREEN-650",
+     "status": "approved",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Proposed success replacement.",
+     "prohibited": "Conflicts with Brand Book \"no green\" (owner decision D-05).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "amber-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.651,
+     0.4157,
+     0.0863
+    ],
+    "hex": "#A66A16"
+   },
+   "$description": "Warning icons and large text (4.47:1).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-AMBER-600",
+     "status": "approved",
+     "source": "Ch02 §4.2; contrast flagged U-C4",
+     "permitted": "Warning icons and large text (4.47:1).",
+     "prohibited": "Body-size warning text.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "amber-650": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.5804,
+     0.3922,
+     0.0784
+    ],
+    "hex": "#946414"
+   },
+   "$description": "Warning icon and text (5.13:1).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-AMBER-650",
+     "status": "approved",
+     "source": "Registry correction 2026-12-14; Approved by Tina 2026-12-14 (\"ok now approved\", after reviewing the registry and labelled screens)",
+     "permitted": "Warning icon and text (5.13:1).",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "amber-500-supplied": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7608,
+     0.5569,
+     0.1412
+    ],
+    "hex": "#C28E24"
+   },
+   "$description": "Not used: 2.92:1 fails text and non-text.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-AMBER-500-SUPPLIED",
+     "status": "deprecated",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14",
+     "permitted": "Not used: 2.92:1 fails text and non-text.",
+     "prohibited": "All uses.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "red-600": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7725,
+     0.2314,
+     0.2314
+    ],
+    "hex": "#C53B3B"
+   },
+   "$description": "Error icon, text, border; destructive fill with white text.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-RED-600",
+     "status": "approved",
+     "source": "Ch02 §4.2",
+     "permitted": "Error icon, text, border; destructive fill with white text.",
+     "prohibited": "Brand or promotional use.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "red-700-supplied": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.6353,
+     0.2314,
+     0.1843
+    ],
+    "hex": "#A23B2F"
+   },
+   "$description": "Not used: 10° from coral hue, too close to brand.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-RED-700-SUPPLIED",
+     "status": "deprecated",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14",
+     "permitted": "Not used: 10° from coral hue, too close to brand.",
+     "prohibited": "All uses.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "brand-text-supplied": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.6902,
+     0.2431,
+     0.2314
+    ],
+    "hex": "#B03E3B"
+   },
+   "$description": "Replaced by coral-700: hue 25° sits on the error red.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BRAND-TEXT-SUPPLIED",
+     "status": "deprecated",
+     "source": "Fresh Coral palette, selected by Tina 2026-12-14",
+     "permitted": "Replaced by coral-700: hue 25° sits on the error red.",
+     "prohibited": "All uses.",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "banner-orange": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.8588,
+     0.549,
+     0.3961
+    ],
+    "hex": "#DB8C65"
+   },
+   "$description": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BANNER-ORANGE",
+     "status": "pending",
+     "source": "Salona company-page banner (sampled from screenshot 2026-12-14; exact source values not received)",
+     "permitted": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+     "prohibited": "App screens (Ch10 AI-01); text with white (≈2.6:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "banner-pink": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.8471,
+     0.5569,
+     0.6039
+    ],
+    "hex": "#D88E9A"
+   },
+   "$description": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BANNER-PINK",
+     "status": "pending",
+     "source": "Salona company-page banner (sampled from screenshot 2026-12-14; exact source values not received)",
+     "permitted": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+     "prohibited": "App screens (Ch10 AI-01); text with white (≈2.6:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "banner-coral": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.851,
+     0.5529,
+     0.5255
+    ],
+    "hex": "#D98D86"
+   },
+   "$description": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-BANNER-CORAL",
+     "status": "pending",
+     "source": "Salona company-page banner (sampled from screenshot 2026-12-14; exact source values not received)",
+     "permitted": "Marketing gradient on banner, cover and app icon only. Exact values to be confirmed from the brand files.",
+     "prohibited": "App screens (Ch10 AI-01); text with white (≈2.6:1).",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "salmon-500": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9725,
+     0.4706,
+     0.4353
+    ],
+    "hex": "#F8786F"
+   },
+   "$description": "Not selected. Kept for the record.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-SALMON-500",
+     "status": "experimental",
+     "source": "Salmon alternative (not selected, 2026-12-14)",
+     "permitted": "Not selected. Kept for the record.",
+     "prohibited": "All uses.",
+     "used": false,
+     "version": "1.0.0"
+    }
+   }
+  },
+  "scrim-40": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alpha": 0.4,
+    "hex": "#000000"
+   },
+   "$description": "Overlay behind sheets and dialogs.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "P-SCRIM-40",
+     "status": "approved",
+     "source": "Ch02 §5.7; Ch05 §8.4",
+     "permitted": "Overlay behind sheets and dialogs.",
+     "prohibited": "",
+     "used": true,
+     "version": "1.0.0"
+    }
+   }
+  }
+ },
+ "semantic": {
+  "brand": {
+   "primary": {
+    "$type": "color",
+    "$description": "Brand action colour: primary fill, selected fill, brand mark on white.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.coral-500}"
+      },
+      "purpose": "Brand action colour: primary fill, selected fill, brand mark on white.",
+      "prohibited": "Text on white (2.54:1); status meaning; large decorative areas.",
+      "source": "Ch02 §3.5, §17.1 (U-B1)",
+      "designCenterAlias": "brand-primary",
+      "consumers": [
+       "ReviewRow / NotificationRow / SettingsRow (CL) — unread dot (unread)"
+      ],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "color.brand.primary",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#FFFFFF",
+        "bg": "#F5835B",
+        "bgname": "color.brand.primary",
+        "ratio": 2.54,
+        "threshold": 4.5,
+        "apca": -54.3
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-500}"
+   },
+   "strong": {
+    "$type": "color",
+    "$description": "Pressed brand fill; brand outline for selection and focus.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.coral-600}"
+      },
+      "purpose": "Pressed brand fill; brand outline for selection and focus.",
+      "prohibited": "Text.",
+      "source": "Ch02 §3.5 (U-B1)",
+      "designCenterAlias": "brand-strong",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 3.19,
+        "threshold": 3.0,
+        "apca": 58.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 3.06,
+        "threshold": 3.0,
+        "apca": 55.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 2.99,
+        "threshold": 3.0,
+        "apca": 54.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 2.39,
+        "threshold": 3.0,
+        "apca": 39.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-600}"
+   },
+   "text": {
+    "$type": "color",
+    "$description": "Brand-coloured text and links on canvas or cream.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.coral-700}"
+      },
+      "purpose": "Brand-coloured text and links on canvas or cream.",
+      "prohibited": "Text on peach-200 (3.72:1); headings and body copy.",
+      "source": "Ch02 §3.5 (U-B1); registry proposal",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.97,
+        "threshold": 4.5,
+        "apca": 73.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.76,
+        "threshold": 4.5,
+        "apca": 70.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.65,
+        "threshold": 4.5,
+        "apca": 69.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.72,
+        "threshold": 4.5,
+        "apca": 54.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-700}"
+   },
+   "soft": {
+    "$type": "color",
+    "$description": "Brand surface: home and outcome header panels, image placeholder.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.peach-200}"
+      },
+      "purpose": "Brand surface: home and outcome header panels, image placeholder.",
+      "prohibited": "Behind links or coral text; card backgrounds in lists.",
+      "source": "Ch02 §3.5 (U-B1)",
+      "designCenterAlias": "brand-soft",
+      "consumers": [
+       "SalonDiscoveryCard / SalonSearchResult (CL) — image placeholder (loading)"
+      ],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "color.brand.soft",
+        "ratio": 11.77,
+        "threshold": 4.5,
+        "apca": 83.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#F8D9C4",
+        "bgname": "color.brand.soft",
+        "ratio": 4.62,
+        "threshold": 4.5,
+        "apca": 61.8
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.peach-200}"
+   },
+   "subtle": {
+    "$type": "color",
+    "$description": "Subtle brand-tinted surface: search field, info container, unselected chip.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.cream-100}"
+      },
+      "purpose": "Subtle brand-tinted surface: search field, info container, unselected chip.",
+      "prohibited": "Large page backgrounds behind dense lists.",
+      "source": "Ch02 §3.5 (U-B1)",
+      "designCenterAlias": "brand-subtle",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "color.brand.subtle",
+        "ratio": 14.74,
+        "threshold": 4.5,
+        "apca": 97.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF6EF",
+        "bgname": "color.brand.subtle",
+        "ratio": 5.79,
+        "threshold": 4.5,
+        "apca": 76.3
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.cream-100}"
+   },
+   "on-primary": {
+    "$type": "color",
+    "$description": "Label and icon on brand fills.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Label and icon on brand fills.",
+      "prohibited": "White on coral (2.54:1).",
+      "source": "Ch02 §3.5 (U-B1)",
+      "designCenterAlias": "brand-on-primary",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "color.brand.primary",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.73,
+        "threshold": 4.5,
+        "apca": 102.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 15.06,
+        "threshold": 4.5,
+        "apca": 99.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 14.74,
+        "threshold": 4.5,
+        "apca": 97.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 11.77,
+        "threshold": 4.5,
+        "apca": 83.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "accent": {
+    "$type": "color",
+    "$description": "Decorative arches and illustration only.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "not defined",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "not defined",
+       "fresh-coral": "{primitive.pink-400}"
+      },
+      "purpose": "Decorative arches and illustration only.",
+      "prohibited": "Text, icons, controls, status.",
+      "source": "Fresh Coral palette",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#F289A3",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 2.36,
+        "threshold": null,
+        "apca": 46.3
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.pink-400}"
+   },
+   "border": {
+    "$type": "color",
+    "$description": "Decorative brand outline (illustration frames).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "not defined",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "not defined",
+       "fresh-coral": "{primitive.border-brand-supplied}"
+      },
+      "purpose": "Decorative brand outline (illustration frames).",
+      "prohibited": "Essential boundaries.",
+      "source": "Fresh Coral palette",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#EEBDB8",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.67,
+        "threshold": null,
+        "apca": 29.2
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.border-brand-supplied}"
+   }
+  },
+  "logo": {
+   "primary": {
+    "$type": "color",
+    "$description": "Logo colour on white and cream. Must come from the brand files.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "unresolved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "UNRESOLVED"
+      },
+      "purpose": "Logo colour on white and cream. Must come from the brand files.",
+      "prohibited": "Recolouring the logo with interface tokens.",
+      "source": "Brand files not received (D-08)",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [],
+      "version": "1.0.0",
+      "note": "No value: unresolved. Not to be invented."
+     }
+    }
+   },
+   "mono-dark": {
+    "$type": "color",
+    "$description": "Single-colour logo on light grounds.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Single-colour logo on light grounds.",
+      "prohibited": "",
+      "source": "Ch02 §3.3 ink; registry proposal",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": null,
+        "apca": 104.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.73,
+        "threshold": null,
+        "apca": 102.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "mono-light": {
+    "$type": "color",
+    "$description": "Single-colour logo on dark or photo grounds.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.neutral-000}"
+      },
+      "purpose": "Single-colour logo on dark or photo grounds.",
+      "prohibited": "",
+      "source": "Ch02 §3.3",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.0,
+        "threshold": null,
+        "apca": 0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#FFFFFF",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.0,
+        "threshold": null,
+        "apca": 0
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-000}"
+   }
+  },
+  "surface": {
+   "canvas": {
+    "$type": "color",
+    "$description": "Default page, navigation, sheets, dialogs, popovers.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.neutral-000}"
+      },
+      "purpose": "Default page, navigation, sheets, dialogs, popovers.",
+      "prohibited": "",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": "surface-canvas",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — fill (default)",
+       "Toggle (SL) — thumb (on · off)",
+       "SegmentedControl (SL) — segment (selected)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — card (—)",
+       "ServiceRow / SpecialistRow (CL) — row (—)",
+       "BookingFooter (NV) — background (—)",
+       "BottomSheet / Dialog / Popover (OV) — surface (—)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 7.81,
+        "threshold": 4.5,
+        "apca": 87.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 15.73,
+        "threshold": 4.5,
+        "apca": 102.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 6.18,
+        "threshold": 4.5,
+        "apca": 80.8
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-000}"
+   },
+   "subtle": {
+    "$type": "color",
+    "$description": "Occasional secondary area.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-050}",
+       "fresh-coral": "{primitive.cream-50}"
+      },
+      "purpose": "Occasional secondary area.",
+      "prohibited": "Coral-600 focus ring passes only narrowly here (3.05:1).",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": "surface-subtle",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "color.surface.subtle",
+        "ratio": 17.18,
+        "threshold": 4.5,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FAFAFA",
+        "bgname": "color.surface.subtle",
+        "ratio": 7.49,
+        "threshold": 4.5,
+        "apca": 84.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "color.surface.subtle",
+        "ratio": 15.06,
+        "threshold": 4.5,
+        "apca": 99.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF9F4",
+        "bgname": "color.surface.subtle",
+        "ratio": 5.91,
+        "threshold": 4.5,
+        "apca": 77.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.cream-50}"
+   },
+   "functional": {
+    "$type": "color",
+    "$description": "Search field, tertiary button, chip default, segmented container, info block.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-100}",
+       "fresh-coral": "{primitive.cream-100}"
+      },
+      "purpose": "Search field, tertiary button, chip default, segmented container, info block.",
+      "prohibited": "Muted text in neutral-500 on it (4.35:1).",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": "surface-functional",
+      "consumers": [
+       "SearchField (IN) — fill (default)",
+       "FilterChip (SL) — fill (unselected)",
+       "SegmentedControl (SL) — container (—)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — image placeholder (loading)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "color.surface.functional",
+        "ratio": 16.44,
+        "threshold": 4.5,
+        "apca": 98.7
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#F5F5F5",
+        "bgname": "color.surface.functional",
+        "ratio": 7.17,
+        "threshold": 4.5,
+        "apca": 81.2
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.cream-100}"
+   },
+   "inactive": {
+    "$type": "color",
+    "$description": "Unavailable or disabled elements.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-150}",
+       "fresh-coral": "{primitive.warm-200}"
+      },
+      "purpose": "Unavailable or disabled elements.",
+      "prohibited": "",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": "surface-inactive",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — fill / value (disabled)",
+       "Checkbox / Radio (SL) — box (disabled)",
+       "DateSelector / TimeSlots (SL) — cell (unavailable)",
+       "SystemStates (skeleton · empty · error) — skeleton (loading)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#EEEEEE",
+        "bgname": "color.surface.inactive",
+        "ratio": 15.45,
+        "threshold": 4.5,
+        "apca": 94.6
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#EEEEEE",
+        "bgname": "color.surface.inactive",
+        "ratio": 6.73,
+        "threshold": 4.5,
+        "apca": 77.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#EDE8E5",
+        "bgname": "color.surface.inactive",
+        "ratio": 12.94,
+        "threshold": 4.5,
+        "apca": 89.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#EDE8E5",
+        "bgname": "color.surface.inactive",
+        "ratio": 5.08,
+        "threshold": 4.5,
+        "apca": 67.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-200}"
+   },
+   "inverse": {
+    "$type": "color",
+    "$description": "Dark selected element (approved set only).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Dark selected element (approved set only).",
+      "prohibited": "",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": "surface-inverse",
+      "consumers": [],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "toast": {
+    "$type": "color",
+    "$description": "Toast background.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-800}",
+       "fresh-coral": "{primitive.neutral-800}"
+      },
+      "purpose": "Toast background.",
+      "prohibited": "",
+      "source": "Ch05 §8.10",
+      "designCenterAlias": "surface-toast",
+      "consumers": [
+       "Toast (OV) — surface (—)"
+      ],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-800}"
+   },
+   "brand-panel": {
+    "$type": "color",
+    "$description": "Header panel on Home and Confirmation only.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "not defined",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "not defined",
+       "fresh-coral": "{primitive.peach-200}"
+      },
+      "purpose": "Header panel on Home and Confirmation only.",
+      "prohibited": "Any other screen; stacked panels.",
+      "source": "Fresh Coral palette",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.peach-200}"
+   },
+   "scrim": {
+    "$type": "color",
+    "$description": "Overlay behind sheets and dialogs.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.scrim-40}",
+       "fresh-coral": "{primitive.scrim-40}"
+      },
+      "purpose": "Overlay behind sheets and dialogs.",
+      "prohibited": "",
+      "source": "Ch02 §5.7 (initial value)",
+      "designCenterAlias": "surface-scrim",
+      "consumers": [
+       "BottomSheet / Dialog / Popover (OV) — scrim (—)"
+      ],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.scrim-40}"
+   }
+  },
+  "text": {
+   "primary": {
+    "$type": "color",
+    "$description": "Titles, names, prices, date and time.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Titles, names, prices, date and time.",
+      "prohibited": "",
+      "source": "Ch02 §3.4",
+      "designCenterAlias": "text-primary",
+      "consumers": [
+       "Button · Secondary (BT-02) — label (default)",
+       "Button · Secondary (BT-02) — spinner (loading)",
+       "Button · Tertiary (BT-03) — label (default)",
+       "TextField / PhoneField / OTP (IN) — value (filled)",
+       "FilterChip (SL) — label (unselected)",
+       "SegmentedControl (SL) — segment (selected)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — name (—)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — rating (—)",
+       "ServiceRow / SpecialistRow (CL) — title / price (—)",
+       "BookingCard (CL) — date/time (—)",
+       "PriceSummary (CL) — total (—)",
+       "PriceSummary (CL) — discount (—)",
+       "ReviewRow / NotificationRow / SettingsRow (CL) — title (—)",
+       "ReviewRow / NotificationRow / SettingsRow (CL) — unread dot (unread)",
+       "Header (NV) — title (—)",
+       "BookingFooter (NV) — price (—)",
+       "BottomSheet / Dialog / Popover (OV) — title (—)"
+      ],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "color.brand.soft",
+        "ratio": 11.77,
+        "threshold": 4.5,
+        "apca": 83.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "color.brand.subtle",
+        "ratio": 14.74,
+        "threshold": 4.5,
+        "apca": 97.9
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": 104.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 15.73,
+        "threshold": 4.5,
+        "apca": 102.5
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "color.surface.subtle",
+        "ratio": 17.18,
+        "threshold": 4.5,
+        "apca": 101.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "color.surface.subtle",
+        "ratio": 15.06,
+        "threshold": 4.5,
+        "apca": 99.4
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "color.surface.functional",
+        "ratio": 16.44,
+        "threshold": 4.5,
+        "apca": 98.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#EEEEEE",
+        "bgname": "color.surface.inactive",
+        "ratio": 15.45,
+        "threshold": 4.5,
+        "apca": 94.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#EDE8E5",
+        "bgname": "color.surface.inactive",
+        "ratio": 12.94,
+        "threshold": 4.5,
+        "apca": 89.4
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "body": {
+    "$type": "color",
+    "$description": "Body copy and form labels.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-700}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Body copy and form labels.",
+      "prohibited": "",
+      "source": "Ch02 §3.4",
+      "designCenterAlias": "text-body",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — label (—)",
+       "PriceSummary (CL) — line items (—)",
+       "BottomSheet / Dialog / Popover (OV) — body (—)",
+       "SystemStates (skeleton · empty · error) — error message (error)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#404040",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 10.37,
+        "threshold": 4.5,
+        "apca": 94.1
+       },
+       {
+        "set": "approved",
+        "fg": "#404040",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 9.93,
+        "threshold": 4.5,
+        "apca": 91.1
+       },
+       {
+        "set": "approved",
+        "fg": "#404040",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 9.51,
+        "threshold": 4.5,
+        "apca": 88.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.73,
+        "threshold": 4.5,
+        "apca": 102.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 15.06,
+        "threshold": 4.5,
+        "apca": 99.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 14.74,
+        "threshold": 4.5,
+        "apca": 97.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 11.77,
+        "threshold": 4.5,
+        "apca": 83.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "secondary": {
+    "$type": "color",
+    "$description": "Supporting text, placeholders.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-600}",
+       "fresh-coral": "{primitive.warm-600}"
+      },
+      "purpose": "Supporting text, placeholders.",
+      "prohibited": "",
+      "source": "Ch02 §3.4, Ch08 §8.5",
+      "designCenterAlias": "text-secondary",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — placeholder (empty)",
+       "SearchField (IN) — placeholder (empty)",
+       "SegmentedControl (SL) — label (unselected)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — meta (—)",
+       "ServiceRow / SpecialistRow (CL) — duration (—)"
+      ],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#F8D9C4",
+        "bgname": "color.brand.soft",
+        "ratio": 4.62,
+        "threshold": 4.5,
+        "apca": 61.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF6EF",
+        "bgname": "color.brand.subtle",
+        "ratio": 5.79,
+        "threshold": 4.5,
+        "apca": 76.3
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 7.81,
+        "threshold": 4.5,
+        "apca": 87.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFFFFF",
+        "bgname": "color.surface.canvas",
+        "ratio": 6.18,
+        "threshold": 4.5,
+        "apca": 80.8
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FAFAFA",
+        "bgname": "color.surface.subtle",
+        "ratio": 7.49,
+        "threshold": 4.5,
+        "apca": 84.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF9F4",
+        "bgname": "color.surface.subtle",
+        "ratio": 5.91,
+        "threshold": 4.5,
+        "apca": 77.7
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#F5F5F5",
+        "bgname": "color.surface.functional",
+        "ratio": 7.17,
+        "threshold": 4.5,
+        "apca": 81.2
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#EEEEEE",
+        "bgname": "color.surface.inactive",
+        "ratio": 6.73,
+        "threshold": 4.5,
+        "apca": 77.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#EDE8E5",
+        "bgname": "color.surface.inactive",
+        "ratio": 5.08,
+        "threshold": 4.5,
+        "apca": 67.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-600}"
+   },
+   "muted": {
+    "$type": "color",
+    "$description": "Supplementary metadata.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-500}",
+       "fresh-coral": "{primitive.warm-550}"
+      },
+      "purpose": "Supplementary metadata.",
+      "prohibited": "Approved value on functional surface (4.35:1).",
+      "source": "Ch02 §3.4, Ch08 §8.5",
+      "designCenterAlias": "text-muted",
+      "consumers": [
+       "ReviewRow / NotificationRow / SettingsRow (CL) — meta (—)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 72.9
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.54,
+        "threshold": 4.5,
+        "apca": 70.0
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.35,
+        "threshold": 4.5,
+        "apca": 67.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.06,
+        "threshold": 4.5,
+        "apca": 74.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.84,
+        "threshold": 4.5,
+        "apca": 71.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 70.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.78,
+        "threshold": 4.5,
+        "apca": 56.0
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-550}"
+   },
+   "disabled": {
+    "$type": "color",
+    "$description": "Labels of inactive controls only.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-400}",
+       "fresh-coral": "{primitive.warm-500}"
+      },
+      "purpose": "Labels of inactive controls only.",
+      "prohibited": "Prices, instructions, conditions.",
+      "source": "Ch02 §3.4; WCAG 1.4.3 exception",
+      "designCenterAlias": "text-disabled",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — fill / value (disabled)",
+       "DateSelector / TimeSlots (SL) — cell (unavailable)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#A3A3A3",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 2.52,
+        "threshold": null,
+        "apca": 49.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#8B7A72",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.1,
+        "threshold": null,
+        "apca": 68.1
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-500}"
+   },
+   "inverse": {
+    "$type": "color",
+    "$description": "Text on dark fills and toast.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.neutral-000}"
+      },
+      "purpose": "Text on dark fills and toast.",
+      "prohibited": "",
+      "source": "Ch02 §3.4",
+      "designCenterAlias": "text-inverse",
+      "consumers": [
+       "Button · Destructive (BT-06) — label (default)",
+       "Toast (OV) — text (—)",
+       "Toast (OV) — action (—)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "inverse",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#262626",
+        "bgname": "toast",
+        "ratio": 15.13,
+        "threshold": 4.5,
+        "apca": -104.8
+       },
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#C53B3B",
+        "bgname": "destructive",
+        "ratio": 5.17,
+        "threshold": 4.5,
+        "apca": -79.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "inverse",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#FFFFFF",
+        "bg": "#262626",
+        "bgname": "toast",
+        "ratio": 15.13,
+        "threshold": 4.5,
+        "apca": -104.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#FFFFFF",
+        "bg": "#C53B3B",
+        "bgname": "destructive",
+        "ratio": 5.17,
+        "threshold": 4.5,
+        "apca": -79.8
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-000}"
+   },
+   "on-action": {
+    "$type": "color",
+    "$description": "Label on primary and selected fills.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Label on primary and selected fills.",
+      "prohibited": "White on coral.",
+      "source": "Ch02 §4.5",
+      "designCenterAlias": "action-primary-foreground",
+      "consumers": [
+       "Button · Primary (BT-01) — label/icon (default · hover · pressed)",
+       "Button · Primary (BT-01) — fill + spinner (loading)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "primary",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#404040",
+        "bgname": "pressed",
+        "ratio": 10.37,
+        "threshold": 4.5,
+        "apca": -98.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "primary",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#EA7A52",
+        "bgname": "hover",
+        "ratio": 5.55,
+        "threshold": 4.5,
+        "apca": 46.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#E07048",
+        "bgname": "pressed",
+        "ratio": 4.93,
+        "threshold": 4.5,
+        "apca": 41.9
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "link": {
+    "$type": "color",
+    "$description": "Inline links (always underlined or clearly a control).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-700}"
+      },
+      "purpose": "Inline links (always underlined or clearly a control).",
+      "prohibited": "Colour as the only link cue.",
+      "source": "Ch01 QA-21; registry proposal",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 4.5,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 4.5,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.97,
+        "threshold": 4.5,
+        "apca": 73.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.76,
+        "threshold": 4.5,
+        "apca": 70.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.65,
+        "threshold": 4.5,
+        "apca": 69.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.72,
+        "threshold": 4.5,
+        "apca": 54.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-700}"
+   },
+   "status": {
+    "$type": "color",
+    "$description": "Routine status text.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-800}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Routine status text.",
+      "prohibited": "",
+      "source": "Ch07 §11.1",
+      "designCenterAlias": "text-status",
+      "consumers": [
+       "StatusIndicator (CL) — text (routine)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#262626",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.13,
+        "threshold": 4.5,
+        "apca": 102.0
+       },
+       {
+        "set": "approved",
+        "fg": "#262626",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 14.5,
+        "threshold": 4.5,
+        "apca": 99.1
+       },
+       {
+        "set": "approved",
+        "fg": "#262626",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 13.88,
+        "threshold": 4.5,
+        "apca": 96.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.73,
+        "threshold": 4.5,
+        "apca": 102.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 15.06,
+        "threshold": 4.5,
+        "apca": 99.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 14.74,
+        "threshold": 4.5,
+        "apca": 97.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 11.77,
+        "threshold": 4.5,
+        "apca": 83.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   }
+  },
+  "icon": {
+   "primary": {
+    "$type": "color",
+    "$description": "Default icon.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Default icon.",
+      "prohibited": "",
+      "source": "Ch06 icons; Ch02 §3.4",
+      "designCenterAlias": null,
+      "consumers": [
+       "Button · Icon (BT-05) — icon (default)",
+       "ServiceRow / SpecialistRow (CL) — selected (selected)",
+       "Header (NV) — icons (—)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 3.0,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 3.0,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 3.0,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 15.73,
+        "threshold": 3.0,
+        "apca": 102.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 15.06,
+        "threshold": 3.0,
+        "apca": 99.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 14.74,
+        "threshold": 3.0,
+        "apca": 97.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 11.77,
+        "threshold": 3.0,
+        "apca": 83.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "secondary": {
+    "$type": "color",
+    "$description": "Supporting and inactive navigation icons.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-600}",
+       "fresh-coral": "{primitive.warm-600}"
+      },
+      "purpose": "Supporting and inactive navigation icons.",
+      "prohibited": "",
+      "source": "Ch06 §3.5",
+      "designCenterAlias": null,
+      "consumers": [
+       "SearchField (IN) — icon (default)",
+       "ReviewRow / NotificationRow / SettingsRow (CL) — chevron (—)",
+       "SystemStates (skeleton · empty · error) — empty icon (empty)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 7.81,
+        "threshold": 3.0,
+        "apca": 87.2
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 7.49,
+        "threshold": 3.0,
+        "apca": 84.2
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 7.17,
+        "threshold": 3.0,
+        "apca": 81.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 6.18,
+        "threshold": 3.0,
+        "apca": 80.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 5.91,
+        "threshold": 3.0,
+        "apca": 77.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 5.79,
+        "threshold": 3.0,
+        "apca": 76.3
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 4.62,
+        "threshold": 3.0,
+        "apca": 61.8
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-600}"
+   },
+   "muted": {
+    "$type": "color",
+    "$description": "Metadata icons.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-500}",
+       "fresh-coral": "{primitive.warm-550}"
+      },
+      "purpose": "Metadata icons.",
+      "prohibited": "",
+      "source": "Ch02 §3.4",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.74,
+        "threshold": 3.0,
+        "apca": 72.9
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.54,
+        "threshold": 3.0,
+        "apca": 70.0
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.35,
+        "threshold": 3.0,
+        "apca": 67.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.06,
+        "threshold": 3.0,
+        "apca": 74.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.84,
+        "threshold": 3.0,
+        "apca": 71.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.74,
+        "threshold": 3.0,
+        "apca": 70.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.78,
+        "threshold": 3.0,
+        "apca": 56.0
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-550}"
+   },
+   "disabled": {
+    "$type": "color",
+    "$description": "Disabled controls only.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-400}",
+       "fresh-coral": "{primitive.warm-500}"
+      },
+      "purpose": "Disabled controls only.",
+      "prohibited": "",
+      "source": "Ch02 §3.4",
+      "designCenterAlias": null,
+      "consumers": [
+       "Button · Icon (BT-05) — icon (disabled)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#A3A3A3",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 2.52,
+        "threshold": null,
+        "apca": 49.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#8B7A72",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.1,
+        "threshold": null,
+        "apca": 68.1
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-500}"
+   },
+   "brand": {
+    "$type": "color",
+    "$description": "Brand icon on placeholders and active navigation.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "unresolved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "UNRESOLVED",
+       "fresh-coral": "{primitive.coral-700}"
+      },
+      "purpose": "Brand icon on placeholders and active navigation.",
+      "prohibited": "Icons that convey status.",
+      "source": "U-B1; registry proposal",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.97,
+        "threshold": 3.0,
+        "apca": 73.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.76,
+        "threshold": 3.0,
+        "apca": 70.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.65,
+        "threshold": 3.0,
+        "apca": 69.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.72,
+        "threshold": 3.0,
+        "apca": 54.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-700}"
+   },
+   "on-action": {
+    "$type": "color",
+    "$description": "Icon on primary and selected fills.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Icon on primary and selected fills.",
+      "prohibited": "",
+      "source": "Ch02 §4.5",
+      "designCenterAlias": null,
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "primary",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#404040",
+        "bgname": "pressed",
+        "ratio": 10.37,
+        "threshold": 4.5,
+        "apca": -98.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "primary",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#EA7A52",
+        "bgname": "hover",
+        "ratio": 5.55,
+        "threshold": 4.5,
+        "apca": 46.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#E07048",
+        "bgname": "pressed",
+        "ratio": 4.93,
+        "threshold": 4.5,
+        "apca": 41.9
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   }
+  },
+  "border": {
+   "divider": {
+    "$type": "color",
+    "$description": "1px decorative row divider.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-200}",
+       "fresh-coral": "{primitive.warm-200}"
+      },
+      "purpose": "1px decorative row divider.",
+      "prohibited": "Interactive boundaries.",
+      "source": "Ch02 §7.2",
+      "designCenterAlias": "border-divider",
+      "consumers": [
+       "Button · Secondary (BT-02) — fill / border / label (disabled)",
+       "SalonDiscoveryCard / SalonSearchResult (CL) — divider (—)",
+       "ServiceRow / SpecialistRow (CL) — divider (—)",
+       "PriceSummary (CL) — divider (—)",
+       "Header (NV) — divider (scrolled)",
+       "BottomNav (NV) — top divider (—)",
+       "BookingFooter (NV) — top divider (—)",
+       "SystemStates (skeleton · empty · error) — skeleton (loading)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#E5E5E5",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.26,
+        "threshold": null,
+        "apca": 12.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#EDE8E5",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.22,
+        "threshold": null,
+        "apca": 10.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-200}"
+   },
+   "subtle": {
+    "$type": "color",
+    "$description": "Structural grouping (non-essential).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-300}",
+       "fresh-coral": "{primitive.warm-200}"
+      },
+      "purpose": "Structural grouping (non-essential).",
+      "prohibited": "Essential boundaries.",
+      "source": "Ch02 §7.2",
+      "designCenterAlias": "border-subtle",
+      "consumers": [
+       "Toggle (SL) — track (off)",
+       "BookingCard (CL) — card border (—)",
+       "BottomSheet / Dialog / Popover (OV) — handle (—)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#D4D4D4",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.48,
+        "threshold": null,
+        "apca": 22.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#EDE8E5",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 1.22,
+        "threshold": null,
+        "apca": 10.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-200}"
+   },
+   "interactive": {
+    "$type": "color",
+    "$description": "1px boundary of inputs, secondary button, slots, unselected chips.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-500}",
+       "fresh-coral": "{primitive.warm-450}"
+      },
+      "purpose": "1px boundary of inputs, secondary button, slots, unselected chips.",
+      "prohibited": "",
+      "source": "Ch02 §7.2, Ch08 §8.7",
+      "designCenterAlias": "border-interactive",
+      "consumers": [
+       "Button · Secondary (BT-02) — border (default)",
+       "TextField / PhoneField / OTP (IN) — border (default)",
+       "Checkbox / Radio (SL) — box border (unselected)",
+       "DateSelector / TimeSlots (SL) — cell (available)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.74,
+        "threshold": 3.0,
+        "apca": 72.9
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.54,
+        "threshold": 3.0,
+        "apca": 70.0
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.35,
+        "threshold": 3.0,
+        "apca": 67.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#9C7F72",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 3.69,
+        "threshold": 3.0,
+        "apca": 64.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#9C7F72",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 3.53,
+        "threshold": 3.0,
+        "apca": 61.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#9C7F72",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 3.46,
+        "threshold": 3.0,
+        "apca": 60.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#9C7F72",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 2.76,
+        "threshold": 3.0,
+        "apca": 45.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-450}"
+   },
+   "selected": {
+    "$type": "color",
+    "$description": "2px selection boundary.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-600}"
+      },
+      "purpose": "2px selection boundary.",
+      "prohibited": "",
+      "source": "Ch02 §7.2",
+      "designCenterAlias": "border-selected",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 3.0,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 3.0,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 3.0,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 3.19,
+        "threshold": 3.0,
+        "apca": 58.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 3.06,
+        "threshold": 3.0,
+        "apca": 55.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 2.99,
+        "threshold": 3.0,
+        "apca": 54.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 2.39,
+        "threshold": 3.0,
+        "apca": 39.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-600}"
+   },
+   "focus": {
+    "$type": "color",
+    "$description": "2px focus outline, offset 2.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-600}"
+      },
+      "purpose": "2px focus outline, offset 2.",
+      "prohibited": "Over cream-50 in the proposed set.",
+      "source": "Ch02 §7.2, Ch08 §10.4",
+      "designCenterAlias": "border-focus",
+      "consumers": [
+       "Button · Primary (BT-01) — focus ring (focus)",
+       "Button · Secondary (BT-02) — focus ring (focus)",
+       "Button · Tertiary (BT-03) — focus ring (focus)",
+       "Button · Text (BT-04) — focus ring (focus)",
+       "Button · Icon (BT-05) — focus ring (focus)",
+       "Button · Destructive (BT-06) — focus ring (focus)",
+       "TextField / PhoneField / OTP (IN) — border (focus)",
+       "SearchField (IN) — focus ring (focus)",
+       "Checkbox / Radio (SL) — focus ring (focus)",
+       "Toggle (SL) — focus ring (focus)",
+       "FilterChip (SL) — focus ring (focus)",
+       "DateSelector / TimeSlots (SL) — focus ring (focus)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 3.0,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 3.0,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 3.0,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 3.19,
+        "threshold": 3.0,
+        "apca": 58.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 3.06,
+        "threshold": 3.0,
+        "apca": 55.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 2.99,
+        "threshold": 3.0,
+        "apca": 54.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 2.39,
+        "threshold": 3.0,
+        "apca": 39.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-600}"
+   },
+   "error": {
+    "$type": "color",
+    "$description": "Input error boundary.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.red-600}",
+       "fresh-coral": "{primitive.red-600}"
+      },
+      "purpose": "Input error boundary.",
+      "prohibited": "",
+      "source": "Ch02 §7.2",
+      "designCenterAlias": "border-error",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — border + message (error)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.17,
+        "threshold": 3.0,
+        "apca": 74.4
+       },
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.95,
+        "threshold": 3.0,
+        "apca": 71.4
+       },
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.74,
+        "threshold": 3.0,
+        "apca": 68.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.17,
+        "threshold": 3.0,
+        "apca": 74.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.95,
+        "threshold": 3.0,
+        "apca": 71.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.84,
+        "threshold": 3.0,
+        "apca": 69.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.87,
+        "threshold": 3.0,
+        "apca": 55.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.red-600}"
+   }
+  },
+  "action": {
+   "primary": {
+    "bg": {
+     "$type": "color",
+     "$description": "Primary button fill (one per view).",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-900}",
+        "fresh-coral": "{primitive.coral-500}"
+       },
+       "purpose": "Primary button fill (one per view).",
+       "prohibited": "Two filled primaries in one view.",
+       "source": "Ch02 §4.5, Ch05 BT-01",
+       "designCenterAlias": "action-primary",
+       "consumers": [
+        "Button · Primary (BT-01) — fill (default)",
+        "Button · Primary (BT-01) — fill + spinner (loading)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.coral-500}"
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$description": "Hover on pointer devices.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "not defined",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "not defined",
+        "fresh-coral": "{primitive.coral-550}"
+       },
+       "purpose": "Hover on pointer devices.",
+       "prohibited": "",
+       "source": "Not defined in Ch02 (touch-first); Fresh Coral palette",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Primary (BT-01) — fill (hover)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.coral-550}"
+    },
+    "bg-pressed": {
+     "$type": "color",
+     "$description": "Pressed fill.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-700}",
+        "fresh-coral": "{primitive.coral-600}"
+       },
+       "purpose": "Pressed fill.",
+       "prohibited": "",
+       "source": "Ch02 §4.5",
+       "designCenterAlias": "action-primary-pressed",
+       "consumers": [
+        "Button · Primary (BT-01) — fill (pressed)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.coral-600}"
+    }
+   },
+   "secondary": {
+    "bg": {
+     "$type": "color",
+     "$description": "Secondary button fill; boundary uses border.interactive.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-000}",
+        "fresh-coral": "{primitive.neutral-000}"
+       },
+       "purpose": "Secondary button fill; boundary uses border.interactive.",
+       "prohibited": "",
+       "source": "Ch05 BT-02",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Secondary (BT-02) — fill (default)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.neutral-000}"
+    },
+    "bg-pressed": {
+     "$type": "color",
+     "$description": "Secondary pressed fill.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-100}",
+        "fresh-coral": "{primitive.cream-100}"
+       },
+       "purpose": "Secondary pressed fill.",
+       "prohibited": "",
+       "source": "Ch05 BT-02",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Secondary (BT-02) — fill (pressed)",
+        "Button · Icon (BT-05) — fill (pressed)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.cream-100}"
+    }
+   },
+   "tertiary": {
+    "bg": {
+     "$type": "color",
+     "$description": "Tertiary button fill.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-100}",
+        "fresh-coral": "{primitive.cream-100}"
+       },
+       "purpose": "Tertiary button fill.",
+       "prohibited": "",
+       "source": "Ch05 BT-03",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Tertiary (BT-03) — fill (default)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.cream-100}"
+    },
+    "bg-pressed": {
+     "$type": "color",
+     "$description": "Tertiary pressed fill.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-150}",
+        "fresh-coral": "{primitive.warm-200}"
+       },
+       "purpose": "Tertiary pressed fill.",
+       "prohibited": "",
+       "source": "Ch05 BT-03",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Tertiary (BT-03) — fill (pressed)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.warm-200}"
+    }
+   },
+   "text": {
+    "fg": {
+     "$type": "color",
+     "$description": "Text button label.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-900}",
+        "fresh-coral": "{primitive.coral-700}"
+       },
+       "purpose": "Text button label.",
+       "prohibited": "",
+       "source": "Ch05 BT-04",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Text (BT-04) — label (default)",
+        "Button · Text (BT-04) — label + underline (pressed)"
+       ],
+       "contrast": [
+        {
+         "set": "approved",
+         "fg": "#171717",
+         "bg": "#FFFFFF",
+         "bgname": "canvas",
+         "ratio": 17.93,
+         "threshold": 4.5,
+         "apca": 104.7
+        },
+        {
+         "set": "approved",
+         "fg": "#171717",
+         "bg": "#FAFAFA",
+         "bgname": "subtle",
+         "ratio": 17.18,
+         "threshold": 4.5,
+         "apca": 101.7
+        },
+        {
+         "set": "approved",
+         "fg": "#171717",
+         "bg": "#F5F5F5",
+         "bgname": "functional",
+         "ratio": 16.44,
+         "threshold": 4.5,
+         "apca": 98.7
+        },
+        {
+         "set": "fresh-coral",
+         "fg": "#BB4E24",
+         "bg": "#FFFFFF",
+         "bgname": "canvas",
+         "ratio": 4.97,
+         "threshold": 4.5,
+         "apca": 73.6
+        },
+        {
+         "set": "fresh-coral",
+         "fg": "#BB4E24",
+         "bg": "#FFF9F4",
+         "bgname": "subtle (cream-50)",
+         "ratio": 4.76,
+         "threshold": 4.5,
+         "apca": 70.6
+        },
+        {
+         "set": "fresh-coral",
+         "fg": "#BB4E24",
+         "bg": "#FFF6EF",
+         "bgname": "functional (cream-100)",
+         "ratio": 4.65,
+         "threshold": 4.5,
+         "apca": 69.1
+        },
+        {
+         "set": "fresh-coral",
+         "fg": "#BB4E24",
+         "bg": "#F8D9C4",
+         "bgname": "brand panel (peach-200)",
+         "ratio": 3.72,
+         "threshold": 4.5,
+         "apca": 54.7
+        }
+       ],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.coral-700}"
+    }
+   },
+   "destructive": {
+    "bg": {
+     "$type": "color",
+     "$description": "Destructive confirm fill with white label (5.17:1).",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.red-600}",
+        "fresh-coral": "{primitive.red-600}"
+       },
+       "purpose": "Destructive confirm fill with white label (5.17:1).",
+       "prohibited": "Brand or promotion.",
+       "source": "Ch02 §4.2, Ch05 BT-06",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Destructive (BT-06) — fill (default)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.red-600}"
+    },
+    "bg-pressed": {
+     "$type": "color",
+     "$description": "Destructive pressed fill. Not defined anywhere.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "unresolved",
+        "fresh-coral": "unresolved"
+       },
+       "modes": {
+        "approved": "UNRESOLVED",
+        "fresh-coral": "UNRESOLVED"
+       },
+       "purpose": "Destructive pressed fill. Not defined anywhere.",
+       "prohibited": "",
+       "source": "Not defined (D-10)",
+       "designCenterAlias": null,
+       "consumers": [
+        "Button · Destructive (BT-06) — fill (pressed)"
+       ],
+       "contrast": [],
+       "version": "1.0.0",
+       "note": "No value: unresolved. Not to be invented."
+      }
+     }
+    }
+   },
+   "disabled": {
+    "bg": {
+     "$type": "color",
+     "$description": "Disabled fill.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-150}",
+        "fresh-coral": "{primitive.warm-200}"
+       },
+       "purpose": "Disabled fill.",
+       "prohibited": "",
+       "source": "Ch02 §4.5",
+       "designCenterAlias": "action-disabled-background",
+       "consumers": [
+        "Button · Primary (BT-01) — fill (disabled)",
+        "Button · Secondary (BT-02) — fill / border / label (disabled)",
+        "Button · Destructive (BT-06) — fill / label (disabled)"
+       ],
+       "contrast": [],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.warm-200}"
+    },
+    "fg": {
+     "$type": "color",
+     "$description": "Disabled label.",
+     "$extensions": {
+      "com.salona.registry": {
+       "status": {
+        "approved": "approved",
+        "fresh-coral": "approved"
+       },
+       "modes": {
+        "approved": "{primitive.neutral-400}",
+        "fresh-coral": "{primitive.warm-500}"
+       },
+       "purpose": "Disabled label.",
+       "prohibited": "",
+       "source": "Ch02 §4.5",
+       "designCenterAlias": "action-disabled-foreground",
+       "consumers": [
+        "Button · Primary (BT-01) — label (disabled)",
+        "Button · Secondary (BT-02) — fill / border / label (disabled)",
+        "Button · Tertiary (BT-03) — label (disabled)",
+        "Button · Text (BT-04) — label (disabled)",
+        "Button · Destructive (BT-06) — fill / label (disabled)"
+       ],
+       "contrast": [
+        {
+         "set": "approved",
+         "fg": "#A3A3A3",
+         "bg": "#FFFFFF",
+         "bgname": "canvas",
+         "ratio": 2.52,
+         "threshold": null,
+         "apca": 49.5
+        },
+        {
+         "set": "fresh-coral",
+         "fg": "#8B7A72",
+         "bg": "#FFFFFF",
+         "bgname": "canvas",
+         "ratio": 4.1,
+         "threshold": null,
+         "apca": 68.1
+        }
+       ],
+       "version": "1.0.0"
+      }
+     },
+     "$value": "{primitive.warm-500}"
+    }
+   }
+  },
+  "selection": {
+   "bg": {
+    "$type": "color",
+    "$description": "Selected chip, date, time slot, segment.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-500}"
+      },
+      "purpose": "Selected chip, date, time slot, segment.",
+      "prohibited": "",
+      "source": "Ch02 §4.5",
+      "designCenterAlias": "action-selected-background",
+      "consumers": [
+       "Checkbox / Radio (SL) — box fill (selected)",
+       "Toggle (SL) — track (on)",
+       "FilterChip (SL) — fill + border (selected)",
+       "SegmentedControl (SL) — segment (selected)",
+       "DateSelector / TimeSlots (SL) — cell (selected)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "color.selection.bg",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "color.selection.bg",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-500}"
+   },
+   "fg": {
+    "$type": "color",
+    "$description": "Foreground on selection.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.warm-900}"
+      },
+      "purpose": "Foreground on selection.",
+      "prohibited": "",
+      "source": "Ch02 §4.5",
+      "designCenterAlias": "action-selected-foreground",
+      "consumers": [
+       "Checkbox / Radio (SL) — check mark (selected)",
+       "FilterChip (SL) — label (selected)",
+       "DateSelector / TimeSlots (SL) — label (selected)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#171717",
+        "bgname": "color.selection.bg",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": -106.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#F5835B",
+        "bgname": "color.selection.bg",
+        "ratio": 6.2,
+        "threshold": 4.5,
+        "apca": 51.2
+       },
+       {
+        "set": "approved",
+        "fg": "#FFFFFF",
+        "bg": "#404040",
+        "bgname": "pressed",
+        "ratio": 10.37,
+        "threshold": 4.5,
+        "apca": -98.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#EA7A52",
+        "bgname": "hover",
+        "ratio": 5.55,
+        "threshold": 4.5,
+        "apca": 46.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#3A1A10",
+        "bg": "#E07048",
+        "bgname": "pressed",
+        "ratio": 4.93,
+        "threshold": 4.5,
+        "apca": 41.9
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-900}"
+   },
+   "border": {
+    "$type": "color",
+    "$description": "Selected boundary (inset 1px on fills, 2px on cards).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-600}"
+      },
+      "purpose": "Selected boundary (inset 1px on fills, 2px on cards).",
+      "prohibited": "",
+      "source": "Ch02 §7.2",
+      "designCenterAlias": null,
+      "consumers": [
+       "FilterChip (SL) — fill + border (selected)",
+       "DateSelector / TimeSlots (SL) — cell (selected)",
+       "ServiceRow / SpecialistRow (CL) — selected (selected)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 3.0,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 3.0,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 3.0,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 3.19,
+        "threshold": 3.0,
+        "apca": 58.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 3.06,
+        "threshold": 3.0,
+        "apca": 55.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 2.99,
+        "threshold": 3.0,
+        "apca": 54.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#E07048",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 2.39,
+        "threshold": 3.0,
+        "apca": 39.6
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-600}"
+   },
+   "unselected-bg": {
+    "$type": "color",
+    "$description": "Unselected chip, date, slot (with border.interactive).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.neutral-000}"
+      },
+      "purpose": "Unselected chip, date, slot (with border.interactive).",
+      "prohibited": "",
+      "source": "Ch05 SL family",
+      "designCenterAlias": null,
+      "consumers": [
+       "DateSelector / TimeSlots (SL) — cell (available)"
+      ],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-000}"
+   }
+  },
+  "nav": {
+   "active": {
+    "$type": "color",
+    "$description": "Active bottom-nav icon and label (plus weight 600, U-N3).",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-900}",
+       "fresh-coral": "{primitive.coral-700}"
+      },
+      "purpose": "Active bottom-nav icon and label (plus weight 600, U-N3).",
+      "prohibited": "Colour as the only active cue.",
+      "source": "Ch06 §3.5",
+      "designCenterAlias": null,
+      "consumers": [
+       "BottomNav (NV) — item (active)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 17.93,
+        "threshold": 4.5,
+        "apca": 104.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 17.18,
+        "threshold": 4.5,
+        "apca": 101.7
+       },
+       {
+        "set": "approved",
+        "fg": "#171717",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 16.44,
+        "threshold": 4.5,
+        "apca": 98.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.97,
+        "threshold": 4.5,
+        "apca": 73.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.76,
+        "threshold": 4.5,
+        "apca": 70.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.65,
+        "threshold": 4.5,
+        "apca": 69.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#BB4E24",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.72,
+        "threshold": 4.5,
+        "apca": 54.7
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.coral-700}"
+   },
+   "inactive": {
+    "$type": "color",
+    "$description": "Inactive bottom-nav icon and label.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-600}",
+       "fresh-coral": "{primitive.warm-600}"
+      },
+      "purpose": "Inactive bottom-nav icon and label.",
+      "prohibited": "",
+      "source": "Ch06 §3.5",
+      "designCenterAlias": null,
+      "consumers": [
+       "BottomNav (NV) — item (inactive)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 7.81,
+        "threshold": 4.5,
+        "apca": 87.2
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 7.49,
+        "threshold": 4.5,
+        "apca": 84.2
+       },
+       {
+        "set": "approved",
+        "fg": "#525252",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 7.17,
+        "threshold": 4.5,
+        "apca": 81.2
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 6.18,
+        "threshold": 4.5,
+        "apca": 80.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 5.91,
+        "threshold": 4.5,
+        "apca": 77.7
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 5.79,
+        "threshold": 4.5,
+        "apca": 76.3
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#7A5A4E",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 4.62,
+        "threshold": 4.5,
+        "apca": 61.8
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-600}"
+   },
+   "bg": {
+    "$type": "color",
+    "$description": "Bottom navigation and header background.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-000}",
+       "fresh-coral": "{primitive.neutral-000}"
+      },
+      "purpose": "Bottom navigation and header background.",
+      "prohibited": "Brand-coloured bars.",
+      "source": "Ch02 §5.2",
+      "designCenterAlias": null,
+      "consumers": [
+       "Header (NV) — background (—)",
+       "BottomNav (NV) — background (—)"
+      ],
+      "contrast": [],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.neutral-000}"
+   }
+  },
+  "feedback": {
+   "success": {
+    "$type": "color",
+    "$description": "Verified positive outcome: confirmed icon and text.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.green-600}",
+       "fresh-coral": "{primitive.green-650}"
+      },
+      "purpose": "Verified positive outcome: confirmed icon and text.",
+      "prohibited": "Decoration; brand.",
+      "source": "Ch02 §4.2; proposal conflicts with Brand Book (D-05)",
+      "designCenterAlias": "semantic-success",
+      "consumers": [
+       "StatusIndicator (CL) — icon + text (confirmed)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#21835A",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.71,
+        "threshold": 4.5,
+        "apca": 72.3
+       },
+       {
+        "set": "approved",
+        "fg": "#21835A",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.51,
+        "threshold": 4.5,
+        "apca": 69.3
+       },
+       {
+        "set": "approved",
+        "fg": "#21835A",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.32,
+        "threshold": 4.5,
+        "apca": 66.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#397949",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.24,
+        "threshold": 4.5,
+        "apca": 75.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#397949",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 5.02,
+        "threshold": 4.5,
+        "apca": 72.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#397949",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.91,
+        "threshold": 4.5,
+        "apca": 71.3
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#397949",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.92,
+        "threshold": 4.5,
+        "apca": 56.9
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.green-650}"
+   },
+   "warning": {
+    "$type": "color",
+    "$description": "Condition requiring attention: icon plus text.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.amber-600}",
+       "fresh-coral": "{primitive.amber-650}"
+      },
+      "purpose": "Condition requiring attention: icon plus text.",
+      "prohibited": "Approved value for body text (4.47:1).",
+      "source": "Ch02 §4.2; U-C4 (D-04)",
+      "designCenterAlias": "semantic-warning",
+      "consumers": [
+       "StatusIndicator (CL) — icon + text (attention)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#A66A16",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.47,
+        "threshold": 4.5,
+        "apca": 70.8
+       },
+       {
+        "set": "approved",
+        "fg": "#A66A16",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.29,
+        "threshold": 4.5,
+        "apca": 67.8
+       },
+       {
+        "set": "approved",
+        "fg": "#A66A16",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.1,
+        "threshold": 4.5,
+        "apca": 64.8
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#946414",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.13,
+        "threshold": 4.5,
+        "apca": 75.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#946414",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.91,
+        "threshold": 4.5,
+        "apca": 72.1
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#946414",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.81,
+        "threshold": 4.5,
+        "apca": 70.6
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#946414",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.84,
+        "threshold": 4.5,
+        "apca": 56.2
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.amber-650}"
+   },
+   "error": {
+    "$type": "color",
+    "$description": "Errors, destructive actions, error boundary.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.red-600}",
+       "fresh-coral": "{primitive.red-600}"
+      },
+      "purpose": "Errors, destructive actions, error boundary.",
+      "prohibited": "Promotion, brand.",
+      "source": "Ch02 §4.2 (D-06)",
+      "designCenterAlias": "semantic-error",
+      "consumers": [
+       "TextField / PhoneField / OTP (IN) — border + message (error)",
+       "StatusIndicator (CL) — icon + text (cancelled / failed)",
+       "ReviewRow / NotificationRow / SettingsRow (CL) — destructive row (—)",
+       "SystemStates (skeleton · empty · error) — error message (error)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.17,
+        "threshold": 4.5,
+        "apca": 74.4
+       },
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.95,
+        "threshold": 4.5,
+        "apca": 71.4
+       },
+       {
+        "set": "approved",
+        "fg": "#C53B3B",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 68.5
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.17,
+        "threshold": 4.5,
+        "apca": 74.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.95,
+        "threshold": 4.5,
+        "apca": 71.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.84,
+        "threshold": 4.5,
+        "apca": 69.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#C53B3B",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.87,
+        "threshold": 4.5,
+        "apca": 55.5
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.red-600}"
+   },
+   "info": {
+    "$type": "color",
+    "$description": "Ordinary information: neutral, no blue.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-500}",
+       "fresh-coral": "{primitive.warm-550}"
+      },
+      "purpose": "Ordinary information: neutral, no blue.",
+      "prohibited": "Blue.",
+      "source": "Ch02 §4.2",
+      "designCenterAlias": "semantic-info",
+      "consumers": [],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 72.9
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.54,
+        "threshold": 4.5,
+        "apca": 70.0
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.35,
+        "threshold": 4.5,
+        "apca": 67.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.06,
+        "threshold": 4.5,
+        "apca": 74.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.84,
+        "threshold": 4.5,
+        "apca": 71.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 70.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.78,
+        "threshold": 4.5,
+        "apca": 56.0
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-550}"
+   },
+   "pending": {
+    "$type": "color",
+    "$description": "Routine pending status: neutral, never warning.",
+    "$extensions": {
+     "com.salona.registry": {
+      "status": {
+       "approved": "approved",
+       "fresh-coral": "approved"
+      },
+      "modes": {
+       "approved": "{primitive.neutral-500}",
+       "fresh-coral": "{primitive.warm-550}"
+      },
+      "purpose": "Routine pending status: neutral, never warning.",
+      "prohibited": "Warning amber (U-T7).",
+      "source": "Ch07 §9.5 over Ch02 §4.4 (U-T7)",
+      "designCenterAlias": null,
+      "consumers": [
+       "StatusIndicator (CL) — icon + text (pending)"
+      ],
+      "contrast": [
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 72.9
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#FAFAFA",
+        "bgname": "subtle",
+        "ratio": 4.54,
+        "threshold": 4.5,
+        "apca": 70.0
+       },
+       {
+        "set": "approved",
+        "fg": "#737373",
+        "bg": "#F5F5F5",
+        "bgname": "functional",
+        "ratio": 4.35,
+        "threshold": 4.5,
+        "apca": 67.0
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFFFFF",
+        "bgname": "canvas",
+        "ratio": 5.06,
+        "threshold": 4.5,
+        "apca": 74.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF9F4",
+        "bgname": "subtle (cream-50)",
+        "ratio": 4.84,
+        "threshold": 4.5,
+        "apca": 71.9
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#FFF6EF",
+        "bgname": "functional (cream-100)",
+        "ratio": 4.74,
+        "threshold": 4.5,
+        "apca": 70.4
+       },
+       {
+        "set": "fresh-coral",
+        "fg": "#86685D",
+        "bg": "#F8D9C4",
+        "bgname": "brand panel (peach-200)",
+        "ratio": 3.78,
+        "threshold": 4.5,
+        "apca": 56.0
+       }
+      ],
+      "version": "1.0.0"
+     }
+    },
+    "$value": "{primitive.warm-550}"
+   }
+  }
+ },
+ "component": {
+  "button-primary-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.action.primary.bg}",
+   "$description": "Button · Primary (BT-01) · fill · default"
+  },
+  "button-primary-fill-hover": {
+   "$type": "color",
+   "$value": "{semantic.action.primary.bg-hover}",
+   "$description": "Button · Primary (BT-01) · fill · hover"
+  },
+  "button-primary-fill-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.primary.bg-pressed}",
+   "$description": "Button · Primary (BT-01) · fill · pressed"
+  },
+  "button-primary-label-icon-default-hover-pressed": {
+   "$type": "color",
+   "$value": "{semantic.text.on-action}",
+   "$description": "Button · Primary (BT-01) · label/icon · default · hover · pressed"
+  },
+  "button-primary-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Primary (BT-01) · focus ring · focus"
+  },
+  "button-primary-fill-disabled": {
+   "$type": "color",
+   "$value": "{semantic.action.disabled.bg}",
+   "$description": "Button · Primary (BT-01) · fill · disabled"
+  },
+  "button-primary-label-disabled": {
+   "$type": "color",
+   "$value": "{semantic.action.disabled.fg}",
+   "$description": "Button · Primary (BT-01) · label · disabled"
+  },
+  "button-secondary-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.action.secondary.bg}",
+   "$description": "Button · Secondary (BT-02) · fill · default"
+  },
+  "button-secondary-border-default": {
+   "$type": "color",
+   "$value": "{semantic.border.interactive}",
+   "$description": "Button · Secondary (BT-02) · border · default"
+  },
+  "button-secondary-label-default": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "Button · Secondary (BT-02) · label · default"
+  },
+  "button-secondary-fill-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.secondary.bg-pressed}",
+   "$description": "Button · Secondary (BT-02) · fill · pressed"
+  },
+  "button-secondary-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Secondary (BT-02) · focus ring · focus"
+  },
+  "button-secondary-spinner-loading": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "Button · Secondary (BT-02) · spinner · loading"
+  },
+  "button-tertiary-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.action.tertiary.bg}",
+   "$description": "Button · Tertiary (BT-03) · fill · default"
+  },
+  "button-tertiary-label-default": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "Button · Tertiary (BT-03) · label · default"
+  },
+  "button-tertiary-fill-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.tertiary.bg-pressed}",
+   "$description": "Button · Tertiary (BT-03) · fill · pressed"
+  },
+  "button-tertiary-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Tertiary (BT-03) · focus ring · focus"
+  },
+  "button-tertiary-label-disabled": {
+   "$type": "color",
+   "$value": "{semantic.action.disabled.fg}",
+   "$description": "Button · Tertiary (BT-03) · label · disabled"
+  },
+  "button-text-label-default": {
+   "$type": "color",
+   "$value": "{semantic.action.text.fg}",
+   "$description": "Button · Text (BT-04) · label · default"
+  },
+  "button-text-label-underline-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.text.fg}",
+   "$description": "Button · Text (BT-04) · label + underline · pressed"
+  },
+  "button-text-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Text (BT-04) · focus ring · focus"
+  },
+  "button-text-label-disabled": {
+   "$type": "color",
+   "$value": "{semantic.action.disabled.fg}",
+   "$description": "Button · Text (BT-04) · label · disabled"
+  },
+  "button-icon-icon-default": {
+   "$type": "color",
+   "$value": "{semantic.icon.primary}",
+   "$description": "Button · Icon (BT-05) · icon · default"
+  },
+  "button-icon-fill-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.secondary.bg-pressed}",
+   "$description": "Button · Icon (BT-05) · fill · pressed"
+  },
+  "button-icon-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Icon (BT-05) · focus ring · focus"
+  },
+  "button-icon-icon-disabled": {
+   "$type": "color",
+   "$value": "{semantic.icon.disabled}",
+   "$description": "Button · Icon (BT-05) · icon · disabled"
+  },
+  "button-destructive-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.action.destructive.bg}",
+   "$description": "Button · Destructive (BT-06) · fill · default"
+  },
+  "button-destructive-label-default": {
+   "$type": "color",
+   "$value": "{semantic.text.inverse}",
+   "$description": "Button · Destructive (BT-06) · label · default"
+  },
+  "button-destructive-fill-pressed": {
+   "$type": "color",
+   "$value": "{semantic.action.destructive.bg-pressed}",
+   "$description": "Button · Destructive (BT-06) · fill · pressed"
+  },
+  "button-destructive-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Button · Destructive (BT-06) · focus ring · focus"
+  },
+  "textfield-phonefield-otp-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "TextField / PhoneField / OTP (IN) · fill · default"
+  },
+  "textfield-phonefield-otp-border-default": {
+   "$type": "color",
+   "$value": "{semantic.border.interactive}",
+   "$description": "TextField / PhoneField / OTP (IN) · border · default"
+  },
+  "textfield-phonefield-otp-border-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "TextField / PhoneField / OTP (IN) · border · focus"
+  },
+  "textfield-phonefield-otp-value-filled": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "TextField / PhoneField / OTP (IN) · value · filled"
+  },
+  "textfield-phonefield-otp-placeholder-empty": {
+   "$type": "color",
+   "$value": "{semantic.text.secondary}",
+   "$description": "TextField / PhoneField / OTP (IN) · placeholder · empty"
+  },
+  "textfield-phonefield-otp-label": {
+   "$type": "color",
+   "$value": "{semantic.text.body}",
+   "$description": "TextField / PhoneField / OTP (IN) · label · —"
+  },
+  "searchfield-fill-default": {
+   "$type": "color",
+   "$value": "{semantic.surface.functional}",
+   "$description": "SearchField (IN) · fill · default"
+  },
+  "searchfield-icon-default": {
+   "$type": "color",
+   "$value": "{semantic.icon.secondary}",
+   "$description": "SearchField (IN) · icon · default"
+  },
+  "searchfield-placeholder-empty": {
+   "$type": "color",
+   "$value": "{semantic.text.secondary}",
+   "$description": "SearchField (IN) · placeholder · empty"
+  },
+  "searchfield-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "SearchField (IN) · focus ring · focus"
+  },
+  "checkbox-radio-box-border-unselected": {
+   "$type": "color",
+   "$value": "{semantic.border.interactive}",
+   "$description": "Checkbox / Radio (SL) · box border · unselected"
+  },
+  "checkbox-radio-box-fill-selected": {
+   "$type": "color",
+   "$value": "{semantic.selection.bg}",
+   "$description": "Checkbox / Radio (SL) · box fill · selected"
+  },
+  "checkbox-radio-check-mark-selected": {
+   "$type": "color",
+   "$value": "{semantic.selection.fg}",
+   "$description": "Checkbox / Radio (SL) · check mark · selected"
+  },
+  "checkbox-radio-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Checkbox / Radio (SL) · focus ring · focus"
+  },
+  "checkbox-radio-box-disabled": {
+   "$type": "color",
+   "$value": "{semantic.surface.inactive}",
+   "$description": "Checkbox / Radio (SL) · box · disabled"
+  },
+  "toggle-track-on": {
+   "$type": "color",
+   "$value": "{semantic.selection.bg}",
+   "$description": "Toggle (SL) · track · on"
+  },
+  "toggle-thumb-on-off": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "Toggle (SL) · thumb · on · off"
+  },
+  "toggle-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "Toggle (SL) · focus ring · focus"
+  },
+  "filterchip-fill-unselected": {
+   "$type": "color",
+   "$value": "{semantic.surface.functional}",
+   "$description": "FilterChip (SL) · fill · unselected"
+  },
+  "filterchip-label-unselected": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "FilterChip (SL) · label · unselected"
+  },
+  "filterchip-label-selected": {
+   "$type": "color",
+   "$value": "{semantic.selection.fg}",
+   "$description": "FilterChip (SL) · label · selected"
+  },
+  "filterchip-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "FilterChip (SL) · focus ring · focus"
+  },
+  "segmentedcontrol-container": {
+   "$type": "color",
+   "$value": "{semantic.surface.functional}",
+   "$description": "SegmentedControl (SL) · container · —"
+  },
+  "segmentedcontrol-label-unselected": {
+   "$type": "color",
+   "$value": "{semantic.text.secondary}",
+   "$description": "SegmentedControl (SL) · label · unselected"
+  },
+  "dateselector-timeslots-label-selected": {
+   "$type": "color",
+   "$value": "{semantic.selection.fg}",
+   "$description": "DateSelector / TimeSlots (SL) · label · selected"
+  },
+  "dateselector-timeslots-focus-ring-focus": {
+   "$type": "color",
+   "$value": "{semantic.border.focus}",
+   "$description": "DateSelector / TimeSlots (SL) · focus ring · focus"
+  },
+  "statusindicator-icon-text-confirmed": {
+   "$type": "color",
+   "$value": "{semantic.feedback.success}",
+   "$description": "StatusIndicator (CL) · icon + text · confirmed"
+  },
+  "statusindicator-icon-text-pending": {
+   "$type": "color",
+   "$value": "{semantic.feedback.pending}",
+   "$description": "StatusIndicator (CL) · icon + text · pending"
+  },
+  "statusindicator-icon-text-attention": {
+   "$type": "color",
+   "$value": "{semantic.feedback.warning}",
+   "$description": "StatusIndicator (CL) · icon + text · attention"
+  },
+  "statusindicator-icon-text-cancelled-failed": {
+   "$type": "color",
+   "$value": "{semantic.feedback.error}",
+   "$description": "StatusIndicator (CL) · icon + text · cancelled / failed"
+  },
+  "statusindicator-text-routine": {
+   "$type": "color",
+   "$value": "{semantic.text.status}",
+   "$description": "StatusIndicator (CL) · text · routine"
+  },
+  "salondiscoverycard-salonsearchresult-card": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "SalonDiscoveryCard / SalonSearchResult (CL) · card · —"
+  },
+  "salondiscoverycard-salonsearchresult-name": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "SalonDiscoveryCard / SalonSearchResult (CL) · name · —"
+  },
+  "salondiscoverycard-salonsearchresult-meta": {
+   "$type": "color",
+   "$value": "{semantic.text.secondary}",
+   "$description": "SalonDiscoveryCard / SalonSearchResult (CL) · meta · —"
+  },
+  "salondiscoverycard-salonsearchresult-rating": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "SalonDiscoveryCard / SalonSearchResult (CL) · rating · —"
+  },
+  "salondiscoverycard-salonsearchresult-divider": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "SalonDiscoveryCard / SalonSearchResult (CL) · divider · —"
+  },
+  "servicerow-specialistrow-row": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "ServiceRow / SpecialistRow (CL) · row · —"
+  },
+  "servicerow-specialistrow-title-price": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "ServiceRow / SpecialistRow (CL) · title / price · —"
+  },
+  "servicerow-specialistrow-duration": {
+   "$type": "color",
+   "$value": "{semantic.text.secondary}",
+   "$description": "ServiceRow / SpecialistRow (CL) · duration · —"
+  },
+  "servicerow-specialistrow-divider": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "ServiceRow / SpecialistRow (CL) · divider · —"
+  },
+  "bookingcard-card-border": {
+   "$type": "color",
+   "$value": "{semantic.border.subtle}",
+   "$description": "BookingCard (CL) · card border · —"
+  },
+  "bookingcard-date-time": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "BookingCard (CL) · date/time · —"
+  },
+  "pricesummary-line-items": {
+   "$type": "color",
+   "$value": "{semantic.text.body}",
+   "$description": "PriceSummary (CL) · line items · —"
+  },
+  "pricesummary-total": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "PriceSummary (CL) · total · —"
+  },
+  "pricesummary-divider": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "PriceSummary (CL) · divider · —"
+  },
+  "reviewrow-notificationrow-settingsrow-title": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "ReviewRow / NotificationRow / SettingsRow (CL) · title · —"
+  },
+  "reviewrow-notificationrow-settingsrow-meta": {
+   "$type": "color",
+   "$value": "{semantic.text.muted}",
+   "$description": "ReviewRow / NotificationRow / SettingsRow (CL) · meta · —"
+  },
+  "reviewrow-notificationrow-settingsrow-chevron": {
+   "$type": "color",
+   "$value": "{semantic.icon.secondary}",
+   "$description": "ReviewRow / NotificationRow / SettingsRow (CL) · chevron · —"
+  },
+  "reviewrow-notificationrow-settingsrow-destructive-row": {
+   "$type": "color",
+   "$value": "{semantic.feedback.error}",
+   "$description": "ReviewRow / NotificationRow / SettingsRow (CL) · destructive row · —"
+  },
+  "header-background": {
+   "$type": "color",
+   "$value": "{semantic.nav.bg}",
+   "$description": "Header (NV) · background · —"
+  },
+  "header-title": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "Header (NV) · title · —"
+  },
+  "header-icons": {
+   "$type": "color",
+   "$value": "{semantic.icon.primary}",
+   "$description": "Header (NV) · icons · —"
+  },
+  "header-divider-scrolled": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "Header (NV) · divider · scrolled"
+  },
+  "bottomnav-background": {
+   "$type": "color",
+   "$value": "{semantic.nav.bg}",
+   "$description": "BottomNav (NV) · background · —"
+  },
+  "bottomnav-item-inactive": {
+   "$type": "color",
+   "$value": "{semantic.nav.inactive}",
+   "$description": "BottomNav (NV) · item · inactive"
+  },
+  "bottomnav-top-divider": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "BottomNav (NV) · top divider · —"
+  },
+  "bookingfooter-background": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "BookingFooter (NV) · background · —"
+  },
+  "bookingfooter-price": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "BookingFooter (NV) · price · —"
+  },
+  "bookingfooter-top-divider": {
+   "$type": "color",
+   "$value": "{semantic.border.divider}",
+   "$description": "BookingFooter (NV) · top divider · —"
+  },
+  "bottomsheet-dialog-popover-surface": {
+   "$type": "color",
+   "$value": "{semantic.surface.canvas}",
+   "$description": "BottomSheet / Dialog / Popover (OV) · surface · —"
+  },
+  "bottomsheet-dialog-popover-scrim": {
+   "$type": "color",
+   "$value": "{semantic.surface.scrim}",
+   "$description": "BottomSheet / Dialog / Popover (OV) · scrim · —"
+  },
+  "bottomsheet-dialog-popover-handle": {
+   "$type": "color",
+   "$value": "{semantic.border.subtle}",
+   "$description": "BottomSheet / Dialog / Popover (OV) · handle · —"
+  },
+  "bottomsheet-dialog-popover-title": {
+   "$type": "color",
+   "$value": "{semantic.text.primary}",
+   "$description": "BottomSheet / Dialog / Popover (OV) · title · —"
+  },
+  "bottomsheet-dialog-popover-body": {
+   "$type": "color",
+   "$value": "{semantic.text.body}",
+   "$description": "BottomSheet / Dialog / Popover (OV) · body · —"
+  },
+  "toast-surface": {
+   "$type": "color",
+   "$value": "{semantic.surface.toast}",
+   "$description": "Toast (OV) · surface · —"
+  },
+  "toast-text": {
+   "$type": "color",
+   "$value": "{semantic.text.inverse}",
+   "$description": "Toast (OV) · text · —"
+  },
+  "systemstates-empty-icon-empty": {
+   "$type": "color",
+   "$value": "{semantic.icon.secondary}",
+   "$description": "SystemStates (skeleton · empty · error) · empty icon · empty"
+  }
+ }
+}

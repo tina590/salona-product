@@ -1,0 +1,1746 @@
+{
+ "$description": "SALONA Master Typography Registry v1.0.0 (2026-12-14), subject to final owner approval. Sizes are logical units; $value dimensions use rem with 1rem = 16 units.",
+ "primitive": {
+  "font": {
+   "family": {
+    "arabic": {
+     "$type": "fontFamily",
+     "$value": [
+      "IBM Plex Sans Arabic",
+      "Noto Sans Arabic",
+      "sans-serif"
+     ],
+     "$description": "Ch03 §3.1, §3.3"
+    },
+    "english": {
+     "$type": "fontFamily",
+     "$value": [
+      "IBM Plex Sans",
+      "sans-serif"
+     ],
+     "$description": "Ch03 §3.1, §3.3"
+    }
+   },
+   "weight": {
+    "regular": {
+     "$type": "fontWeight",
+     "$value": 400,
+     "$description": "Body and supporting information (Ch03 §4.1)"
+    },
+    "medium": {
+     "$type": "fontWeight",
+     "$value": 500,
+     "$description": "Functional labels and controlled emphasis (Ch03 §4.1)"
+    },
+    "semibold": {
+     "$type": "fontWeight",
+     "$value": 600,
+     "$description": "Page titles and section headings (Ch03 §4.1)"
+    },
+    "bold": {
+     "$type": "fontWeight",
+     "$value": 700,
+     "$description": "Exceptional emphasis only; never ordinary headings or buttons (Ch03 §4.1)"
+    }
+   },
+   "size": {
+    "display": {
+     "$type": "dimension",
+     "$value": {
+      "value": 2.0,
+      "unit": "rem"
+     },
+     "$description": "32 logical units (Ch03 §5.1, §25.2)"
+    },
+    "page-title": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.5,
+      "unit": "rem"
+     },
+     "$description": "24 logical units (Ch03 §5.1, §25.2)"
+    },
+    "section-title": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.25,
+      "unit": "rem"
+     },
+     "$description": "20 logical units (Ch03 §5.1, §25.2)"
+    },
+    "content-title": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.125,
+      "unit": "rem"
+     },
+     "$description": "18 logical units (Ch03 §5.1, §25.2)"
+    },
+    "body": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.0,
+      "unit": "rem"
+     },
+     "$description": "16 logical units (Ch03 §5.1, §25.2)"
+    },
+    "label": {
+     "$type": "dimension",
+     "$value": {
+      "value": 0.9375,
+      "unit": "rem"
+     },
+     "$description": "15 logical units (Ch03 §5.1, §25.2)"
+    },
+    "secondary": {
+     "$type": "dimension",
+     "$value": {
+      "value": 0.875,
+      "unit": "rem"
+     },
+     "$description": "14 logical units (Ch03 §5.1, §25.2)"
+    },
+    "caption": {
+     "$type": "dimension",
+     "$value": {
+      "value": 0.8125,
+      "unit": "rem"
+     },
+     "$description": "13 logical units (Ch03 §5.1, §25.2)"
+    },
+    "small": {
+     "$type": "dimension",
+     "$value": {
+      "value": 0.75,
+      "unit": "rem"
+     },
+     "$description": "12 logical units (Ch03 §5.1, §25.2)"
+    }
+   },
+   "line-height": {
+    "44": {
+     "$type": "dimension",
+     "$value": {
+      "value": 2.75,
+      "unit": "rem"
+     },
+     "$description": "44 logical units (Ch03 §5.1)"
+    },
+    "34": {
+     "$type": "dimension",
+     "$value": {
+      "value": 2.125,
+      "unit": "rem"
+     },
+     "$description": "34 logical units (Ch03 §5.1)"
+    },
+    "28": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.75,
+      "unit": "rem"
+     },
+     "$description": "28 logical units (Ch03 §5.1)"
+    },
+    "26": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.625,
+      "unit": "rem"
+     },
+     "$description": "26 logical units (Ch03 §5.1)"
+    },
+    "24": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.5,
+      "unit": "rem"
+     },
+     "$description": "24 logical units (Ch03 §5.1)"
+    },
+    "22": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.375,
+      "unit": "rem"
+     },
+     "$description": "22 logical units (Ch03 §5.1)"
+    },
+    "20": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.25,
+      "unit": "rem"
+     },
+     "$description": "20 logical units (Ch03 §5.1)"
+    },
+    "18": {
+     "$type": "dimension",
+     "$value": {
+      "value": 1.125,
+      "unit": "rem"
+     },
+     "$description": "18 logical units (Ch03 §5.1)"
+    }
+   },
+   "letter-spacing": {
+    "none": {
+     "$type": "dimension",
+     "$value": {
+      "value": 0,
+      "unit": "rem"
+     },
+     "$description": "Always 0. Artificial Arabic spacing is prohibited (Ch03 §3.4, §9.3; TC-R14)."
+    }
+   },
+   "word-spacing": {
+    "normal": {
+     "$type": "string",
+     "$value": "normal",
+     "$description": "Natural word spacing (Ch03 §9.3)."
+    }
+   },
+   "feature": {
+    "arabic": {
+     "$type": "string",
+     "$value": "ccmp, init, medi, fina, rlig, calt (font defaults; never disable)",
+     "$description": "Verified in the font GSUB table 2026-12-14."
+    },
+    "numerals": {
+     "$type": "string",
+     "$value": "default (digits already tabular, 600 units)",
+     "$description": "No tnum feature in the font; not needed (T-D11)."
+    }
+   }
+  }
+ },
+ "semantic": {
+  "display": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.display}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.44}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Exceptional display: a justified major outcome or brand moment.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-01",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "Ordinary page titles, navigation, service selection, checkout.",
+     "source": "Ch03 §5.1–5.2",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "page-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.page-title}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.34}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Main page titles (الرئيسية, حجوزاتي, ملخص الحجز); salon profile title; dedicated outcome title.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-02",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "Marketing headlines on functional screens (§10.3).",
+     "source": "Ch03 §5.3, §7.1, §7.10",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "nav-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.content-title}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.26}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Compact header title in pushed screens.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-04 · 600",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "",
+     "source": "Ch03 §5.3, §7.1 (500–600; 600 used, T-D03)",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "section-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.section-title}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.28}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Section headings, service category heading, dialog and bottom-sheet titles, final total.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-03",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "Ordinary list items.",
+     "source": "Ch03 §5.4, §7.5, §7.8, §7.10",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "content-heading": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.content-title}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.26}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Compact content groups, month title, empty-state title.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-04",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "",
+     "source": "Ch03 §5.5",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.body}",
+    "fontWeight": "{primitive.font.weight.regular}",
+    "lineHeight": "{primitive.font.line-height.24}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Descriptions, explanations, input values, placeholders, dialog explanations.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-05",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.body",
+     "prohibited": "Prices and names (use body-strong).",
+     "source": "Ch03 §5.6, §7.3",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "body-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.body}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.24}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Salon, service and specialist names; individual prices; date number; large button.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-05 · 500",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "Paragraphs.",
+     "source": "Ch03 §4.2, §7.4–7.8",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "label": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.label}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.22}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Standard and primary button labels, prominent functional labels.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-06",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.on-action / color.text.primary",
+     "prohibited": "Body copy.",
+     "source": "Ch03 §5.7, §7.2",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "secondary": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.secondary}",
+    "fontWeight": "{primitive.font.weight.regular}",
+    "lineHeight": "{primitive.font.line-height.22}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Locations, descriptions, availability, inline errors, payment arrangement, policy text.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-07",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.secondary",
+     "prohibited": "Material information in muted colour on functional surfaces.",
+     "source": "Ch03 §5.8, §7.3–7.10",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "secondary-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.secondary}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.22}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Input labels, rating value, time slot, booking reference, location label, selection label.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-07 · 500",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "",
+     "source": "Ch03 §7.1–7.8",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "caption": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.caption}",
+    "fontWeight": "{primitive.font.weight.regular}",
+    "lineHeight": "{primitive.font.line-height.20}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Review count, ordinary duration, helper text, review date, navigation support.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-08",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.muted",
+     "prohibited": "Prices, conditions, decision-critical duration (§26.1).",
+     "source": "Ch03 §5.9",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "caption-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.caption}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.20}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Small button and filter chip labels.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-08 · 500",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "",
+     "source": "Ch03 §7.2",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "compact": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.small}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.18}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Bottom navigation label, weekday, badges (non-critical).",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-09",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.nav.inactive",
+     "prohibited": "Prices, contractual conditions, outcomes, instructions (§5.10).",
+     "source": "Ch03 §5.10, §7.1, §7.7",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "compact-selected": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.small}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.18}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Selected bottom navigation label.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-09 · 600",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.nav.active",
+     "prohibited": "",
+     "source": "Ch03 §4.2, §7.1",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "otp": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.page-title}",
+    "fontWeight": "{primitive.font.weight.medium}",
+    "lineHeight": "{primitive.font.line-height.34}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "One-time code digits.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-02 · 500",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "total": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{primitive.font.family.arabic}",
+    "fontSize": "{primitive.font.size.section-title}",
+    "fontWeight": "{primitive.font.weight.semibold}",
+    "lineHeight": "{primitive.font.line-height.28}",
+    "letterSpacing": "{primitive.font.letter-spacing.none}"
+   },
+   "$description": "Final or applicable total.",
+   "$extensions": {
+    "com.salona.registry": {
+     "id": "TYPE-03",
+     "englishFamily": "{primitive.font.family.english}",
+     "colour": "color.text.primary",
+     "prohibited": "Estimated totals without their qualifier.",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "version": "1.0.0"
+    }
+   }
+  }
+ },
+ "component": {
+  "navigation-main-page-title": {
+   "$type": "typography",
+   "$value": "{semantic.page-title}",
+   "$description": "Navigation · Main page title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "24/34/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-compact-navigation-title": {
+   "$type": "typography",
+   "$value": "{semantic.nav-title}",
+   "$description": "Navigation · Compact navigation title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "18/26/500–600 (600 used)",
+     "colour": "color.text.primary",
+     "wrap": "Wrap or 1 line + accessible full title",
+     "truncation": "Limited",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "T-D03",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-bottom-navigation-label": {
+   "$type": "typography",
+   "$value": "{semantic.compact}",
+   "$description": "Navigation · Bottom navigation label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "12/18/500",
+     "colour": "color.nav.inactive",
+     "wrap": "1 line, 1–2 words",
+     "truncation": "No",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-selected-navigation-label": {
+   "$type": "typography",
+   "$value": "{semantic.compact-selected}",
+   "$description": "Navigation · Selected navigation label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "12/18/600",
+     "colour": "color.nav.active",
+     "wrap": "1 line",
+     "truncation": "No",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-location-label": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Navigation · Location label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "1 line",
+     "truncation": "Limited",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-navigation-supporting-information": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Navigation · Navigation supporting information",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-tab-segmented-label": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Navigation · Tab / segmented label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "1 line",
+     "truncation": "No",
+     "source": "Ch05 SL; §7.1",
+     "status": "proposed default",
+     "note": "Ch03 has no tab row; 14/500 used (T-D04)",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "navigation-settings-row-title": {
+   "$type": "typography",
+   "$value": "{semantic.body}",
+   "$description": "Navigation · Settings row title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/400",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "No",
+     "source": "Ch05 CL settings row",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "actions-small-button": {
+   "$type": "typography",
+   "$value": "{semantic.caption-strong}",
+   "$description": "Actions · Small button",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/500",
+     "colour": "per button colour",
+     "wrap": "Wrap; height grows",
+     "truncation": "Never",
+     "source": "Ch03 §7.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "actions-standard-primary-secondary-tertiary-destructive-button": {
+   "$type": "typography",
+   "$value": "{semantic.label}",
+   "$description": "Actions · Standard / primary / secondary / tertiary / destructive button",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "15/22/500",
+     "colour": "per button colour",
+     "wrap": "Wrap; height grows",
+     "truncation": "Never",
+     "source": "Ch03 §7.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "actions-exceptional-large-button": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Actions · Exceptional large button",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "per button colour",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "actions-text-action": {
+   "$type": "typography",
+   "$value": "{semantic.label}",
+   "$description": "Actions · Text action",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–15 (15 proposed)/22/500",
+     "colour": "color.action.text.fg",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.2",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "actions-filter-chip": {
+   "$type": "typography",
+   "$value": "{semantic.caption-strong}",
+   "$description": "Actions · Filter chip",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/500",
+     "colour": "color.text.primary / selection.fg",
+     "wrap": "1 line",
+     "truncation": "Limited",
+     "source": "Ch03 §7.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-input-value": {
+   "$type": "typography",
+   "$value": "{semantic.body}",
+   "$description": "Forms · Input value",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/400",
+     "colour": "color.text.primary",
+     "wrap": "Single-line scrolls; multiline wraps",
+     "truncation": "No",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "16 also prevents iOS zoom on focus",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-input-label": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Forms · Input label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "Persistent; never replaced by placeholder",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-placeholder": {
+   "$type": "typography",
+   "$value": "{semantic.body}",
+   "$description": "Forms · Placeholder",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/400",
+     "colour": "color.text.secondary",
+     "wrap": "1 line",
+     "truncation": "Yes (hint only)",
+     "source": "Ch03 §7.3, §17.3",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-supporting-text": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Forms · Supporting text",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "Uses secondary, not muted, when it is an instruction",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-validation-error": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Forms · Validation error",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.feedback.error + icon",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-otp-digit": {
+   "$type": "typography",
+   "$value": "{semantic.otp}",
+   "$description": "Forms · OTP digit",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "24/34/500",
+     "colour": "color.text.primary",
+     "wrap": "—",
+     "truncation": "—",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "Code length unresolved (U-A1)",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "forms-search-query": {
+   "$type": "typography",
+   "$value": "{semantic.body}",
+   "$description": "Forms · Search query",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/400",
+     "colour": "color.text.primary",
+     "wrap": "1 line",
+     "truncation": "Scrolls",
+     "source": "Ch03 §7.3",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-salon-listing-name": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Discovery · Salon listing name",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap ≤2 lines",
+     "truncation": "Limited, full name accessible",
+     "source": "Ch03 §7.4, §11.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-salon-profile-title": {
+   "$type": "typography",
+   "$value": "{semantic.page-title}",
+   "$description": "Discovery · Salon profile title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "24/34/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.4, §11.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-salon-location": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Discovery · Salon location",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.4",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-rating-value": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Discovery · Rating value",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.4",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-review-count": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Discovery · Review count",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/400",
+     "colour": "color.text.muted",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.4",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-relevant-service-price": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Discovery · Relevant service price",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap with qualifier",
+     "truncation": "Never",
+     "source": "Ch03 §7.4, §13.3",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-supporting-salon-information": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Discovery · Supporting salon information",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13–14/—/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.4",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "discovery-discovery-section-heading": {
+   "$type": "typography",
+   "$value": "{semantic.section-title}",
+   "$description": "Discovery · Discovery section heading",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "20/28/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §5.4",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-service-name": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Services · Service name",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Limited in discovery; never once selected",
+     "source": "Ch03 §7.5, §11.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-service-price": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Services · Service price",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap with qualifier",
+     "truncation": "Never",
+     "source": "Ch03 §7.5",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-service-description": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Services · Service description",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap; preview clamp allowed",
+     "truncation": "Preview only, with expansion",
+     "source": "Ch03 §7.5, §11.5",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-ordinary-duration": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Services · Ordinary duration",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/400",
+     "colour": "color.text.secondary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.5",
+     "status": "approved",
+     "note": "Uses secondary colour because duration is material",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-decision-critical-duration": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Services · Decision-critical duration",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.5",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-service-category-heading": {
+   "$type": "typography",
+   "$value": "{semantic.section-title}",
+   "$description": "Services · Service category heading",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "20/28/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.5",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "services-variant-name-additional-price": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Services · Variant name / additional price",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.5",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "specialists-specialist-name": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Specialists · Specialist name",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.6",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "specialists-specialist-role": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Specialists · Specialist role",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.6",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "specialists-rating": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Specialists · Rating",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.6",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "specialists-selection-label": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Specialists · Selection label",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.6",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-month-title": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Appointment · Month title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16–18/—/500",
+     "colour": "color.text.primary",
+     "wrap": "1 line",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-weekday": {
+   "$type": "typography",
+   "$value": "{semantic.compact}",
+   "$description": "Appointment · Weekday",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "12/18/500",
+     "colour": "color.text.secondary",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-date-number": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Appointment · Date number",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary / selection.fg",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-time-slot": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Appointment · Time slot",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary / selection.fg",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-selected-appointment-summary": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Appointment · Selected appointment summary",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "appointment-availability-message": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Appointment · Availability message",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.7",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-booking-title": {
+   "$type": "typography",
+   "$value": "{semantic.page-title}",
+   "$description": "Booking · Booking title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "24/34/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-booking-service-name-salon-name": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Booking · Booking service name / salon name",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-individual-amount": {
+   "$type": "typography",
+   "$value": "{semantic.body-strong}",
+   "$description": "Booking · Individual amount",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap with qualifier",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-subtotal": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Booking · Subtotal",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/400",
+     "colour": "color.text.body",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-discount": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Booking · Discount",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.body",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "Never success green",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-final-or-applicable-total": {
+   "$type": "typography",
+   "$value": "{semantic.total}",
+   "$description": "Booking · Final or applicable total",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "20/28/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap with qualifier",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-payment-arrangement": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Booking · Payment arrangement",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-cancellation-conditions": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Booking · Cancellation conditions",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.8",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-booking-reference": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Booking · Booking reference",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500",
+     "colour": "color.text.primary",
+     "wrap": "LTR isolate",
+     "truncation": "Never",
+     "source": "Ch03 §7.8, §9.2",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "booking-booking-status": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Booking · Booking status",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.status + status icon",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch07; §20.1",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "reviews-reviewer-name": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Reviews · Reviewer name",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/500",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Limited",
+     "source": "Ch03 §7.9",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "reviews-review-body": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Reviews · Review body",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap; preview clamp with expansion",
+     "truncation": "Preview only",
+     "source": "Ch03 §7.9",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "reviews-review-date": {
+   "$type": "typography",
+   "$value": "{semantic.caption}",
+   "$description": "Reviews · Review date",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "13/20/400",
+     "colour": "color.text.muted",
+     "wrap": "—",
+     "truncation": "Never",
+     "source": "Ch03 §7.9",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "reviews-salon-response-label-response": {
+   "$type": "typography",
+   "$value": "{semantic.secondary-strong}",
+   "$description": "Reviews · Salon response label / response",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/500 / 400",
+     "colour": "color.text.primary / body",
+     "wrap": "Wrap",
+     "truncation": "Preview only",
+     "source": "Ch03 §7.9",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "reviews-policy-and-help-content": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "Reviews · Policy and help content",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.9",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-empty-state-title": {
+   "$type": "typography",
+   "$value": "{semantic.content-heading}",
+   "$description": "System states · Empty-state title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "18/26/500–600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-empty-state-explanation": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "System states · Empty-state explanation",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-inline-error": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "System states · Inline error",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.feedback.error + icon",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-toast-message": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "System states · Toast message",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400–500",
+     "colour": "color.text.inverse",
+     "wrap": "Wrap ≤2 lines",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-dialog-bottom-sheet-title": {
+   "$type": "typography",
+   "$value": "{semantic.section-title}",
+   "$description": "System states · Dialog / bottom-sheet title",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "20/28/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-dialog-explanation": {
+   "$type": "typography",
+   "$value": "{semantic.body}",
+   "$description": "System states · Dialog explanation",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "16/24/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-dedicated-outcome-title-confirmation-pending-unknown": {
+   "$type": "typography",
+   "$value": "{semantic.page-title}",
+   "$description": "System states · Dedicated outcome title (confirmation, pending, unknown)",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "24/34/600",
+     "colour": "color.text.primary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10, §20",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-outcome-explanation": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "System states · Outcome explanation",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14–16/—/400",
+     "colour": "color.text.body",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch03 §7.10",
+     "status": "proposed default",
+     "note": "T-D04",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "system-states-loading-information": {
+   "$type": "typography",
+   "$value": "{semantic.secondary}",
+   "$description": "System states · Loading information",
+   "$extensions": {
+    "com.salona.registry": {
+     "logical": "14/22/400",
+     "colour": "color.text.secondary",
+     "wrap": "Wrap",
+     "truncation": "Never",
+     "source": "Ch07",
+     "status": "approved",
+     "note": "",
+     "version": "1.0.0"
+    }
+   }
+  }
+ }
+}

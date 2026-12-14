@@ -1,0 +1,6414 @@
+{
+ "registry": "REG-04",
+ "version": "1.0.0",
+ "date": "2026-12-14",
+ "approval": "pending product owner",
+ "classes": {
+  "C01": "Design foundations",
+  "C02": "Basic components",
+  "C03": "Selection components",
+  "C04": "Content components",
+  "C05": "Navigation components",
+  "C06": "Transaction components",
+  "C07": "Temporary interfaces",
+  "C08": "System-state components",
+  "C09": "Screen templates"
+ },
+ "states": [
+  "default",
+  "hover",
+  "pressed",
+  "focused",
+  "selected",
+  "unselected",
+  "disabled",
+  "loading",
+  "filled",
+  "readonly",
+  "expanded",
+  "collapsed",
+  "error",
+  "empty",
+  "processing",
+  "pending",
+  "confirmed",
+  "unknown",
+  "recovery",
+  "unavailable"
+ ],
+ "state_ids": {
+  "focused": "ST-03",
+  "pressed": "ST-04",
+  "selected": "ST-05",
+  "disabled": "ST-06",
+  "loading": "ST-07",
+  "empty": "ST-11",
+  "unavailable": "ST-12",
+  "error": "ST-13/ST-14",
+  "processing": "ST-16",
+  "pending": "ST-17",
+  "confirmed": "ST-18",
+  "unknown": "ST-20",
+  "recovery": "ER-*"
+ },
+ "decisions": [
+  {
+   "id": "CM-D01",
+   "state": "open",
+   "item": "Functional Blueprint not available",
+   "finding": "Booking lifecycle, OTP rules, pricing logic and screen inventory are owned by the Functional Blueprint, which we have not received. Component states that depend on it are marked 'needs Blueprint'.",
+   "recommendation": "Share the Functional Blueprint."
+  },
+  {
+   "id": "CM-D02",
+   "state": "open",
+   "item": "Customer app not available",
+   "finding": "No implementation, consumer or test evidence exists for the app. Every component is 'Not implemented (unknown)' and 'Not verified'. Design Center demos are reference renderings, not the app.",
+   "recommendation": "Tell us where the app lives (repo and stack)."
+  },
+  {
+   "id": "CM-D03",
+   "state": "open",
+   "item": "Registry IDs for components without Ch05 IDs",
+   "finding": "Icon, divider, sticky booking action, price display, rating summary, header, bottom navigation, back action, empty, error, unknown and outcome get CR-* IDs. Approved IDs (HD, PN, LD, ES, EP, SH) are kept as variants or IDs.",
+   "recommendation": "Approve the CR-* identifiers."
+  },
+  {
+   "id": "CM-D04",
+   "state": "open",
+   "item": "Seven Ch05 components have no Design Center demo",
+   "finding": "CL-04, CL-13, CL-15, IN-12, OV-01, OV-07 and CL-06 (only inside SpecialistRow).",
+   "recommendation": "Approve adding demos in the next pass."
+  },
+  {
+   "id": "CM-D05",
+   "state": "open",
+   "item": "Design Center cards still render v1.0 neutral colours",
+   "finding": "34 cards use #171717 actions instead of Fresh Coral (REG-01).",
+   "recommendation": "Re-theme the cards in one pass (offered earlier)."
+  },
+  {
+   "id": "CM-D06",
+   "state": "open",
+   "item": "Bottom sheet card says motion 220–300 ms",
+   "finding": "Ch07 §5.7 sets 260 in / 200 out.",
+   "recommendation": "Correct the card's spec text."
+  },
+  {
+   "id": "CM-D07",
+   "state": "open",
+   "item": "Textarea card min-height 72",
+   "finding": "Ch05 §4.10 sets 96.",
+   "recommendation": "Correct the card."
+  },
+  {
+   "id": "CM-D08",
+   "state": "resolved",
+   "item": "IN-09, IN-10 and IN-11 overlap SL-10, SL-06 and SL-07",
+   "finding": "Ch05 keeps both IDs. The registry keeps both and maps IN-09/10/11 to the SL components that render them, so nothing is duplicated.",
+   "recommendation": "None."
+  },
+  {
+   "id": "CM-D09",
+   "state": "resolved",
+   "item": "SL-02 selected chip is a state of SL-01",
+   "finding": "Ch05 keeps its own ID, so it stays, sharing SL-01's implementation.",
+   "recommendation": "None."
+  },
+  {
+   "id": "CM-D10",
+   "state": "open",
+   "item": "Partially selected checkbox",
+   "finding": "Ch05 does not define it.",
+   "recommendation": "Confirm it is not needed."
+  },
+  {
+   "id": "CM-D11",
+   "state": "open",
+   "item": "Snackbar and popover-row dimensions",
+   "finding": "Ch05 gives none for the snackbar; the registry reuses toast tokens.",
+   "recommendation": "Approve or set values."
+  }
+ ],
+ "components": [
+  {
+   "id": "BT-01",
+   "name": "Primary button",
+   "ar": "زر أساسي",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2–3.7",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "The one main action in a task region",
+   "use": "Confirm, continue, submit registration, apply filters",
+   "avoid": "Repeated list items; more than one per region; decoration",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.action.primary.bg",
+    "semantic.action.primary.bg-pressed",
+    "semantic.text.on-action",
+    "semantic.action.disabled.bg/fg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "BT-01"
+   ],
+   "sizes": [
+    "sm 32",
+    "md 40",
+    "primary 48",
+    "lg 52 (exceptional)"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "LD-02",
+    "CR-FD-01"
+   ],
+   "used_by": [
+    "CR-TX-01",
+    "OV-02",
+    "SH-05"
+   ],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-02",
+   "name": "Secondary button",
+   "ar": "زر ثانوي",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "Alternative action next to a primary",
+   "use": "Change appointment, clear filters, view booking",
+   "avoid": "Competing with the primary at equal emphasis",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.action.secondary.bg",
+    "semantic.border.interactive",
+    "semantic.text.primary",
+    "semantic.action.secondary.bg-pressed"
+   ],
+   "variants": [
+    "BT-02"
+   ],
+   "sizes": [
+    "sm 32",
+    "md 40",
+    "primary 48",
+    "lg 52 (exceptional)"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-07",
+    "CR-SS-01",
+    "CR-SS-02",
+    "CR-SS-03",
+    "OV-03"
+   ],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-03",
+   "name": "Tertiary button",
+   "ar": "زر ثالثي",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "Low-emphasis action on a neutral fill",
+   "use": "View all inside sections",
+   "avoid": "Primary commitments",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.action.tertiary.bg",
+    "semantic.text.primary"
+   ],
+   "variants": [
+    "BT-03"
+   ],
+   "sizes": [
+    "sm 32",
+    "md 40",
+    "primary 48",
+    "lg 52 (exceptional)"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-04",
+   "name": "Text action",
+   "ar": "إجراء نصي",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2, §3.5",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "Inline low-emphasis action",
+   "use": "View all, resend verification code",
+   "avoid": "Material commitments; standalone primary actions",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.action.text.fg"
+   ],
+   "variants": [
+    "BT-04"
+   ],
+   "sizes": [
+    "content-driven, 48 interaction area"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-07",
+    "CL-08"
+   ],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-05",
+   "name": "Destructive button",
+   "ar": "زر حذف",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2, §3.5",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "Confirm an irreversible or consequential action",
+   "use": "Delete account in a confirmation dialog",
+   "avoid": "Cancel actions that are not destructive; first-level screens",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.action.destructive.bg",
+    "semantic.text.inverse"
+   ],
+   "variants": [
+    "BT-05"
+   ],
+   "sizes": [
+    "sm 32",
+    "md 40",
+    "primary 48",
+    "lg 52 (exceptional)"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "OV-03"
+   ],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-06",
+   "name": "Destructive text action",
+   "ar": "إجراء حذف نصي",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2, §3.5",
+   "impl": "SalonaButton",
+   "card": "Button",
+   "purpose": "Entry point to a consequential action",
+   "use": "Cancel booking link on booking details",
+   "avoid": "Final confirmation (use BT-05 in OV-03)",
+   "req": [
+    "Container",
+    "Label (or icon with accessible name for BT-07)"
+   ],
+   "opt": [
+    "Leading or trailing icon (logical start/end)",
+    "Loading indicator (replaces label, keeps size)"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.feedback.error"
+   ],
+   "variants": [
+    "BT-06"
+   ],
+   "sizes": [
+    "content-driven, 48 interaction area"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "BT-07",
+   "name": "Icon action",
+   "ar": "زر أيقونة",
+   "cls": "C02",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.2, §3.8",
+   "impl": "SalonaIconButton",
+   "card": "Button",
+   "purpose": "Compact recognisable action",
+   "use": "Favourite, share, close, more",
+   "avoid": "Actions that are not recognisable from an icon alone",
+   "req": [
+    "Icon",
+    "Accessible name"
+   ],
+   "opt": [
+    "Neutral or outlined container (§6.7)",
+    "Filled icon for saved state"
+   ],
+   "width": "Content, equal, proportionate, full available (focused tasks only) or icon (§3.4)",
+   "dims": [
+    "button.sm.min-height",
+    "button.md.min-height",
+    "button.primary.min-height",
+    "button.lg.min-height",
+    "button.*.padding-inline",
+    "button.*.radius",
+    "button.*.icon",
+    "button.icon-gap",
+    "touch.target"
+   ],
+   "type": [
+    "type.label (13/20 sm)",
+    "type.body-strong 15/22 md, primary",
+    "16/24 lg"
+   ],
+   "col": [
+    "semantic.icon.primary",
+    "semantic.action.tertiary.bg-pressed"
+   ],
+   "variants": [
+    "BT-07"
+   ],
+   "sizes": [
+    "32 visual (favourite), 32–36 (share), 48 interaction area"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "beh": "One visually dominant primary per task region (Ch05 §3.6). Loading keeps width and blocks duplicate submission (§3.7). Disabled needs a functional reason, explained where unclear.",
+   "role": "button",
+   "keys": "Enter and Space activate; Tab focus; focus ring 2px + 2px offset",
+   "props": [
+    "label",
+    "variant",
+    "size",
+    "width",
+    "leadingIcon",
+    "trailingIcon",
+    "disabled",
+    "loading",
+    "accessibleLabel",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-01",
+    "CR-NV-01",
+    "IN-02",
+    "OV-02"
+   ],
+   "screens": [
+    "SignIn",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "hover"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "button.sm.min-height": "32px",
+    "button.md.min-height": "40px",
+    "button.primary.min-height": "48px",
+    "button.lg.min-height": "52px",
+    "button.icon-gap": "8px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "IN-01",
+   "name": "Standard text input",
+   "ar": "حقل نص",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.2–4.5",
+   "impl": "SalonaTextField",
+   "card": "TextField",
+   "purpose": "Names and personal information",
+   "use": "Full name",
+   "avoid": "Choices from a short list",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "standard"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "SH-04"
+   ],
+   "screens": [
+    "SignIn",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-02",
+   "name": "Search input",
+   "ar": "حقل البحث",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.6",
+   "impl": "SalonaSearchField",
+   "card": "SearchField",
+   "purpose": "Salon and service discovery",
+   "use": "Home, Explore, Search",
+   "avoid": "Ordinary form fields",
+   "req": [
+    "Search icon",
+    "Field",
+    "Accessible name (visible label optional)"
+   ],
+   "opt": [
+    "Clear action",
+    "Adjacent filter action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "search.min-height",
+    "search.radius",
+    "space.12",
+    "space.icon-label",
+    "icon.size.md"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.functional",
+    "semantic.icon.secondary",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "search"
+   ],
+   "sizes": [
+    "44"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "loading",
+    "disabled"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "searchbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "BT-07"
+   ],
+   "used_by": [
+    "SH-01"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Explore"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "loading"
+   ],
+   "dc_missing_states": [
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "search.min-height": "44px",
+    "search.radius": "10px",
+    "space.12": "12px",
+    "space.icon-label": "8px",
+    "icon.size.md": "20px"
+   }
+  },
+  {
+   "id": "IN-03",
+   "name": "Phone number input",
+   "ar": "رقم الجوال",
+   "cls": "C06",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.7",
+   "impl": "SalonaPhoneField",
+   "card": "PhoneField",
+   "purpose": "Authentication and contact",
+   "use": "Sign-in, contact details",
+   "avoid": "Other numbers",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "+966 default"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Saudi-first, +966 default, LTR digits in RTL screens, telephone keyboard, paste and normalisation. International support follows the authentication policy (not set here).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error"
+   ],
+   "dc_missing_states": [
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-04",
+   "name": "OTP input",
+   "ar": "رمز التحقق",
+   "cls": "C06",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.8",
+   "impl": "SalonaOTPInput",
+   "card": "OTPInput",
+   "purpose": "Verification",
+   "use": "Sign-in verification",
+   "avoid": "Any other numeric entry",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.otp 24/500"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "one logical input with visual segments"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "One logical input with visual boxes, numeric keyboard, whole-code paste and OS autofill, LTR. Length, expiry, resend interval and attempts come from the authentication specification (not available: T-D10).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "filled",
+    "error",
+    "loading"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "readonly",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-05",
+   "name": "Email input",
+   "ar": "البريد الإلكتروني",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.2, §4.14",
+   "impl": "SalonaTextField",
+   "card": "TextField",
+   "purpose": "Communication and account details",
+   "use": "Account details",
+   "avoid": "Required fields where email is not needed",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "email"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14). Email keyboard; LTR value.",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-06",
+   "name": "Numeric input",
+   "ar": "حقل رقمي",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.2, §4.14",
+   "impl": "SalonaTextField",
+   "card": "TextField",
+   "purpose": "Numerical information",
+   "use": "Quantity",
+   "avoid": "Identifiers like phone numbers",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "numeric",
+    "decimal"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-07",
+   "name": "Multiline text input",
+   "ar": "نص متعدد الأسطر",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.10",
+   "impl": "SalonaTextArea",
+   "card": "TextField",
+   "purpose": "Notes, reviews and descriptions",
+   "use": "Notes for the salon (optional)",
+   "avoid": "Mandatory questionnaires",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "textarea.min-height",
+    "input.radius",
+    "space.12"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "multiline"
+   ],
+   "sizes": [
+    "min 96, grows"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "textarea.min-height": "96px",
+    "input.radius": "8px",
+    "space.12": "12px"
+   }
+  },
+  {
+   "id": "IN-08",
+   "name": "Selection field",
+   "ar": "حقل اختيار",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.9",
+   "impl": "SalonaSelectField",
+   "card": "TextField",
+   "purpose": "Controlled option selection",
+   "use": "Neighbourhood (opens searchable sheet)",
+   "avoid": "Small sets (use radios or segmented control)",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "opens bottom sheet",
+    "searchable"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "button (opens OV-02 listbox)",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "SignIn",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-09",
+   "name": "Date input",
+   "ar": "اختيار التاريخ",
+   "cls": "C03",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.9, §7.11",
+   "impl": "SalonaDateTile",
+   "card": "DateSelector",
+   "purpose": "Date selection",
+   "use": "Appointment date (rendered as SL-10 date tiles)",
+   "avoid": "Free-text dates",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "date tiles",
+    "calendar view (proposed)"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "radiogroup of dates",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "Implemented through SL-10; kept as its own ID because Ch05 lists it",
+   "uses": [
+    "SL-10"
+   ],
+   "used_by": [],
+   "screens": [
+    "Time"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "loading"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-10",
+   "name": "Time input",
+   "ar": "اختيار الوقت",
+   "cls": "C03",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.9, §7.12",
+   "impl": "SalonaTimeSlot",
+   "card": "TimeSlots",
+   "purpose": "Time selection",
+   "use": "Appointment time (rendered as SL-10 time slots)",
+   "avoid": "Free-text times",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "slot grid"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "radiogroup of times",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "Implemented through SL-10",
+   "uses": [
+    "SL-10"
+   ],
+   "used_by": [],
+   "screens": [
+    "Time"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "error",
+    "loading"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "filled",
+    "readonly",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-11",
+   "name": "Checkbox and radio input",
+   "ar": "اختيارات",
+   "cls": "C03",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.2 → §7.7–7.8",
+   "impl": "SalonaCheckbox / SalonaRadio",
+   "card": "Checkbox",
+   "purpose": "Structured choices and consent",
+   "use": "Grouping wrapper for SL-06 and SL-07 inside forms",
+   "avoid": "Duplicating SL-06/SL-07",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "error",
+    "readonly",
+    "disabled",
+    "loading"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "group / radiogroup",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "Ch05 says these are governed by §7; the registry treats IN-11 as the form group that composes SL-06/SL-07",
+   "uses": [
+    "SL-06",
+    "SL-07"
+   ],
+   "used_by": [],
+   "screens": [
+    "Review"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "filled",
+    "error",
+    "readonly",
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "IN-12",
+   "name": "File and image input",
+   "ar": "رفع صورة",
+   "cls": "C02",
+   "fam": "Inputs",
+   "spec": "approved",
+   "src": "Ch05 §4.2; Ch07 SS-26/27",
+   "impl": null,
+   "card": null,
+   "purpose": "Approved uploads",
+   "use": "Review photo (where functionally approved)",
+   "avoid": "Unapproved data collection",
+   "req": [
+    "Visible label",
+    "Field container",
+    "Value or placeholder"
+   ],
+   "opt": [
+    "Helper text",
+    "Error text",
+    "Leading/trailing icon",
+    "Clear action"
+   ],
+   "width": "Full available width inside screen margins",
+   "dims": [
+    "input.default.min-height",
+    "input.sm.min-height",
+    "input.lg.min-height",
+    "input.radius",
+    "input.padding-inline",
+    "input.label-gap",
+    "input.helper-gap",
+    "space.form.field-gap",
+    "border.interactive",
+    "border.focus"
+   ],
+   "type": [
+    "type.body 16/400 value",
+    "type.label 14/500 label",
+    "type.caption 13/400 helper",
+    "14/400 error"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.interactive",
+    "semantic.border.focus",
+    "semantic.border.error",
+    "semantic.text.primary",
+    "semantic.text.muted (placeholder)"
+   ],
+   "variants": [
+    "image upload"
+   ],
+   "sizes": [
+    "compact 40",
+    "standard 48",
+    "comfortable 52"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "loading",
+    "error",
+    "disabled",
+    "filled"
+   ],
+   "beh": "Persistent external label. Validate after leaving the field and on submit, never while typing (§4.12). Keep valid input after recoverable errors (§9.3). Autofill and paste supported (§4.14).",
+   "role": "textbox",
+   "keys": "Tab focus; native editing; errors linked with aria-describedby; aria-invalid on error",
+   "props": [
+    "label",
+    "value",
+    "placeholder",
+    "helper",
+    "error",
+    "size",
+    "state",
+    "required",
+    "inputMode",
+    "autoComplete",
+    "onChange",
+    "onBlur"
+   ],
+   "note": "No Design Center demo. Ch05 gives no dimensions; upload copy exists (§4.12)",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default",
+    "focused",
+    "loading",
+    "error",
+    "disabled",
+    "filled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "input.default.min-height": "48px",
+    "input.sm.min-height": "40px",
+    "input.lg.min-height": "52px",
+    "input.radius": "8px",
+    "input.padding-inline": "12px",
+    "input.label-gap": "8px",
+    "input.helper-gap": "4px",
+    "space.form.field-gap": "16px",
+    "border.interactive": "1px",
+    "border.focus": "2px"
+   }
+  },
+  {
+   "id": "CL-01",
+   "name": "Salon discovery card",
+   "ar": "بطاقة صالون",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.3",
+   "impl": "SalonaDiscoveryCard",
+   "card": "SalonDiscoveryCard",
+   "purpose": "Borderless photographic listing for comparison",
+   "use": "Home, Explore grids",
+   "avoid": "Adding borders, shadows or promotional badges",
+   "req": [
+    "Photo 4:3 r10",
+    "Salon name",
+    "Location"
+   ],
+   "opt": [
+    "Rating + review count",
+    "Distance",
+    "Starting price",
+    "Favourite (BT-07)"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "salon.image-ratio",
+    "salon.image-radius",
+    "space.8",
+    "space.text.related",
+    "salon.grid-gap",
+    "layout.discovery.min-column"
+   ],
+   "type": [
+    "type.body-strong 16/500 name",
+    "14/500 rating",
+    "13/400 count, distance",
+    "14/400 location",
+    "14/500 starting price"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "grid item"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading",
+    "empty"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-TX-02",
+    "CR-CT-01",
+    "BT-07",
+    "CR-FD-01"
+   ],
+   "used_by": [
+    "SH-01"
+   ],
+   "screens": [
+    "Main",
+    "Explore"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "loading",
+    "empty"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "salon.image-ratio": "4 / 3",
+    "salon.image-radius": "10px",
+    "space.8": "8px",
+    "space.text.related": "4px",
+    "salon.grid-gap": "12px",
+    "layout.discovery.min-column": "160px"
+   }
+  },
+  {
+   "id": "CL-02",
+   "name": "Salon search result",
+   "ar": "نتيجة بحث",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.4",
+   "impl": "SalonaSearchResult",
+   "card": "SalonSearchResult",
+   "purpose": "Compact horizontal result row",
+   "use": "Search results",
+   "avoid": "Cards with borders",
+   "req": [
+    "Thumbnail 1:1 96–112 r10",
+    "Name",
+    "Location"
+   ],
+   "opt": [
+    "Rating",
+    "Price",
+    "Availability"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "salon.search-image",
+    "salon.image-radius",
+    "space.12",
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "row"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused",
+    "loading"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-TX-02",
+    "CR-CT-01",
+    "CR-FD-02"
+   ],
+   "used_by": [
+    "SH-02"
+   ],
+   "screens": [
+    "Search"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "salon.search-image": "100px",
+    "salon.image-radius": "10px",
+    "space.12": "12px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-03",
+   "name": "Service row",
+   "ar": "صف خدمة",
+   "cls": "C06",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.5–5.6, §7.13",
+   "impl": "SalonaServiceRow",
+   "card": "ServiceRow",
+   "purpose": "Flat list row for choosing services",
+   "use": "Salon services, booking review",
+   "avoid": "Decorative cards; preselecting paid options",
+   "req": [
+    "Name",
+    "Duration",
+    "Price with qualifier",
+    "Add control (32, r6, 48 target)"
+   ],
+   "opt": [
+    "Description",
+    "Thumbnail 72–80 r8",
+    "Variant chooser"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "service-row.min-height",
+    "service-row.padding-block",
+    "service-row.gap",
+    "service-row.action",
+    "service-row.action-radius",
+    "service-row.thumb",
+    "space.text.related"
+   ],
+   "type": [
+    "16/500 name",
+    "14/400 description",
+    "13/400 duration",
+    "16/500 price"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "text-only",
+    "image-supported",
+    "fixed price",
+    "starting price",
+    "estimated range",
+    "consultation"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "selected",
+    "unselected",
+    "focused",
+    "pressed",
+    "unavailable",
+    "loading",
+    "disabled"
+   ],
+   "beh": "Selecting adds to the draft only; it is not a booking (Ch05 §9.2). Price qualifier always visible.",
+   "role": "listitem with toggle button (aria-pressed)",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-TX-02",
+    "SL-10",
+    "CR-FD-02",
+    "OV-01"
+   ],
+   "used_by": [
+    "SH-03"
+   ],
+   "screens": [
+    "Salon",
+    "Review"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "selected",
+    "unselected"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "pressed",
+    "unavailable",
+    "loading",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "service-row.min-height": "64px",
+    "service-row.padding-block": "12px",
+    "service-row.gap": "8px",
+    "service-row.action": "32px",
+    "service-row.action-radius": "6px",
+    "service-row.thumb": "72px",
+    "space.text.related": "4px"
+   }
+  },
+  {
+   "id": "CL-04",
+   "name": "Service category",
+   "ar": "فئة الخدمات",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.2",
+   "impl": null,
+   "card": null,
+   "purpose": "Open section that groups services",
+   "use": "Section heading over service rows",
+   "avoid": "Cards around categories",
+   "req": [
+    "Category heading"
+   ],
+   "opt": [
+    "Count",
+    "Expand/collapse (OV-01)"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "space.text.related",
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "open section"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "expanded",
+    "collapsed"
+   ],
+   "beh": "",
+   "role": "heading + list",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "No Design Center demo; no dimensions in Ch05 beyond typography (REG-02 section title)",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default",
+    "expanded",
+    "collapsed"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.text.related": "4px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-05",
+   "name": "Specialist row",
+   "ar": "صف المختصة",
+   "cls": "C03",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.7",
+   "impl": "SalonaSpecialistRow",
+   "card": "SpecialistRow",
+   "purpose": "Choose a specialist",
+   "use": "Time step",
+   "avoid": "Invented qualifications or availability",
+   "req": [
+    "Portrait (circle, initials fallback)",
+    "Name",
+    "Role"
+   ],
+   "opt": [
+    "Rating",
+    "Availability",
+    "Selection indicator (radio)"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "specialist.row-min-height",
+    "specialist.avatar",
+    "radius.role.avatar"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "selectable",
+    "informational"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "selected",
+    "unselected",
+    "focused",
+    "unavailable",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "radio",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "SL-07",
+    "CR-CT-01"
+   ],
+   "used_by": [
+    "SH-04"
+   ],
+   "screens": [
+    "Time"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "selected",
+    "unselected"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "unavailable",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "specialist.row-min-height": "64px",
+    "specialist.avatar": "48px",
+    "radius.role.avatar": "50%"
+   }
+  },
+  {
+   "id": "CL-06",
+   "name": "Specialist gallery item",
+   "ar": "معرض المختصات",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.2",
+   "impl": null,
+   "card": "SpecialistRow",
+   "purpose": "Portrait with open information",
+   "use": "Salon profile team section",
+   "avoid": "Cards with shadows",
+   "req": [],
+   "opt": [],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "space.text.related",
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "portrait"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "Shown inside the SpecialistRow card; no separate dimensions in Ch05",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Time"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.text.related": "4px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-07",
+   "name": "Upcoming booking card",
+   "ar": "بطاقة الحجز القادم",
+   "cls": "C06",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.8",
+   "impl": "SalonaBookingCard",
+   "card": "BookingCard",
+   "purpose": "Structured container for an upcoming appointment",
+   "use": "Home, Bookings",
+   "avoid": "Showing unverified status or payment",
+   "req": [
+    "Salon",
+    "Services",
+    "Date and time",
+    "Status (SL-04)"
+   ],
+   "opt": [
+    "Specialist",
+    "Price and payment arrangement",
+    "Reference",
+    "Next action"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "card.radius",
+    "card.padding",
+    "border.structural",
+    "card.elevation"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "upcoming"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pending",
+    "confirmed",
+    "processing",
+    "unknown",
+    "focused",
+    "pressed"
+   ],
+   "beh": "Statuses come from the booking system. Unknown outcome blocks a repeat submission (Ch05 §9.2, Ch07 ST-20).",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "SL-04",
+    "CR-TX-02",
+    "BT-02",
+    "BT-04",
+    "CR-FD-01"
+   ],
+   "used_by": [
+    "SH-01"
+   ],
+   "screens": [
+    "Main",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "pending",
+    "confirmed"
+   ],
+   "dc_missing_states": [
+    "processing",
+    "unknown",
+    "focused",
+    "pressed"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "card.radius": "12px",
+    "card.padding": "16px",
+    "border.structural": "1px",
+    "card.elevation": "none"
+   }
+  },
+  {
+   "id": "CL-08",
+   "name": "Previous booking row",
+   "ar": "حجز سابق",
+   "cls": "C06",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.8",
+   "impl": "SalonaBookingRow",
+   "card": "BookingCard",
+   "purpose": "Compact history row",
+   "use": "Bookings → previous",
+   "avoid": "Cards",
+   "req": [
+    "Salon",
+    "Date",
+    "Status where relevant"
+   ],
+   "opt": [
+    "Thumbnail",
+    "Rebook action"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "list-row.padding-block",
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "previous"
+   ],
+   "sizes": [
+    "64–80"
+   ],
+   "states": [
+    "default",
+    "pressed",
+    "focused"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "SL-04",
+    "BT-04",
+    "CR-FD-02"
+   ],
+   "used_by": [],
+   "screens": [
+    "Main",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "list-row.padding-block": "12px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-09",
+   "name": "Review row",
+   "ar": "صف مراجعة",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.9",
+   "impl": "SalonaReviewRow",
+   "card": "ReviewRow",
+   "purpose": "Open customer review",
+   "use": "Salon profile",
+   "avoid": "Fabricated or implied-verified reviews",
+   "req": [
+    "Reviewer display name",
+    "Rating",
+    "Date",
+    "Text"
+   ],
+   "opt": [
+    "Photo",
+    "Expand (OV-01)",
+    "Verified mark only if verification exists",
+    "Salon response"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "space.text.related",
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "preview",
+    "expanded"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "expanded",
+    "collapsed"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-CT-01",
+    "OV-01"
+   ],
+   "used_by": [
+    "SH-03"
+   ],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "expanded",
+    "collapsed"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.text.related": "4px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-10",
+   "name": "Notification row",
+   "ar": "صف إشعار",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.10",
+   "impl": "SalonaNotificationRow",
+   "card": "NotificationRow",
+   "purpose": "Flat notification item",
+   "use": "Notifications",
+   "avoid": "Colour-only unread state",
+   "req": [
+    "Title",
+    "Timestamp"
+   ],
+   "opt": [
+    "Status icon",
+    "Supporting text"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "list-row.min-height",
+    "icon.size.md",
+    "space.12"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "read",
+    "unread (non-colour marker)"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused",
+    "empty"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "SL-05",
+    "CR-FD-02"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "empty"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "list-row.min-height": "48px",
+    "icon.size.md": "20px",
+    "space.12": "12px"
+   }
+  },
+  {
+   "id": "CL-11",
+   "name": "Settings row",
+   "ar": "صف إعدادات",
+   "cls": "C05",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.10",
+   "impl": "SalonaSettingsRow",
+   "card": "SettingsRow",
+   "purpose": "Flat functional list row",
+   "use": "Account",
+   "avoid": "Cards",
+   "req": [
+    "Label"
+   ],
+   "opt": [
+    "Leading icon 20",
+    "Value",
+    "Chevron 16 (mirrors)",
+    "Toggle (SL-08)"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "list-row.min-height",
+    "list-row.padding-block",
+    "icon.size.md",
+    "icon.size.sm",
+    "space.12"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "navigation",
+    "toggle",
+    "value"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "link or button",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "SL-08",
+    "CR-FD-02"
+   ],
+   "used_by": [
+    "SH-06"
+   ],
+   "screens": [
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "list-row.min-height": "48px",
+    "list-row.padding-block": "12px",
+    "icon.size.md": "20px",
+    "icon.size.sm": "16px",
+    "space.12": "12px"
+   }
+  },
+  {
+   "id": "CL-12",
+   "name": "Pricing summary",
+   "ar": "ملخص السعر",
+   "cls": "C06",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.2; Ch03 pricing",
+   "impl": "SalonaPriceSummary",
+   "card": "PriceSummary",
+   "purpose": "Open structured commercial information",
+   "use": "Review, Confirmed, Manage",
+   "avoid": "Calculating prices in the component",
+   "req": [
+    "Line items",
+    "Total or estimated total (labelled)"
+   ],
+   "opt": [
+    "Additional charges",
+    "Discount",
+    "Payment arrangement",
+    "Cancellation fee"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "space.text.related",
+    "border.divider"
+   ],
+   "type": [
+    "type.total 20/600"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "fixed",
+    "estimated total",
+    "with adjustment"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "error"
+   ],
+   "beh": "Shows amounts it is given; never calculates. Estimated totals are labelled as estimates.",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [
+    "CR-TX-02",
+    "CR-FD-02",
+    "CL-14"
+   ],
+   "used_by": [
+    "SH-05"
+   ],
+   "screens": [
+    "Review",
+    "Confirmed",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.text.related": "4px",
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CL-13",
+   "name": "Promotional card",
+   "ar": "بطاقة ترويجية",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.2, §5.13, §7.5",
+   "impl": null,
+   "card": null,
+   "purpose": "Approved imagery or brand treatment",
+   "use": "Verified offers only",
+   "avoid": "False urgency, scarcity or popularity",
+   "req": [],
+   "opt": [],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "radius.role.image",
+    "radius.role.container"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "image",
+    "brand"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused"
+   ],
+   "beh": "",
+   "role": "article or listitem",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "No Design Center demo",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default",
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "radius.role.image": "10px",
+    "radius.role.container": "12px"
+   }
+  },
+  {
+   "id": "CL-14",
+   "name": "Contextual information container",
+   "ar": "معلومة سياقية",
+   "cls": "C08",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.12",
+   "impl": "SalonaInfoBlock",
+   "card": "PriceSummary",
+   "purpose": "Neutral supporting surface",
+   "use": "Cancellation conditions, notes, warnings",
+   "avoid": "Large tinted banners",
+   "req": [],
+   "opt": [],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "context.radius",
+    "context.padding"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.functional",
+    "semantic.text.body",
+    "semantic.feedback.warning/error (icon only)"
+   ],
+   "variants": [
+    "information",
+    "warning",
+    "error (critical)"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "note or alert (critical)",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-12",
+    "CR-SS-02"
+   ],
+   "screens": [
+    "Review",
+    "Confirmed",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "context.radius": "8px",
+    "context.padding": "12px"
+   }
+  },
+  {
+   "id": "CL-15",
+   "name": "Selection card",
+   "ar": "بطاقة اختيار",
+   "cls": "C03",
+   "fam": "Cards and lists",
+   "spec": "approved",
+   "src": "Ch05 §5.11",
+   "impl": null,
+   "card": null,
+   "purpose": "Functional boundary for a selectable choice",
+   "use": "Service variant, payment arrangement",
+   "avoid": "Decoration",
+   "req": [
+    "Label",
+    "Indicator (radio or check)"
+   ],
+   "opt": [
+    "Supporting text",
+    "Price"
+   ],
+   "width": "Full width inside screen margins",
+   "dims": [
+    "radius.role.control",
+    "space.12",
+    "border.interactive",
+    "border.selected"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary",
+    "semantic.text.secondary",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "single (radio)",
+    "multiple (check)"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "selected",
+    "unselected",
+    "focused",
+    "disabled",
+    "unavailable"
+   ],
+   "beh": "",
+   "role": "radio or checkbox",
+   "keys": "Whole item is one link or button where it opens a destination; inner actions separately focusable",
+   "props": [
+    "data",
+    "onPress"
+   ],
+   "note": "No Design Center demo",
+   "uses": [
+    "SL-07",
+    "SL-06"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default",
+    "selected",
+    "unselected",
+    "focused",
+    "disabled",
+    "unavailable"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "radius.role.control": "8px",
+    "space.12": "12px",
+    "border.interactive": "1px",
+    "border.selected": "2px"
+   }
+  },
+  {
+   "id": "SL-01",
+   "name": "Filter chip",
+   "ar": "شريحة تصفية",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.3",
+   "impl": "SalonaChip",
+   "card": "FilterChip",
+   "purpose": "Refine displayed results",
+   "use": "Search, Explore",
+   "avoid": "Navigation",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "chip.height",
+    "chip.radius",
+    "chip.padding-inline",
+    "chip.gap",
+    "chip.icon"
+   ],
+   "type": [
+    "type.caption-strong 13/500"
+   ],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "filter"
+   ],
+   "sizes": [
+    "32",
+    "36 comfortable"
+   ],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "button (aria-pressed)",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [
+    "CR-FD-01"
+   ],
+   "used_by": [
+    "OV-02",
+    "SH-02"
+   ],
+   "screens": [
+    "Search",
+    "Explore"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "unselected",
+    "selected",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "chip.height": "32px",
+    "chip.radius": "6px",
+    "chip.padding-inline": "12px",
+    "chip.gap": "8px",
+    "chip.icon": "16px"
+   }
+  },
+  {
+   "id": "SL-02",
+   "name": "Selected chip",
+   "ar": "شريحة مختارة",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.3",
+   "impl": "SalonaChip",
+   "card": "FilterChip",
+   "purpose": "Show active selection",
+   "use": "Active filters",
+   "avoid": "Colour-only selection (check mark required, REG-01)",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "chip.height",
+    "chip.radius"
+   ],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "selected"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "button (aria-pressed=true)",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "A state of SL-01 visually; Ch05 keeps its own ID",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Explore"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "unselected",
+    "selected",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "chip.height": "32px",
+    "chip.radius": "6px"
+   }
+  },
+  {
+   "id": "SL-03",
+   "name": "Removable chip",
+   "ar": "شريحة قابلة للإزالة",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.3",
+   "impl": "SalonaChip",
+   "card": "FilterChip",
+   "purpose": "Remove an active filter or selection",
+   "use": "Active filter bar",
+   "avoid": "Undo of non-reversible actions",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "removable"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "button with 'remove' accessible name",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [
+    "CR-FD-01"
+   ],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Explore"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "unselected",
+    "selected",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "SL-04",
+   "name": "Status indicator",
+   "ar": "مؤشر الحالة",
+   "cls": "C08",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.4; Ch07 ST-*",
+   "impl": "SalonaStatus",
+   "card": "StatusIndicator",
+   "purpose": "Communicate an actual system state",
+   "use": "Booking status",
+   "avoid": "Invented or optimistic statuses",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [
+    "semantic.text.status",
+    "semantic.feedback.success",
+    "semantic.feedback.pending",
+    "semantic.feedback.warning",
+    "semantic.feedback.error"
+   ],
+   "variants": [
+    "confirmed",
+    "pending confirmation",
+    "completed",
+    "cancelled",
+    "requires action",
+    "failed",
+    "unavailable",
+    "unknown"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "status text (not interactive)",
+   "keys": "Not focusable",
+   "props": [
+    "status",
+    "label"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-07",
+    "CL-08"
+   ],
+   "screens": [
+    "Bookings",
+    "Confirmed",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "SL-05",
+   "name": "Numerical badge",
+   "ar": "شارة رقمية",
+   "cls": "C08",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.6",
+   "impl": "SalonaBadge",
+   "card": "StatusIndicator",
+   "purpose": "Relevant counts",
+   "use": "Unread notifications",
+   "avoid": "Zero counts (hide)",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "badge.min-size"
+   ],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "1–99",
+    "99+"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "text with full count in accessible name",
+   "keys": "Not focusable",
+   "props": [
+    "count"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-10",
+    "CR-NV-02"
+   ],
+   "screens": [
+    "Bookings",
+    "Confirmed",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "badge.min-size": "16px"
+   }
+  },
+  {
+   "id": "SL-06",
+   "name": "Checkbox",
+   "ar": "مربع اختيار",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.7",
+   "impl": "SalonaCheckbox",
+   "card": "Checkbox",
+   "purpose": "Independent multiple choices and consent",
+   "use": "Optional add-ons, explicit consent",
+   "avoid": "Preselected paid add-ons or consent",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "checkbox.size",
+    "checkbox.radius",
+    "checkbox.check",
+    "touch.target"
+   ],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "single",
+    "group"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled",
+    "error"
+   ],
+   "beh": "",
+   "role": "checkbox",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "Partially selected not supported in Ch05",
+   "uses": [],
+   "used_by": [
+    "CL-15",
+    "IN-11"
+   ],
+   "screens": [
+    "Review"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "unselected",
+    "selected",
+    "focused",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "checkbox.size": "20px",
+    "checkbox.radius": "4px",
+    "checkbox.check": "16px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "SL-07",
+   "name": "Radio button",
+   "ar": "زر اختيار",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.8",
+   "impl": "SalonaRadio",
+   "card": "Radio",
+   "purpose": "Mutually exclusive choices",
+   "use": "Service variant, specialist",
+   "avoid": "Independent choices",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "radio.size",
+    "radio.indicator",
+    "touch.target"
+   ],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "group"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "radio in radiogroup",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-05",
+    "CL-15",
+    "IN-11",
+    "OV-02"
+   ],
+   "screens": [
+    "Salon"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "selected",
+    "focused",
+    "unselected"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "radio.size": "20px",
+    "radio.indicator": "10px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "SL-08",
+   "name": "Toggle",
+   "ar": "مفتاح",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.9",
+   "impl": "SalonaSwitch",
+   "card": "Toggle",
+   "purpose": "Ongoing binary preference",
+   "use": "Notification settings",
+   "avoid": "Confirming bookings, charges or legal agreements",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "toggle.width",
+    "toggle.height",
+    "toggle.thumb",
+    "toggle.radius",
+    "motion.toggle"
+   ],
+   "type": [],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "with persistent label"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "switch",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-11"
+   ],
+   "screens": [
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "unselected",
+    "selected",
+    "focused",
+    "disabled"
+   ],
+   "dc_missing_states": [
+    "pressed"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "toggle.width": "44px",
+    "toggle.height": "26px",
+    "toggle.thumb": "20px",
+    "toggle.radius": "9999px",
+    "motion.toggle": "150ms"
+   }
+  },
+  {
+   "id": "SL-09",
+   "name": "Segmented control",
+   "ar": "تبديل العرض",
+   "cls": "C05",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.10",
+   "impl": "SalonaSegmentedControl",
+   "card": "SegmentedControl",
+   "purpose": "Switch closely related views",
+   "use": "Bookings upcoming / previous",
+   "avoid": "More than 4 segments; long labels",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "segment.height",
+    "segment.radius",
+    "segment.selected-radius"
+   ],
+   "type": [
+    "14/500–600"
+   ],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "2–4 segments"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "tablist (views) or radiogroup",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "selected",
+    "unselected"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "disabled"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "segment.height": "40px",
+    "segment.radius": "8px",
+    "segment.selected-radius": "6px"
+   }
+  },
+  {
+   "id": "SL-10",
+   "name": "Selection tile",
+   "ar": "خانة اختيار",
+   "cls": "C03",
+   "fam": "Selection controls",
+   "spec": "approved",
+   "src": "Ch05 §7.11–7.13",
+   "impl": "SalonaDateTile / SalonaTimeSlot",
+   "card": "DateSelector",
+   "purpose": "Select a date, time or structured option",
+   "use": "Time step date tiles and slots",
+   "avoid": "Implying a reservation",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "date-tile.min-height",
+    "date-tile.radius",
+    "time-slot.min-height",
+    "time-slot.radius",
+    "time-slot.gap"
+   ],
+   "type": [
+    "12/500 weekday",
+    "16/500 date",
+    "14/500 time"
+   ],
+   "col": [
+    "semantic.selection.bg",
+    "semantic.selection.fg",
+    "semantic.border.interactive",
+    "semantic.selection.unselected-bg",
+    "semantic.border.focus"
+   ],
+   "variants": [
+    "date tile",
+    "time slot",
+    "service selection indicator"
+   ],
+   "sizes": [],
+   "states": [
+    "unselected",
+    "selected",
+    "pressed",
+    "focused",
+    "unavailable",
+    "loading"
+   ],
+   "beh": "Selected is a choice, not a reservation. Availability comes from the booking engine and is revalidated (Ch05 §7.12).",
+   "role": "radio",
+   "keys": "Space toggles; arrows move within radio groups and segmented controls",
+   "props": [
+    "label",
+    "selected",
+    "disabled",
+    "onChange"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-03",
+    "IN-09",
+    "IN-10",
+    "SH-04"
+   ],
+   "screens": [
+    "Time"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "selected",
+    "loading",
+    "unselected"
+   ],
+   "dc_missing_states": [
+    "pressed",
+    "focused",
+    "unavailable"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "date-tile.min-height": "56px",
+    "date-tile.radius": "8px",
+    "time-slot.min-height": "40px",
+    "time-slot.radius": "8px",
+    "time-slot.gap": "8px"
+   }
+  },
+  {
+   "id": "OV-01",
+   "name": "Inline expansion",
+   "ar": "توسيع",
+   "cls": "C07",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.2–8.3",
+   "impl": null,
+   "card": null,
+   "purpose": "Show additional content in place",
+   "use": "Service description, review text",
+   "avoid": "Hiding essential information",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "motion.expand",
+    "motion.collapse"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [],
+   "sizes": [],
+   "states": [
+    "collapsed",
+    "expanded",
+    "focused"
+   ],
+   "beh": "",
+   "role": "button with aria-expanded + region",
+   "keys": "Focus moves in, is contained and returns on close; Escape closes where dismissal is safe (Ch05 §10.3)",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "No Design Center demo",
+   "uses": [],
+   "used_by": [
+    "CL-03",
+    "CL-09"
+   ],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "collapsed",
+    "expanded",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "motion.expand": "200ms",
+    "motion.collapse": "200ms"
+   }
+  },
+  {
+   "id": "OV-02",
+   "name": "Bottom sheet",
+   "ar": "ورقة سفلية",
+   "cls": "C07",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.4–8.6",
+   "impl": "SalonaBottomSheet",
+   "card": "BottomSheet",
+   "purpose": "Contextual selection",
+   "use": "Filters, service variants, neighbourhood",
+   "avoid": "Stacking sheets; committing on dismiss",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "sheet.radius",
+    "sheet.padding",
+    "sheet.section-gap",
+    "sheet.handle-width",
+    "sheet.handle-height",
+    "footer.padding-bottom",
+    "motion.sheet.enter",
+    "motion.sheet.exit",
+    "opacity.scrim",
+    "layer.modal"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [
+    "compact 25–40%",
+    "medium 40–70%",
+    "expanded 70–90%",
+    "full height"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "focused"
+   ],
+   "beh": "",
+   "role": "dialog (aria-modal)",
+   "keys": "Focus moves in, is contained and returns on close; Escape closes where dismissal is safe (Ch05 §10.3)",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "",
+   "uses": [
+    "BT-01",
+    "BT-07",
+    "SL-01",
+    "SL-07"
+   ],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Salon"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "sheet.radius": "24px",
+    "sheet.padding": "16px",
+    "sheet.section-gap": "24px",
+    "sheet.handle-width": "32px",
+    "sheet.handle-height": "4px",
+    "footer.padding-bottom": "calc(12px + env(safe-area-inset-bottom, 0px))",
+    "motion.sheet.enter": "260ms",
+    "motion.sheet.exit": "200ms",
+    "opacity.scrim": "0.4",
+    "layer.modal": "500"
+   }
+  },
+  {
+   "id": "OV-03",
+   "name": "Modal dialog",
+   "ar": "نافذة حوار",
+   "cls": "C07",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.7–8.8",
+   "impl": "SalonaDialog",
+   "card": "Dialog",
+   "purpose": "Consequential decision",
+   "use": "Cancel confirmed booking, delete account",
+   "avoid": "Redundant confirmations (submit reviewed booking)",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "dialog.max-width",
+    "dialog.margin",
+    "dialog.padding",
+    "dialog.radius",
+    "dialog.elevation",
+    "motion.dialog.enter",
+    "motion.dialog.exit",
+    "opacity.scrim",
+    "layer.modal"
+   ],
+   "type": [
+    "20/600 title",
+    "16/400 description"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [
+    "confirmation",
+    "destructive confirmation"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "focused"
+   ],
+   "beh": "",
+   "role": "alertdialog",
+   "keys": "Focus moves in, is contained and returns on close; Escape closes where dismissal is safe (Ch05 §10.3)",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "",
+   "uses": [
+    "BT-05",
+    "BT-02"
+   ],
+   "used_by": [],
+   "screens": [
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "dialog.max-width": "360px",
+    "dialog.margin": "24px",
+    "dialog.padding": "24px",
+    "dialog.radius": "16px",
+    "dialog.elevation": "0 8px 24px rgba(0, 0, 0, 0.12)",
+    "motion.dialog.enter": "200ms",
+    "motion.dialog.exit": "150ms",
+    "opacity.scrim": "0.4",
+    "layer.modal": "500"
+   }
+  },
+  {
+   "id": "OV-04",
+   "name": "Popover",
+   "ar": "قائمة منبثقة",
+   "cls": "C07",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.9",
+   "impl": "SalonaPopover",
+   "card": "Popover",
+   "purpose": "Small contextual menu",
+   "use": "Sort, more actions",
+   "avoid": "Long content (use sheet)",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "popover.min-width",
+    "popover.max-width",
+    "popover.radius",
+    "popover.padding",
+    "popover.row-min-height",
+    "popover.elevation",
+    "motion.popover.enter",
+    "motion.popover.exit"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [
+    "menu"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "focused"
+   ],
+   "beh": "",
+   "role": "menu",
+   "keys": "Arrows move, Enter selects, Escape closes, focus returns to trigger",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "popover.min-width": "180px",
+    "popover.max-width": "260px",
+    "popover.radius": "12px",
+    "popover.padding": "8px",
+    "popover.row-min-height": "44px",
+    "popover.elevation": "0 4px 12px rgba(0, 0, 0, 0.08)",
+    "motion.popover.enter": "150ms",
+    "motion.popover.exit": "100ms"
+   }
+  },
+  {
+   "id": "OV-05",
+   "name": "Toast",
+   "ar": "رسالة عابرة",
+   "cls": "C08",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.10",
+   "impl": "SalonaToast",
+   "card": "Toast",
+   "purpose": "Noncritical verified feedback",
+   "use": "Favourite saved",
+   "avoid": "Being the only place for booking, money or recovery information",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "toast.radius",
+    "toast.padding-inline",
+    "toast.padding-block",
+    "toast.duration",
+    "motion.toast.enter",
+    "layer.notification"
+   ],
+   "type": [],
+   "col": [
+    "semantic.surface.toast",
+    "semantic.text.inverse"
+   ],
+   "variants": [
+    "text",
+    "with icon 16"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "status (polite live region)",
+   "keys": "Not focused automatically",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Salon"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "toast.radius": "8px",
+    "toast.padding-inline": "16px",
+    "toast.padding-block": "12px",
+    "toast.duration": "3000ms",
+    "motion.toast.enter": "150ms",
+    "layer.notification": "600"
+   }
+  },
+  {
+   "id": "OV-06",
+   "name": "Snackbar",
+   "ar": "شريط إشعار",
+   "cls": "C08",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.11",
+   "impl": "SalonaSnackbar",
+   "card": "Toast",
+   "purpose": "Temporary feedback with optional action",
+   "use": "Undo a genuinely reversible action",
+   "avoid": "Undo for irreversible operations",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [
+    "with action"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "status with button",
+   "keys": "Focus moves in, is contained and returns on close; Escape closes where dismissal is safe (Ch05 §10.3)",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "No dimensions in Ch05; registry reuses toast tokens (proposed)",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Salon"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "OV-07",
+   "name": "Full-screen modal",
+   "ar": "شاشة كاملة مؤقتة",
+   "cls": "C07",
+   "fam": "Temporary interfaces",
+   "spec": "approved",
+   "src": "Ch05 §8.12",
+   "impl": null,
+   "card": null,
+   "purpose": "Immersive temporary task",
+   "use": "Gallery, image preview, map",
+   "avoid": "Short messages and ordinary selections",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.surface.scrim"
+   ],
+   "variants": [
+    "gallery",
+    "image preview",
+    "map"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "focused"
+   ],
+   "beh": "",
+   "role": "dialog",
+   "keys": "Focus moves in, is contained and returns on close; Escape closes where dismissal is safe (Ch05 §10.3)",
+   "props": [
+    "open",
+    "title",
+    "onClose",
+    "children"
+   ],
+   "note": "No Design Center demo",
+   "uses": [],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default",
+    "focused"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": true,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "CR-FD-01",
+   "name": "Icon",
+   "ar": "أيقونة",
+   "cls": "C01",
+   "fam": "Foundations",
+   "spec": "approved",
+   "src": "Ch05 §6 (CD-04)",
+   "impl": "SalonaIcon",
+   "card": "TokenStudio",
+   "purpose": "Lucide outline icon",
+   "use": "All functional icons",
+   "avoid": "Decorative icons on ordinary buttons",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "icon.size.*",
+    "icon.stroke"
+   ],
+   "type": [],
+   "col": [
+    "semantic.icon.*"
+   ],
+   "variants": [
+    "standalone",
+    "neutral container",
+    "outlined container",
+    "selected (filled)"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "img with name, or aria-hidden when decorative",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch05 §11 excludes icons from the 51 count; registered here as a shared primitive",
+   "uses": [],
+   "used_by": [
+    "BT-01",
+    "CL-01",
+    "CL-07",
+    "CL-10",
+    "CL-11",
+    "CR-NV-02",
+    "CR-SS-01",
+    "CR-SS-02",
+    "IN-02",
+    "SL-01",
+    "SL-03"
+   ],
+   "screens": [],
+   "dc_status": "Shown in a foundations tool",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "icon.stroke": "1.75"
+   }
+  },
+  {
+   "id": "CR-FD-02",
+   "name": "Divider",
+   "ar": "فاصل",
+   "cls": "C01",
+   "fam": "Foundations",
+   "spec": "proposed",
+   "src": "Ch02 §7.2",
+   "impl": null,
+   "card": null,
+   "purpose": "Separate rows and sections",
+   "use": "Lists",
+   "avoid": "Boxes around content",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "border.divider"
+   ],
+   "type": [],
+   "col": [
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "full",
+    "inset"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "separator or presentation",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Used by most rows; no Ch05 ID",
+   "uses": [],
+   "used_by": [
+    "CL-02",
+    "CL-03",
+    "CL-08",
+    "CL-10",
+    "CL-11",
+    "CL-12",
+    "CR-TX-01"
+   ],
+   "screens": [],
+   "dc_status": "No demo",
+   "dc_states": [],
+   "dc_missing_states": [
+    "default"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "border.divider": "1px"
+   }
+  },
+  {
+   "id": "CR-TX-01",
+   "name": "Sticky booking action",
+   "ar": "شريط الحجز الثابت",
+   "cls": "C06",
+   "fam": "Buttons",
+   "spec": "approved",
+   "src": "Ch05 §3.9",
+   "impl": "SalonaBookingFooter",
+   "card": "BookingFooter",
+   "purpose": "Persistent booking footer",
+   "use": "Salon, Time, Review",
+   "avoid": "Covering essential content or conditions",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "footer.margin-inline",
+    "footer.padding-top",
+    "footer.padding-bottom",
+    "button.primary.min-height",
+    "elevation.sticky"
+   ],
+   "type": [
+    "type.total 20/600",
+    "13–14 supporting"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.border.divider"
+   ],
+   "variants": [
+    "with total",
+    "estimated total (labelled)"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "disabled"
+   ],
+   "beh": "",
+   "role": "region with heading",
+   "keys": "In normal tab order after content",
+   "props": [],
+   "note": "Approved spec without a Ch05 ID; Ch05 §11.1 names SalonaBookingFooter",
+   "uses": [
+    "BT-01",
+    "CR-TX-02",
+    "CR-FD-02"
+   ],
+   "used_by": [
+    "SH-03",
+    "SH-04"
+   ],
+   "screens": [
+    "Salon",
+    "Time",
+    "Review"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "loading",
+    "disabled"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "footer.margin-inline": "16px",
+    "footer.padding-top": "12px",
+    "footer.padding-bottom": "calc(12px + env(safe-area-inset-bottom, 0px))",
+    "button.primary.min-height": "48px",
+    "elevation.sticky": "0 1px 3px rgba(0, 0, 0, 0.06)"
+   }
+  },
+  {
+   "id": "CR-TX-02",
+   "name": "Price display",
+   "ar": "عرض السعر",
+   "cls": "C06",
+   "fam": "Cards and lists",
+   "spec": "proposed",
+   "src": "Ch03 pricing; Ch05 §5.5",
+   "impl": null,
+   "card": "ArabicFormatting",
+   "purpose": "One way to show amounts and qualifiers",
+   "use": "Service rows, cards, summary, footer",
+   "avoid": "Dropping qualifiers; calculating",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [
+    "16/500 in rows",
+    "14/500 in cards"
+   ],
+   "col": [
+    "semantic.text.primary"
+   ],
+   "variants": [
+    "fixed",
+    "starting from",
+    "estimated range",
+    "consultation",
+    "additional charge",
+    "discount"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "text",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Shared primitive inside CL-01/03/07/12 and the footer. Uses a no-break space before ر.س (T-D13)",
+   "uses": [],
+   "used_by": [
+    "CL-01",
+    "CL-02",
+    "CL-03",
+    "CL-07",
+    "CL-12",
+    "CR-TX-01"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Salon",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Manage"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "CR-CT-01",
+   "name": "Rating summary",
+   "ar": "ملخص التقييم",
+   "cls": "C04",
+   "fam": "Cards and lists",
+   "spec": "proposed",
+   "src": "Ch05 §5.3, §5.9",
+   "impl": null,
+   "card": "ReviewRow",
+   "purpose": "Rating value and review count",
+   "use": "Cards, salon profile",
+   "avoid": "Showing a rating with no reviews",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "icon.size.sm"
+   ],
+   "type": [
+    "14/500 value",
+    "13/400 count"
+   ],
+   "col": [
+    "semantic.text.primary",
+    "semantic.text.secondary"
+   ],
+   "variants": [
+    "value + count",
+    "no reviews"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "empty"
+   ],
+   "beh": "",
+   "role": "text with full accessible phrase",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "CL-01",
+    "CL-02",
+    "CL-05",
+    "CL-09"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Explore",
+    "Salon"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "empty"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "icon.size.sm": "16px"
+   }
+  },
+  {
+   "id": "CR-NV-01",
+   "name": "Header",
+   "ar": "الترويسة",
+   "cls": "C05",
+   "fam": "Navigation",
+   "spec": "approved",
+   "src": "Ch06 §3.7–3.8",
+   "impl": null,
+   "card": "Header",
+   "purpose": "Screen title and navigation actions",
+   "use": "Every screen",
+   "avoid": "Decorative panels (Tina, 2026-12-14: white headers)",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "nav.header.height",
+    "nav.header.icon",
+    "layout.margin.standard"
+   ],
+   "type": [
+    "type.nav-title 18/600",
+    "type.page-title 24/600"
+   ],
+   "col": [
+    "semantic.surface.canvas",
+    "semantic.text.primary"
+   ],
+   "variants": [
+    "HD-01 Home",
+    "HD-02 Primary destination",
+    "HD-03 Child",
+    "HD-04 Contextual",
+    "HD-05 Focused task"
+   ],
+   "sizes": [],
+   "states": [
+    "default"
+   ],
+   "beh": "",
+   "role": "banner with heading level 1",
+   "keys": "Back is first in focus order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-03",
+    "BT-07"
+   ],
+   "used_by": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "SH-06"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Explore",
+    "Manage",
+    "Account",
+    "SignIn"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "nav.header.height": "52px",
+    "nav.header.icon": "24px",
+    "layout.margin.standard": "16px"
+   }
+  },
+  {
+   "id": "CR-NV-02",
+   "name": "Bottom navigation",
+   "ar": "التنقل السفلي",
+   "cls": "C05",
+   "fam": "Navigation",
+   "spec": "approved",
+   "src": "Ch06 §3.2, §3.5, §8.6",
+   "impl": null,
+   "card": "BottomNav",
+   "purpose": "Four primary destinations",
+   "use": "Root screens; hidden in focused booking flow",
+   "avoid": "Adding destinations; elevation",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "nav.bottom.height",
+    "nav.bottom.icon",
+    "nav.bottom.icon-label",
+    "safe-area.footer"
+   ],
+   "type": [
+    "type.compact 12/500",
+    "type.compact-selected 12/600"
+   ],
+   "col": [
+    "semantic.nav.bg",
+    "semantic.nav.active",
+    "semantic.nav.inactive"
+   ],
+   "variants": [
+    "PN-01 الرئيسية",
+    "PN-02 استكشاف",
+    "PN-03 حجوزاتي",
+    "PN-04 حسابي"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "selected",
+    "focused",
+    "pressed"
+   ],
+   "beh": "",
+   "role": "navigation with links; aria-current on selected",
+   "keys": "Tab through items",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "SL-05"
+   ],
+   "used_by": [
+    "SH-01"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Explore",
+    "Bookings",
+    "Account"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "selected"
+   ],
+   "dc_missing_states": [
+    "focused",
+    "pressed"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "nav.bottom.height": "60px",
+    "nav.bottom.icon": "24px",
+    "nav.bottom.icon-label": "4px",
+    "safe-area.footer": "env(safe-area-inset-bottom, 0px)"
+   }
+  },
+  {
+   "id": "CR-NV-03",
+   "name": "Back action",
+   "ar": "رجوع",
+   "cls": "C05",
+   "fam": "Navigation",
+   "spec": "approved",
+   "src": "Ch05 §6.8; Ch06",
+   "impl": "SalonaIconButton",
+   "card": "Header",
+   "purpose": "Return to previous screen",
+   "use": "HD-03, HD-05",
+   "avoid": "Using close for back",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "nav.header.icon",
+    "touch.target"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "back (mirrors)",
+    "close (does not mirror)"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "pressed",
+    "focused"
+   ],
+   "beh": "",
+   "role": "button 'رجوع'",
+   "keys": "Enter/Space",
+   "props": [],
+   "note": "Variant of BT-07 with direction rule",
+   "uses": [],
+   "used_by": [
+    "CR-NV-01"
+   ],
+   "screens": [
+    "Main",
+    "Search",
+    "Salon",
+    "Time",
+    "Review",
+    "Confirmed",
+    "Bookings",
+    "Explore",
+    "Manage",
+    "Account",
+    "SignIn"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default",
+    "focused"
+   ],
+   "dc_missing_states": [
+    "pressed"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "nav.header.icon": "24px",
+    "touch.target": "48px"
+   }
+  },
+  {
+   "id": "LD-01",
+   "name": "Inline loading indicator",
+   "ar": "مؤشر تحميل",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "Inline loading indicator"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [
+    "CR-SS-03"
+   ],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "LD-02",
+   "name": "Button loading indicator",
+   "ar": "تحميل الزر",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "Button loading indicator"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [
+    "BT-01"
+   ],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "LD-03",
+   "name": "Text skeleton",
+   "ar": "هيكل نص",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "Text skeleton"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "LD-04",
+   "name": "Image skeleton",
+   "ar": "هيكل صورة",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "Image skeleton"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "LD-05",
+   "name": "List skeleton",
+   "ar": "هيكل قائمة",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "List skeleton"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "LD-06",
+   "name": "Determinate progress indicator",
+   "ar": "مؤشر تقدم",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 loading register; §14.2",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Progressive loading",
+   "use": "While content or an operation loads",
+   "avoid": "Fake percentages or time estimates",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "loading.delay",
+    "skeleton.text-radius",
+    "skeleton.text-height",
+    "skeleton.heading-height",
+    "progress.height"
+   ],
+   "type": [],
+   "col": [
+    "skeleton (Ch07 §14.2)"
+   ],
+   "variants": [
+    "Determinate progress indicator"
+   ],
+   "sizes": [],
+   "states": [
+    "loading"
+   ],
+   "beh": "",
+   "role": "status / progressbar (LD-06) / aria-busy on region",
+   "keys": "Not focusable",
+   "props": [],
+   "note": "Ch07 ID",
+   "uses": [],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "loading"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "loading.delay": "150ms",
+    "skeleton.text-radius": "4px",
+    "skeleton.text-height": "12px",
+    "skeleton.heading-height": "20px",
+    "progress.height": "4px"
+   }
+  },
+  {
+   "id": "CR-SS-01",
+   "name": "Empty state",
+   "ar": "حالة فارغة",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 ES-01…ES-07",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Communicate a verified absence",
+   "use": "No bookings, no results, no favourites",
+   "avoid": "Using it for retrieval failures; illustrations",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "icon.size.display",
+    "space.group.compact"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "ES-01 First use",
+    "ES-02 Collection",
+    "ES-03 Search",
+    "ES-04 Filter",
+    "ES-05 Availability",
+    "ES-06 Supporting content",
+    "ES-07 Completed"
+   ],
+   "sizes": [],
+   "states": [
+    "empty"
+   ],
+   "beh": "",
+   "role": "region with heading",
+   "keys": "Action button focusable",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "BT-02"
+   ],
+   "used_by": [
+    "SH-02"
+   ],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "empty"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "icon.size.display": "48px",
+    "space.group.compact": "12px"
+   }
+  },
+  {
+   "id": "CR-SS-02",
+   "name": "Error and recovery state",
+   "ar": "حالة خطأ",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 ER-01…ER-12, EP-01…EP-03",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Show the verified problem and a safe recovery",
+   "use": "Retrieval, network, availability, commercial change",
+   "avoid": "Presenting unknown outcomes as failures",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [],
+   "variants": [
+    "EP-01 Inline",
+    "EP-02 Section",
+    "EP-03 Screen"
+   ],
+   "sizes": [],
+   "states": [
+    "error",
+    "recovery"
+   ],
+   "beh": "",
+   "role": "alert (blocking) or status",
+   "keys": "Retry focusable",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-FD-01",
+    "BT-02",
+    "CL-14"
+   ],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "error",
+    "recovery"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "CR-SS-03",
+   "name": "Unknown outcome",
+   "ar": "نتيجة غير مؤكدة",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 ST-20; Ch06 §7.13",
+   "impl": null,
+   "card": "SystemStates",
+   "purpose": "Booking result not verified",
+   "use": "After a submission whose result is unknown",
+   "avoid": "Retry that could duplicate a booking",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [],
+   "variants": [
+    "checking",
+    "could not verify"
+   ],
+   "sizes": [],
+   "states": [
+    "unknown",
+    "processing"
+   ],
+   "beh": "",
+   "role": "status",
+   "keys": "'عرض حجوزاتي' focusable",
+   "props": [],
+   "note": "",
+   "uses": [
+    "BT-02",
+    "LD-01"
+   ],
+   "used_by": [],
+   "screens": [
+    "Search",
+    "Bookings"
+   ],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "unknown",
+    "processing"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "CR-SS-04",
+   "name": "Dedicated outcome",
+   "ar": "شاشة النتيجة",
+   "cls": "C08",
+   "fam": "System states",
+   "spec": "approved",
+   "src": "Ch07 FB-05",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Verified booking outcome",
+   "use": "Confirmed screen",
+   "avoid": "Showing success before verification",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [],
+   "type": [],
+   "col": [],
+   "variants": [
+    "confirmed",
+    "request submitted"
+   ],
+   "sizes": [],
+   "states": [
+    "confirmed",
+    "pending"
+   ],
+   "beh": "",
+   "role": "main with heading",
+   "keys": "Focus on heading",
+   "props": [],
+   "note": "",
+   "uses": [],
+   "used_by": [
+    "SH-05"
+   ],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [],
+   "dc_missing_states": [
+    "confirmed",
+    "pending"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {}
+  },
+  {
+   "id": "SH-01",
+   "name": "Root screen template",
+   "ar": "قالب جذر",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Root screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-01"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-01",
+    "CR-NV-02",
+    "IN-02",
+    "CL-01",
+    "CL-07"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  },
+  {
+   "id": "SH-02",
+   "name": "Collection screen template",
+   "ar": "قالب مجموعة",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Collection screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-02"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-01",
+    "CL-02",
+    "SL-01",
+    "CR-SS-01"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  },
+  {
+   "id": "SH-03",
+   "name": "Entity screen template",
+   "ar": "قالب كيان",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Entity screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-03"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-01",
+    "CL-03",
+    "CL-09",
+    "CR-TX-01"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  },
+  {
+   "id": "SH-04",
+   "name": "Task screen template",
+   "ar": "قالب مهمة",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Task screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-04"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-01",
+    "SL-10",
+    "CL-05",
+    "CR-TX-01",
+    "IN-01"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  },
+  {
+   "id": "SH-05",
+   "name": "Outcome screen template",
+   "ar": "قالب نتيجة",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Outcome screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-05"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-SS-04",
+    "CL-12",
+    "BT-01"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  },
+  {
+   "id": "SH-06",
+   "name": "Supporting screen template",
+   "ar": "قالب مساندة",
+   "cls": "C09",
+   "fam": "Templates",
+   "spec": "approved",
+   "src": "Ch06 §4.1",
+   "impl": null,
+   "card": "ScreenTemplates",
+   "purpose": "Supporting screen class",
+   "use": "Screen composition",
+   "avoid": "Screen-specific component variants",
+   "req": [],
+   "opt": [],
+   "width": "",
+   "dims": [
+    "layout.margin",
+    "space.section"
+   ],
+   "type": [],
+   "col": [],
+   "variants": [
+    "SH-06"
+   ],
+   "sizes": [],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "beh": "",
+   "role": "main",
+   "keys": "Skip to content; heading order",
+   "props": [],
+   "note": "",
+   "uses": [
+    "CR-NV-01",
+    "CL-11"
+   ],
+   "used_by": [],
+   "screens": [],
+   "dc_status": "Demo in Design Center",
+   "dc_states": [
+    "default"
+   ],
+   "dc_missing_states": [
+    "loading",
+    "empty",
+    "error"
+   ],
+   "impl_status": "Unknown (app not available)",
+   "verify": "Not verified",
+   "ch05": false,
+   "version": "1.0.0",
+   "resolved_dims": {
+    "space.section": "24px"
+   }
+  }
+ ]
+}

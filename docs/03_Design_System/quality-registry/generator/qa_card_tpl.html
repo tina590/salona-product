@@ -1,0 +1,221 @@
+<!-- @dsCard group="Foundations" height=980 subtitle="Quality Center · Master Quality Standards Registry v1.0.0 · subject to owner approval" -->
+<div id="qc" class="qc">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+.qc{__CSSVARS__;font-family:'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif;color:var(--text-primary);font-size:14px;line-height:22px;background:#fff}
+.qc *{box-sizing:border-box}.qc button,.qc select,.qc input,.qc textarea{font:inherit;color:inherit}
+.qc button:focus-visible,.qc select:focus-visible,.qc input:focus-visible,.qc textarea:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.qc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border-divider)}
+.qc-tabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--surface-functional);border-radius:8px;padding:2px}
+.qc-tabs button{border:0;background:transparent;padding:4px 9px;border-radius:6px;font-size:13px;line-height:20px;color:var(--text-secondary);cursor:pointer}
+.qc-tabs button[aria-pressed=true]{background:#fff;color:var(--text-primary);font-weight:600;box-shadow:0 0 0 1px var(--border-divider)}
+.qc-sub{color:var(--text-secondary);font-size:13px;line-height:20px}
+.qc-main{height:900px;overflow:auto;padding-top:12px;scrollbar-width:thin}
+.qc h2{font-size:18px;line-height:26px;font-weight:600;margin:4px 0 8px}.qc h3{font-size:13px;line-height:20px;font-weight:600;margin:16px 0 6px;color:var(--text-secondary)}
+.qc-t{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}.qc-t th{text-align:start;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--border-divider);padding:5px 6px;vertical-align:bottom;position:sticky;top:0;background:#fff}
+.qc-t td{border-bottom:1px solid var(--border-divider);padding:5px 6px;vertical-align:top}.qc-t td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qc-note{background:var(--surface-subtle);border:1px solid var(--border-divider);border-radius:8px;padding:8px 12px;font-size:13px;line-height:20px;margin-bottom:10px}
+.qc-b{font-size:12px;line-height:18px;border:1px solid var(--border-divider);border-radius:4px;padding:0 6px;white-space:nowrap;display:inline-block;margin:1px}
+.qc-b.nt{color:var(--text-secondary)}.qc-b.ok{border-color:var(--feedback-success);color:var(--feedback-success)}.qc-b.bad{border-color:var(--feedback-error);color:var(--feedback-error)}.qc-b.warn{border-color:var(--feedback-warning);color:var(--feedback-warning)}
+.qc-ctl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px;font-size:13px}.qc-ctl label{display:flex;gap:6px;align-items:center}
+.qc-ctl select,.qc-ctl input,.qc-f select,.qc-f input,.qc-f textarea{min-height:32px;border:1px solid var(--border-interactive);border-radius:6px;padding:0 8px;background:#fff;font-size:13px}
+.qc-f textarea{padding:6px 8px;min-height:56px;width:100%}
+.qc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.qc-m{border:1px solid var(--border-divider);border-radius:8px;padding:8px 12px}.qc-m .v{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}.qc-m .l{font-size:13px;line-height:20px}.qc-m .d{font-size:12px;line-height:18px;color:var(--text-secondary)}
+.qc-bar{height:6px;background:var(--surface-inactive);border-radius:3px;overflow:hidden;margin:4px 0}.qc-bar i{display:block;height:100%;background:var(--text-secondary)}
+.qc-btn{min-height:32px;border-radius:8px;border:0;background:var(--action-primary-bg);color:var(--text-on-action);font-weight:500;font-size:13px;padding:0 14px;cursor:pointer}
+.qc-btn.sec{background:#fff;box-shadow:inset 0 0 0 1px var(--border-interactive);color:var(--text-primary)}
+.qc-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.qc-dim td select{min-height:30px;border:1px solid var(--border-interactive);border-radius:6px;background:#fff;font-size:13px;max-width:150px}
+.qc-dim td input{min-height:30px;border:1px solid var(--border-interactive);border-radius:6px;padding:0 6px;font-size:13px;width:100%}
+.qc-res{border:1px solid var(--border-divider);border-radius:8px;padding:12px}.qc-res .big{font-size:28px;line-height:36px;font-weight:600;font-variant-numeric:tabular-nums}
+.qc-blk{border-inline-start:3px solid var(--feedback-error);padding:4px 10px;margin:6px 0;font-size:13px;line-height:20px}
+.qc-ok{border-inline-start:3px solid var(--feedback-success);padding:4px 10px;margin:6px 0;font-size:13px}
+.qc [lang=ar]{font-family:'IBM Plex Sans Arabic',sans-serif}
+.qc-muted{color:var(--text-muted)}.qc-btn:disabled{opacity:.45;cursor:default}.qc-pg{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+</style>
+<div class="qc-top"><div><b style="font-size:16px">Quality Center</b> <span class="qc-sub">REG-06 v1.0.0 · Ch10 methods · subject to owner approval</span></div>
+<div class="qc-tabs" role="toolbar" aria-label="Quality Center views" id="qc-tabs"></div></div>
+<div class="qc-main" id="qc-main"></div>
+<script>
+(()=>{
+const D=__DATA__;
+const $=s=>document.querySelector('#qc '+s), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=a=>a&&a.length?a.map(esc).join(', '):'—';
+const ar=s=>/[؀-ۿ]/.test(s)?`<span lang="ar" dir="rtl">${esc(s)}</span>`:esc(s);
+const badge=s=>{const c=/^(Pass|Executed|Corrected|Verified|Design approved)/.test(s)?'ok':/Fail|Blocked|Requires/.test(s)?'bad':/^P[01]/.test(s)?'bad':/^P2|Identified|Triaged|Open/.test(s)?'warn':'nt';return `<span class="qc-b ${c}">${esc(s)}</span>`};
+const tbl=(h,rows)=>`<table class="qc-t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const NOTICE=`<div class="qc-note"><b>Evidence notice.</b> No customer application, build or test environment is available. Implementation is Unknown and application verification is Not tested everywhere. Cards and mockups are design references (EV-02), never proof of working functionality. Nothing here is self-scored and this tool never approves.</div>`;
+// session state (never written back to the registers)
+const S={assess:[],defects:[],tests:[]};
+const VIEWS=[['ov','Overview'],['req','Requirements'],['cmp','Components'],['scr','Screens'],['jr','Journeys'],['as','Assess'],['pcs','Product Craft'],['a11y','Accessibility'],['tok','Tokens'],['def','Defects'],['tst','Tests'],['gate','Gates'],['pil','Pilot'],['conf','Conflicts'],['hist','History'],['self','Self-audit']];
+let view='ov';
+const tabs=$('#qc-tabs');VIEWS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=k;b.onclick=()=>go(k);tabs.appendChild(b)});
+function go(v){view=v;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));const m=$('#qc-main');m.innerHTML='';m.scrollTop=0;R[v](m)}
+
+// ---------- metrics derived from the records ----------
+function metrics(){
+  const q=D.req, cnt=(a,f)=>a.filter(f).length, open=d=>!['Closed','Verified'].includes(d.status);
+  const ex=D.tests.filter(t=>t.status=='Executed'), allDef=D.defects.concat(S.defects);
+  return [
+    ['Requirements recorded',q.length,q.length,'ID-led rows in Ch01–Ch10 plus G01–G10'],
+    ['Requirements approved',cnt(q,r=>r[4]=='Approved'),q.length,'Ch04 is Proposed (QC-11)'],
+    ['Requirements verified',cnt(q,r=>r[9]=='Pass'),q.length,'Verification Pass with evidence'],
+    ['Acceptance criteria verified',cnt(q,r=>r[1]=='Acceptance criterion'&&r[9]=='Pass'),cnt(q,r=>r[1]=='Acceptance criterion'),'All chapters'],
+    ['Requirements linked to a template',cnt(q,r=>r[6].length),q.length,'Via Ch06 NS and Ch08 AJ'],
+    ['Scenario tests executed',cnt(D.tests,t=>t.src!='Design Center'&&t.status=='Executed'),cnt(D.tests,t=>t.src!='Design Center'),'Approved scenario registers'],
+    ['Design Center checks passed',cnt(ex,t=>t.result=='Pass'),ex.length,'Design references only'],
+    ['Components verified',cnt(D.cmp,c=>c.verif=='Pass'),D.cmp.length,'REG-04'],
+    ['Components with interactive card',cnt(D.cmp,c=>c.ref=='Interactive card'),D.cmp.length,'Design reference, not implementation'],
+    ['Screens with an SQI score',cnt(D.scr,s=>s.sqi!='Not scored'),D.scr.length,'REG-05 screens'],
+    ['Screens with a mockup',cnt(D.scr,s=>s.mock!='—'),D.scr.length,'Mockups canvas'],
+    ['Journeys verified',cnt(D.jr,j=>j.status=='Pass'),D.jr.length,'Ch08 AJ-01–25'],
+    ['Release gates verified',cnt(D.gates,g=>g.status=='Pass'),D.gates.length,'Ch10 §24'],
+    ['Open defects',cnt(allDef,open),allDef.length,'Registered plus session drafts'],
+    ['Open P0/P1 defects',cnt(allDef,d=>open(d)&&/P[01]/.test(d.sev)),allDef.length,'Release blocking'],
+    ['Pilot areas assessed',cnt(D.pilot,p=>p.status!='Not assessed'),D.pilot.length,'Ch10 §36.2'],
+    ['Open quality conflicts',cnt(D.conf,c=>c.status=='Open'),D.conf.length,'QC register']];
+}
+const R={};
+R.ov=m=>{
+  const ms=metrics();
+  m.append(el(`<h2>Overview</h2>${NOTICE}<div class="qc-grid">${ms.map(([l,v,o,d])=>`<div class="qc-m"><div class="v">${v} <span class="qc-sub">of ${o}</span></div><div class="qc-bar"><i style="width:${o?Math.round(v/o*100):0}%"></i></div><div class="l">${l}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
+  <h3>Release decision</h3><div class="qc-blk">Not eligible. ${D.gates.filter(g=>g.status!='Pass').length} of ${D.gates.length} mandatory gates are not verified (Ch10 §24, §35.3).</div>
+  <h3>Readiness by resource (design, implementation and release kept separate)</h3>${tbl(['Resource','Status','Basis'],D.ready.map(r=>[esc(r[0]),badge(r[1]),esc(r[2])]))}
+  <h3>Assessment levels</h3>${tbl(['Level','Name','Scope'],D.levels.map(r=>r.map(esc)))}`));
+};
+// ---------- requirements ----------
+let RQ={q:'',ch:'',kind:'',page:0};
+R.req=m=>{
+  const kinds=[...new Set(D.req.map(r=>r[1]))].sort();
+  m.append(el(`<h2>Requirements and traceability</h2><div class="qc-ctl"><label>Search <input id="rq-q" value="${esc(RQ.q)}" placeholder="ID or text" style="width:220px"></label>
+  <label>Chapter <select id="rq-ch"><option value="">All</option>${D.chapters.map((t,i)=>`<option value="${i+1}" ${RQ.ch==i+1?'selected':''}>Ch${String(i+1).padStart(2,'0')} ${esc(t)}</option>`).join('')}</select></label>
+  <label>Kind <select id="rq-k"><option value="">All</option>${kinds.map(k=>`<option ${RQ.kind==k?'selected':''}>${esc(k)}</option>`).join('')}</select></label><span class="qc-sub" id="rq-n"></span></div><div id="rq-t"></div>`));
+  const draw=()=>{const q=RQ.q.toLowerCase();const rows=D.req.filter(r=>(!RQ.ch||r[10]==RQ.ch)&&(!RQ.kind||r[1]==RQ.kind)&&(!q||r[0].toLowerCase().includes(q)||r[2].toLowerCase().includes(q)));
+    const P=100,pg=Math.min(RQ.page,Math.max(0,Math.ceil(rows.length/P)-1));$('#rq-n').textContent=`${rows.length} of ${D.req.length}`;
+    $('#rq-t').innerHTML=tbl(['Key','Kind','Requirement','Source','Status','Registry','Templates','Journeys','Test','Verification','Defects'],rows.slice(pg*P,pg*P+P).map(r=>[`<b>${esc(r[0])}</b>`,esc(r[1]),ar(r[2])+(r[11]?` <span class="qc-sub">(${esc(r[11])})</span>`:''),esc(r[3]),badge(r[4]),esc(r[5]),J(r[6]),J(r[7]),esc(r[8]||'—'),badge(r[9]),J(r[12])]))+
+    `<div class="qc-pg"><button class="qc-btn sec" id="rq-p" ${pg==0?'disabled':''}>Previous</button><span>Page ${pg+1} of ${Math.max(1,Math.ceil(rows.length/P))}</span><button class="qc-btn sec" id="rq-nx" ${(pg+1)*P>=rows.length?'disabled':''}>Next</button></div>`;
+    $('#rq-p').onclick=()=>{RQ.page=pg-1;draw()};$('#rq-nx').onclick=()=>{RQ.page=pg+1;draw()}};
+  $('#rq-q').oninput=e=>{RQ.q=e.target.value;RQ.page=0;draw()};$('#rq-ch').onchange=e=>{RQ.ch=e.target.value;RQ.page=0;draw()};$('#rq-k').onchange=e=>{RQ.kind=e.target.value;RQ.page=0;draw()};draw();
+};
+R.cmp=m=>m.append(el(`<h2>Component quality (L1)</h2>${NOTICE}${tbl(['ID','Component','Source','Spec','Design reference','Used by templates','States','Implementation','Verification','Defects','Assess'],D.cmp.map(c=>[`<b>${esc(c.id)}</b>`,esc(c.name)+' · '+ar(c.ar),esc(c.src),badge(c.spec),esc(c.ref),J(c.used_by),c.states,esc(c.impl),badge(c.verif),J(c.defects),`<button class="qc-btn sec" data-as="cmp:${esc(c.id)}">Assess</button>`]))}`))&&bindAs(m);
+R.scr=m=>m.append(el(`<h2>Screen quality (L2)</h2>${NOTICE}<div class="qc-note">SQI is not scored for any screen: there is no application build, and rating my own mockups would be self-approval (Ch10 §20).</div>${tbl(['Screen','Name','Module','Template','ID source','Mockup','Design','Implementation','SQI','Defects','Assess'],D.scr.map(s=>[`<b>${esc(s.id)}</b>`,esc(s.en)+' · '+ar(s.ar),esc(s.module),esc(s.tp),esc(s.id_src),esc(s.mock),esc(s.design),esc(s.impl),badge(s.sqi),J(s.defects),`<button class="qc-btn sec" data-as="scr:${esc(s.id)}">Assess</button>`]))}`))&&bindAs(m);
+R.jr=m=>{m.append(el(`<h2>Journey quality (L3)</h2>${NOTICE}${tbl(['ID','Journey','Priority','Templates (proposed)','Screens','NS scenarios','Status','Assess'],D.jr.map(j=>[`<b>${esc(j.id)}</b>`,esc(j.name),esc(j.priority),J(j.templates),J(j.screens),J(j.ns),badge(j.status),`<button class="qc-btn sec" data-as="jr:${esc(j.id)}">Assess</button>`]))}<h3>Interruptions to test on every Critical journey</h3>${tbl(['Condition','Governing scenario'],D.interrupt.map(r=>r.map(esc)))}`));bindAs(m)};
+function bindAs(m){m.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{const[l,i]=b.dataset.as.split(':');A.level=l;A.item=i;go('as')});return true}
+
+// ---------- scoring (Ch10 §23 SQI and §18 PCS) ----------
+// dims: [{id,weight}], ent: {id:{r:1..5|'na'|'nv'|'bl', ev:'', why:''}}
+function score(dims,ent){
+  const app=dims.filter(d=>(ent[d.id]||{}).r!=='na');
+  const naNoReason=dims.filter(d=>(ent[d.id]||{}).r==='na'&&!((ent[d.id]||{}).why||'').trim()).map(d=>d.id);
+  const W=app.reduce((s,d)=>s+d.weight,0);
+  let got=0,rated=0;const unv=[],noev=[];
+  for(const d of app){const e=ent[d.id]||{},w=W?d.weight*100/W:0;
+    if(typeof e.r==='number'&&e.r>=1&&e.r<=5){if(!(e.ev||'').trim()){noev.push(d.id);unv.push(d.id);continue}got+=e.r/5*w;rated+=w}else unv.push(d.id)}
+  const complete=app.length>0&&unv.length==0&&naNoReason.length==0;
+  return {complete,score:Math.round(got*10)/10,ratedWeight:Math.round(rated*10)/10,maxPossible:Math.round((got+(100-rated))*10)/10,unverified:unv,noEvidence:noev,naNoReason,redistributed:W?Math.round(10000/W)/100:0,applicable:app.length};
+}
+const band=(s,b)=>b.find(x=>s>=x[0])[1];
+// ---------- assessment tool ----------
+const A={level:'scr',item:'',kind:'sqi',build:'',env:'',reviewer:'',ent:{}};
+R.as=m=>{
+  const items={scr:D.scr.map(s=>[s.id,s.en]),cmp:D.cmp.map(c=>[c.id,c.name]),jr:D.jr.map(j=>[j.id,j.name])}[A.level];
+  if(!A.item)A.item=items[0][0];
+  const dims=A.kind=='sqi'?D.sqi.dims:D.pcs.dims;
+  m.append(el(`<h2>Assessment tool</h2><div class="qc-note">Ratings stay in this browser session and export as JSON for review. A rating without an evidence reference is treated as Not verified. N/A needs a reason; its weight is redistributed proportionally (Ch10 §23.2). This tool records; it never approves.</div>
+  <div class="qc-ctl qc-f"><label>Level <select id="as-l"><option value="scr">Screen (L2)</option><option value="cmp">Component (L1)</option><option value="jr">Journey (L3)</option></select></label>
+  <label>Item <select id="as-i">${items.map(([i,n])=>`<option value="${esc(i)}">${esc(i)} · ${esc(n)}</option>`).join('')}</select></label>
+  <label>Method <select id="as-k"><option value="sqi">Screen Quality Index (§23)</option><option value="pcs">Product Craft Score (§18)</option></select></label></div>
+  <div class="qc-ctl qc-f"><label>Build <input id="as-b" placeholder="required, e.g. app build id" value="${esc(A.build)}"></label><label>Environment <input id="as-e" placeholder="device, OS, language" value="${esc(A.env)}"></label><label>Reviewer <input id="as-r" placeholder="authorized reviewer" value="${esc(A.reviewer)}"></label></div>
+  <div class="qc-two"><div><table class="qc-t qc-dim"><thead><tr><th>Dimension</th><th>Weight</th><th>Rating</th><th>Evidence reference / N/A reason</th></tr></thead><tbody>${dims.map(d=>{const e=A.ent[d.id]||{};return `<tr><td><b>${d.id}</b> ${esc(d.name)}</td><td class="n">${d.weight}</td><td><select data-d="${d.id}"><option value="nv">Not verified</option>${(A.kind=='sqi'?D.sqi.ratings:D.pcs.ratings).map(([n,l])=>`<option value="${n}" ${e.r===n?'selected':''}>${n} · ${esc(l)}</option>`).join('')}<option value="na" ${e.r=='na'?'selected':''}>Not applicable</option><option value="bl" ${e.r=='bl'?'selected':''}>Blocked</option></select></td><td><input data-e="${d.id}" value="${esc(e.r=='na'?e.why||'':e.ev||'')}" placeholder="${e.r=='na'?'reason (required)':'EV-type: reference'}"></td></tr>`}).join('')}</tbody></table>
+  <div class="qc-ctl" style="margin-top:10px"><button class="qc-btn" id="as-save">Record assessment</button><button class="qc-btn sec" id="as-def">Draft a defect</button><button class="qc-btn sec" id="as-tst">Record a test</button><button class="qc-btn sec" id="as-x">Export session JSON</button><button class="qc-btn sec" id="as-c">Clear ratings</button></div><div id="as-form"></div></div>
+  <div><div class="qc-res" id="as-res"></div><h3>Session records</h3><div id="as-log" class="qc-sub"></div></div></div>`));
+  $('#as-l').value=A.level;$('#as-i').value=A.item;$('#as-k').value=A.kind;
+  $('#as-l').onchange=e=>{A.level=e.target.value;A.item='';A.ent={};go('as')};$('#as-i').onchange=e=>{A.item=e.target.value;A.ent={};upd()};$('#as-k').onchange=e=>{A.kind=e.target.value;A.ent={};go('as')};
+  ['b','e','r'].forEach(k=>$('#as-'+k).oninput=e=>{A[{b:'build',e:'env',r:'reviewer'}[k]]=e.target.value;upd()});
+  m.querySelectorAll('[data-d]').forEach(s=>s.onchange=()=>{const id=s.dataset.d,v=s.value;const e=A.ent[id]=A.ent[id]||{};e.r=/^\d$/.test(v)?+v:v;const inp=m.querySelector(`[data-e="${id}"]`);inp.placeholder=v=='na'?'reason (required)':'EV-type: reference';inp.value=v=='na'?e.why||'':e.ev||'';upd()});
+  m.querySelectorAll('[data-e]').forEach(i=>i.oninput=()=>{const id=i.dataset.e,e=A.ent[id]=A.ent[id]||{r:'nv'};if(e.r=='na')e.why=i.value;else e.ev=i.value;upd()});
+  $('#as-save').onclick=()=>{const r=calc();S.assess.push({level:A.level,item:A.item,method:A.kind,build:A.build,env:A.env,reviewer:A.reviewer,ratings:JSON.parse(JSON.stringify(A.ent)),result:r.res,blockers:r.blk,decision:'Recorded for authorized review — not approved',at:new Date().toISOString()});upd()};
+  $('#as-c').onclick=()=>{A.ent={};go('as')};
+  $('#as-x').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='salona-quality-session.json';a.click()};
+  $('#as-def').onclick=()=>{$('#as-form').innerHTML=`<h3>Draft defect (session only)</h3><div class="qc-f" style="display:grid;gap:6px"><select id="df-s">${D.sev.map(s=>`<option value="${s[0]}">${s[0]} ${esc(s[1])} · ${esc(s[3])}</option>`).join('')}</select><select id="df-c">${D.classes.map(c=>`<option>${c[0]}</option>`).join('')}</select><textarea id="df-d" placeholder="Description, expected, actual, reproduction"></textarea><input id="df-ev" placeholder="Evidence reference (required)"><button class="qc-btn" id="df-ok">Add draft defect</button></div>`;
+    $('#df-ok').onclick=()=>{const ev=$('#df-ev').value.trim(),de=$('#df-d').value.trim();if(!ev||!de){$('#df-ev').placeholder='Evidence and description are required';return}
+      S.defects.push({id:'DRAFT-'+String(S.defects.length+1).padStart(3,'0'),sev:$('#df-s').value,cls:[$('#df-c').value],desc:de,ev,item:A.item,build:A.build||'—',status:'Identified'});$('#as-form').innerHTML='';upd()}};
+  $('#as-tst').onclick=()=>{$('#as-form').innerHTML=`<h3>Record a test (session only)</h3><div class="qc-f" style="display:grid;gap:6px"><input id="ts-t" placeholder="Test or scenario ID, e.g. TST-Ch06-NS-01"><select id="ts-r"><option>Pass</option><option>Fail</option><option>Blocked</option></select><input id="ts-ev" placeholder="Evidence reference (required)"><button class="qc-btn" id="ts-ok">Add test record</button></div>`;
+    $('#ts-ok').onclick=()=>{const ev=$('#ts-ev').value.trim();if(!ev||!A.build.trim()){$('#ts-ev').placeholder='Evidence and a build are required';return}S.tests.push({test:$('#ts-t').value,result:$('#ts-r').value,evidence:ev,build:A.build,env:A.env,item:A.item});$('#as-form').innerHTML='';upd()}};
+  upd();
+};
+function blockers(){
+  const b=[];const item=A.item;
+  if(!A.build.trim())b.push('No build identified: results cannot be attributed (Ch10 §26.5).');
+  if(!A.reviewer.trim())b.push('No authorized reviewer named (Ch10 §20).');
+  const defs=D.defects.concat(S.defects).filter(d=>(d.screen==item||d.item==item||(d.comp||'').includes(item))&&!['Closed','Verified'].includes(d.status));
+  defs.filter(d=>/P[01]/.test(d.sev)).forEach(d=>b.push(`Open ${d.sev} defect ${d.id} blocks release whatever the score (Ch10 §25.1).`));
+  const ng=D.gates.filter(g=>g.status!='Pass').length;if(ng)b.push(`${ng} of 10 mandatory release gates are not verified (Ch10 §24).`);
+  return {b,defs};
+}
+function calc(){
+  const dims=A.kind=='sqi'?D.sqi.dims:D.pcs.dims,bands=A.kind=='sqi'?D.sqi.bands:D.pcs.bands,res=score(dims,A.ent),{b,defs}=blockers();
+  return {res,blk:b,defs,bands};
+}
+function upd(){
+  const {res,blk,defs,bands}=calc(),r=$('#as-res');if(!r)return;
+  r.innerHTML=`<div class="qc-sub">${A.kind=='sqi'?'Screen Quality Index':'Product Craft Score'} · ${esc(A.item)}</div>
+  <div class="big">${res.complete?res.score:'Incomplete'}</div>
+  <div class="qc-sub">${res.complete?`${esc(band(res.score,bands))} · target 90`:`Scored ${res.score} on ${res.ratedWeight} of 100 redistributed weight. Highest possible ${res.maxPossible}.`}</div>
+  <div class="qc-bar"><i style="width:${res.ratedWeight}%"></i></div>
+  <div class="qc-sub">Applicable dimensions ${res.applicable}; weights scaled ×${res.redistributed}${res.redistributed!=1?' after N/A redistribution':''}.</div>
+  ${res.unverified.length?`<div class="qc-blk">Not verified: ${res.unverified.join(', ')}. These are never counted as passed.</div>`:''}
+  ${res.noEvidence.length?`<div class="qc-blk">Rated without evidence (treated as Not verified): ${res.noEvidence.join(', ')}.</div>`:''}
+  ${res.naNoReason.length?`<div class="qc-blk">Not applicable without a reason: ${res.naNoReason.join(', ')}.</div>`:''}
+  <h3>Blockers</h3>${blk.map(x=>`<div class="qc-blk">${esc(x)}</div>`).join('')||'<div class="qc-ok">No blockers recorded.</div>'}
+  <h3>Linked defects</h3>${defs.map(d=>`${badge(d.sev)} ${esc(d.id)} ${esc(d.desc).slice(0,90)}`).join('<br>')||'<span class="qc-sub">None</span>'}
+  <h3>Decision</h3><div class="qc-note">This tool does not approve. Approval is an authorized owner decision recorded through Ch10 §35.</div>`;
+  const lg=$('#as-log');if(lg)lg.innerHTML=`${S.assess.length} assessments · ${S.defects.length} draft defects · ${S.tests.length} test records (this session only)`+S.assess.map(a=>`<br>${esc(a.item)} ${a.method.toUpperCase()}: ${a.result.complete?a.result.score:'Incomplete'} · ${esc(a.decision)}`).join('');
+}
+R.pcs=m=>m.append(el(`<h2>Product Craft Score (Ch10 §18)</h2><div class="qc-note">No Product Craft assessment is recorded. Use the Assess view with method Product Craft Score; an authorized reviewer other than the designer rates each dimension with evidence.</div>${tbl(['ID','Dimension','Weight','Rating'],D.pcs.dims.map(d=>[d.id,esc(d.name),d.weight,badge('Not rated')]))}<h3>Bands</h3>${tbl(['Score ≥','Band'],D.pcs.bands.map(r=>r.map(esc)))}<h3>Anti-generic checklist (prohibited patterns)</h3>${tbl(['Key','Pattern','Source'],D.req.filter(r=>r[1]=='Prohibited pattern').map(r=>[esc(r[0]),esc(r[2]),esc(r[3])]))}`));
+R.a11y=m=>m.append(el(`<h2>Accessibility verification</h2><div class="qc-note">Target WCAG 2.2 AA (Ch08). Only registry contrast has been computed. Automated checks are never accessibility certification.</div>${tbl(['ID','Release-blocking condition (Ch08 §17.3)','Status'],D.rb.map(r=>[esc(r.id),esc(r.text),badge('Not tested')]))}<h3>Ch08 acceptance criteria</h3>${tbl(['Key','Criterion','Verification'],D.req.filter(r=>r[10]==8&&r[1]=='Acceptance criterion').map(r=>[esc(r[0]),esc(r[2]),badge(r[9])]))}`));
+R.tok=m=>m.append(el(`<h2>Token compliance</h2><div class="qc-note">Static audit of design-reference files by the REG-03 validator. Application token compliance is Not tested.</div>${tbl(['Scope','Lengths found','Off-scale','Share off-scale','Source'],D.tok.map(r=>[esc(r[0]),`<span class="n">${r[1]}</span>`,r[2],`${r[2]} of ${r[1]}`,esc(r[3])]))}<p class="qc-sub">Ten component cards also hardcode Ch02 v1.0 hex values (DEF-0003).</p>`));
+R.def=m=>{const all=D.defects.concat(S.defects);m.append(el(`<h2>Defects</h2><div class="qc-note">Found in design references and documentation. None is an application defect, because the application was not available.</div>${tbl(['ID','Severity','Class','Screen / component','Description','Root cause','Status','Retest'],all.map(d=>[`<b>${esc(d.id)}</b>`,badge(d.sev),J(d.cls),esc((d.screen||d.item||'')+' '+(d.comp||'')),esc(d.desc),esc(d.root||'—'),badge(d.status),esc(d.retest||'—')]))}<h3>Severity</h3>${tbl(['Severity','Name','Definition','Release effect'],D.sev.map(r=>r.map(esc)))}<h3>Correction workflow</h3><ol>${D.workflow.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`))};
+let TP=0;R.tst=m=>{m.append(el(`<h2>Tests</h2><div class="qc-note">Executed tests are Design Center checks. Scenario tests are registered from the approved scenario registers and are Not executed; none is marked passed.</div><h3>Executed</h3>${tbl(['ID','Test','Environment','Result','Evidence'],D.tests.filter(t=>t.status=='Executed').map(t=>[esc(t.id),esc(t.title),esc(t.env),badge(t.result),esc(t.evidence)]))}<h3>Registered, not executed (${D.tests.filter(t=>t.status!='Executed').length})</h3><div id="ts-l"></div>`));
+  const rows=D.tests.filter(t=>t.status!='Executed'),P=60,draw=()=>{$('#ts-l').innerHTML=tbl(['ID','Scenario','Level','Templates','Status'],rows.slice(TP*P,TP*P+P).map(t=>[esc(t.id),ar(t.title),esc(t.level),J(t.templates),badge(t.status)]))+`<div class="qc-pg"><button class="qc-btn sec" id="tp-p" ${TP==0?'disabled':''}>Previous</button>Page ${TP+1} of ${Math.ceil(rows.length/P)}<button class="qc-btn sec" id="tp-n" ${(TP+1)*P>=rows.length?'disabled':''}>Next</button></div>`;$('#tp-p').onclick=()=>{TP--;draw()};$('#tp-n').onclick=()=>{TP++;draw()}};draw()};
+R.gate=m=>m.append(el(`<h2>Release gates (Ch10 §24)</h2><div class="qc-blk">Release decision: not eligible. A failed or unverified mandatory gate blocks release regardless of SQI or Product Craft scores.</div>${tbl(['Gate','Requirement','Linked RB (proposed, QC-13)','Status','Evidence'],D.gates.map(g=>[`<b>${esc(g.id)}</b>`,esc(g.text),J(g.rb),badge(g.status),esc(g.evidence)]))}<h3>Release readiness checklist (Ch10 §35.2)</h3>${tbl(['ID','Item','Status'],D.rr.map(r=>[esc(r.id),esc(r.text),badge('Not verified')]))}<h3>Readiness statuses</h3>${tbl(['Status','Ch10 source'],D.readiness.map(r=>r.map(esc)))}`));
+R.pil=m=>m.append(el(`<h2>Five-salon pilot readiness (Ch10 §36.2)</h2><div class="qc-note">No pilot scope, salons, environment or data were provided. Every area is Not assessed. No salon or customer data is shown.</div>${tbl(['Area','Requirement','Status'],D.pilot.map(p=>[esc(p.area),esc(p.required),badge(p.status)]))}`));
+R.conf=m=>m.append(el(`<h2>Quality conflicts</h2>${tbl(['ID','Topic','Conflict','Handling','Status'],D.conf.map(c=>[`<b>${esc(c.id)}</b>`,esc(c.topic),esc(c.conflict),esc(c.handling),badge(c.status)]))}<h3>Brief statuses mapped to Ch10 §23.5</h3>${tbl(['Brief status','Recorded as','Rule'],D.smap.map(r=>r.map(esc)))}<h3>Evidence types</h3>${tbl(['ID','Type','Ch10 §26.4 source'],D.evidence.map(r=>r.map(esc)))}`));
+R.hist=m=>m.append(el(`<h2>Change history</h2>${tbl(['Version','Date','Change'],D.hist.map(r=>r.map(esc)))}`));
+// ---------- self-audit: calculation and data checks run in the page ----------
+function selfAudit(){
+  const T=[],ok=(n,c)=>T.push([n,!!c]);const sq=D.sqi.dims,pc=D.pcs.dims;
+  const all=(v,ev='EV-03: x')=>Object.fromEntries(sq.map(d=>[d.id,{r:v,ev}]));
+  ok('SQI weights sum to 100',sq.reduce((s,d)=>s+d.weight,0)==100);
+  ok('PCS weights sum to 100',pc.reduce((s,d)=>s+d.weight,0)==100);
+  ok('All ratings 5 with evidence = 100',score(sq,all(5)).score==100&&score(sq,all(5)).complete);
+  ok('All ratings 3 with evidence = 60',score(sq,all(3)).score==60);
+  ok('All ratings 5 without evidence are not complete',!score(sq,all(5,'')).complete&&score(sq,all(5,'')).score==0);
+  const na=all(4);na['QA-11']={r:'na',why:'No commercial content on this screen'};const s1=score(sq,na);
+  ok('N/A redistributes weight (all 4 → 80)',s1.score==80&&s1.complete&&s1.applicable==11);
+  const na2=all(4);na2['QA-11']={r:'na',why:''};ok('N/A without reason blocks completion',!score(sq,na2).complete);
+  const nv=all(5);nv['QA-10']={r:'nv'};const s2=score(sq,nv);ok('Unverified dimension keeps result Incomplete',!s2.complete&&s2.unverified.includes('QA-10')&&s2.score==90);
+  const bl=all(5);bl['QA-01']={r:'bl'};ok('Blocked dimension is not counted as passed',!score(sq,bl).complete);
+  ok('Mixed ratings computed with Ch10 formula',(()=>{const e=all(5);e['QA-01'].r=1;return score(sq,e).score==88})());
+  ok('Band 90 = Quality target achieved',band(90,D.sqi.bands)=='Quality target achieved');
+  ok('Band 89.9 = Refinement required',band(89.9,D.sqi.bands)=='Refinement required');
+  ok('Gates block even with a perfect score',D.gates.some(g=>g.status!='Pass')?(()=>{const o=A.build;A.build='x';const b=blockers().b;A.build=o;return b.some(x=>/gates/.test(x))})():true);
+  ok('No requirement marked verified without evidence',D.req.every(r=>r[9]!='Pass'));
+  ok('No scenario test marked executed or passed',D.tests.filter(t=>t.src!='Design Center').every(t=>t.status=='Not executed'&&t.result=='—'));
+  ok('No screen carries an SQI score',D.scr.every(s=>s.sqi=='Not scored'));
+  ok('Every metric has a denominator',metrics().every(m=>typeof m[2]=='number'&&m[2]>0));
+  ok('Requirement keys are unique',new Set(D.req.map(r=>r[0])).size==D.req.length);
+  ok('Test IDs are unique',new Set(D.tests.map(t=>t.id)).size==D.tests.length);
+  ok('25 journeys and 10 gates present',D.jr.length==25&&D.gates.length==10);
+  ok('Journey templates resolve in REG-05',D.jr.every(j=>j.templates.every(t=>D.tpids.includes(t))));
+  ok('Recorded assessments never carry an approval',S.assess.every(a=>/not approved/.test(a.decision)));
+  return T;
+}
+R.self=m=>{const T=selfAudit();window.__qcSelf=T;m.append(el(`<h2>Self-audit of the Quality Center (§48)</h2><div class="qc-note">These checks run in this page against its own calculation and data. They show the tool behaves as specified; they are not an independent review of REG-06.</div><p><b>${T.filter(t=>t[1]).length} of ${T.length} checks pass.</b></p>${tbl(['Check','Result'],T.map(([n,p])=>[esc(n),badge(p?'Pass':'Fail')]))}<h3>Build checks (generator)</h3>${tbl(['Check','Result'],D.buildchecks.map(([n,p])=>[esc(n),badge(p)]))}`))};
+window.__qcGo=(v,o)=>{if(o)Object.assign(A,o);go(v)};window.__qcSelfAudit=selfAudit;
+go('ov');
+})();
+</script>
+</div>

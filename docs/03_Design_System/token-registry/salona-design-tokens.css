@@ -1,0 +1,362 @@
+/* SALONA Master Design Token Registry (REG-03) v1.0.0, 2026-12-14. Subject to final owner approval.
+   Generated from generator/tok_data.py. Do not edit by hand.
+   Colour tokens: salona-colour-tokens.css (REG-01). Typography: salona-typography-tokens.css (REG-02).
+   Status in comments: provisional = Ch04 still 'Proposed for approval' (TK-D01); open = owner decision needed.
+   Use logical properties (padding-inline, margin-block, inset-inline-start) with these tokens. */
+:root {
+
+  /* ---------- primitive ---------- */
+  --space-0: 0; /* provisional */
+  --space-2: 2px; /* provisional */
+  --space-4: 4px; /* provisional */
+  --space-8: 8px; /* provisional */
+  --space-12: 12px; /* provisional */
+  --space-16: 16px; /* provisional */
+  --space-20: 20px; /* provisional */
+  --space-24: 24px; /* provisional */
+  --space-32: 32px; /* provisional */
+  --space-40: 40px; /* provisional */
+  --space-48: 48px; /* provisional */
+  --space-64: 64px; /* provisional */
+  --size-4: 4px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-26: 26px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-52: 52px;
+  --size-56: 56px;
+  --size-60: 60px;
+  --size-64: 64px;
+  --size-80: 80px; /* provisional */
+  --size-72: 72px;
+  --size-96: 96px;
+  --size-100: 100px;
+  --size-160: 160px; /* provisional */
+  --size-180: 180px;
+  --size-260: 260px;
+  --size-360: 360px;
+  --size-480: 480px; /* provisional */
+  --size-560: 560px; /* provisional */
+  --size-640: 640px; /* provisional */
+  --size-720: 720px; /* provisional */
+  --size-1200: 1200px; /* provisional */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-image: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-sheet: 24px;
+  --radius-circle: 50%;
+  --radius-pill: 9999px;
+  --border-width-0: 0;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --shadow-none: none;
+  --shadow-low: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-high: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --opacity-scrim: 0.4; /* open */
+  --duration-instant: 0ms;
+  --duration-micro: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 200ms;
+  --duration-medium: 260ms;
+  --duration-extended: 320ms;
+  --duration-display-toast: 3000ms;
+  --duration-display-loading-delay: 150ms;
+  --duration-display-spinner-cycle: 1000ms;
+  --ease-linear: linear;
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --breakpoint-standard: 360px; /* provisional */
+  --breakpoint-medium: 600px; /* provisional */
+  --breakpoint-expanded: 840px; /* provisional */
+  --breakpoint-wide: 1200px; /* provisional */
+  --viewport-test-320: 320px; /* provisional */
+  --viewport-test-360: 360px; /* provisional */
+  --viewport-test-390: 390px; /* provisional */
+  --viewport-test-430: 430px; /* provisional */
+  --viewport-test-600: 600px; /* provisional */
+  --viewport-test-768: 768px; /* provisional */
+  --viewport-test-1024: 1024px; /* provisional */
+  --viewport-test-1440: 1440px; /* provisional */
+  --aspect-listing: 4 / 3;
+  --aspect-cover: 16 / 9;
+  --aspect-gallery: 4 / 3;
+  --aspect-square: 1 / 1;
+  --icon-stroke: 1.75;
+  --icon-viewbox: 24;
+  --layer-base: 0; /* proposed */
+  --layer-content: 1; /* proposed */
+  --layer-sticky: 100; /* proposed */
+  --layer-navigation: 200; /* proposed */
+  --layer-floating: 300; /* proposed */
+  --layer-overlay: 400; /* proposed */
+  --layer-modal: 500; /* proposed */
+  --layer-notification: 600; /* proposed */
+  --touch-ios: 44pt; /* external */
+  --touch-android: 48dp; /* external */
+  --touch-wcag-min: 24px; /* external */
+  --focus-offset: 2px;
+  --focus-scroll-clearance: 16px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --grid-columns-mobile: 4; /* provisional */
+  --grid-columns-tablet: 8; /* provisional */
+  --grid-columns-wide: 12; /* provisional */
+
+  /* ---------- semantic ---------- */
+  --space-text-related: var(--space-4); /* provisional */
+  --space-icon-label: var(--space-8); /* provisional */
+  --space-inline: var(--space-8); /* provisional */
+  --space-label-field: var(--space-8); /* provisional */
+  --space-field-helper: var(--space-4); /* provisional */
+  --space-group-compact: var(--space-12); /* provisional */
+  --space-group-standard: var(--space-16); /* provisional */
+  --space-section: var(--space-24); /* provisional */
+  --space-section-major: var(--space-32); /* provisional */
+  --space-form-field-gap: var(--space-16); /* provisional */
+  --space-nav-icon-label: var(--space-4); /* provisional */
+  --layout-margin-narrow: var(--space-12); /* provisional */
+  --layout-margin-standard: var(--space-16); /* provisional */
+  --layout-margin-large: var(--space-16); /* provisional */
+  --layout-margin-tablet: var(--space-24); /* provisional */
+  --layout-margin-desktop: var(--space-32); /* provisional */
+  --layout-gutter-mobile: var(--space-12); /* provisional */
+  --layout-gutter-tablet: var(--space-16); /* provisional */
+  --layout-gutter-wide: var(--space-24); /* provisional */
+  --layout-content-auth: var(--size-480); /* provisional */
+  --layout-content-form: var(--size-560); /* provisional */
+  --layout-content-booking: var(--size-640); /* provisional */
+  --layout-content-reading: var(--size-720); /* provisional */
+  --layout-content-wide: var(--size-1200); /* provisional */
+  --layout-discovery-min-column: var(--size-160); /* provisional */
+  --radius-role-control: var(--radius-md);
+  --radius-role-control-sm: var(--radius-sm);
+  --radius-role-image: var(--radius-image);
+  --radius-role-container: var(--radius-lg);
+  --radius-role-dialog: var(--radius-xl);
+  --radius-role-sheet: var(--radius-sheet);
+  --radius-role-avatar: var(--radius-circle);
+  --radius-role-toggle: var(--radius-pill);
+  --radius-role-checkbox: var(--radius-xs);
+  --border-divider: var(--border-width-1);
+  --border-structural: var(--border-width-1);
+  --border-interactive: var(--border-width-1);
+  --border-selected: var(--border-width-2);
+  --border-focus: var(--border-width-2);
+  --border-error: var(--border-width-1);
+  --elevation-flat: var(--shadow-none);
+  --elevation-popover: var(--shadow-medium);
+  --elevation-toast: var(--shadow-medium);
+  --elevation-dialog: var(--shadow-high);
+  --elevation-sticky: var(--shadow-low);
+  --motion-selection: 120ms;
+  --motion-focus: var(--duration-micro);
+  --motion-press: var(--duration-micro);
+  --motion-toggle: var(--duration-fast);
+  --motion-icon: var(--duration-fast);
+  --motion-expand: var(--duration-standard);
+  --motion-collapse: var(--duration-standard);
+  --motion-sheet-enter: var(--duration-medium);
+  --motion-sheet-exit: var(--duration-standard);
+  --motion-dialog-enter: var(--duration-standard);
+  --motion-dialog-exit: var(--duration-fast);
+  --motion-popover-enter: var(--duration-fast);
+  --motion-popover-exit: var(--duration-micro);
+  --motion-screen: var(--duration-medium);
+  --motion-toast-enter: var(--duration-fast);
+  --motion-feedback-inline: var(--duration-fast);
+  --touch-target: var(--size-48);
+  --focus-width: var(--border-width-2);
+  --focus-ring-offset: var(--focus-offset);
+  --safe-area-footer: var(--safe-area-bottom);
+
+  /* ---------- component ---------- */
+  --button-height-sm: var(--size-32);
+  --button-padding-sm: var(--space-12);
+  --button-sm-padding-block: 6px; /* open 6 is not on the Ch04 spacing scale (TK-D03) */
+  --button-sm-radius: var(--radius-role-control-sm);
+  --button-sm-icon: var(--size-16);
+  --button-height-md: var(--size-40);
+  --button-padding-md: var(--space-16);
+  --button-md-padding-block: var(--space-8);
+  --button-md-radius: var(--radius-role-control);
+  --button-md-icon: var(--size-20);
+  --button-height-primary: var(--size-48);
+  --button-padding-primary: var(--space-20);
+  --button-primary-padding-block: var(--space-12);
+  --button-primary-radius: var(--radius-role-control);
+  --button-primary-icon: var(--size-20);
+  --button-height-lg: var(--size-52);
+  --button-padding-lg: var(--space-24);
+  --button-lg-padding-block: var(--space-12);
+  --button-lg-radius: var(--radius-role-control);
+  --button-lg-icon: var(--size-20);
+  --button-icon-gap: var(--space-icon-label);
+  --footer-margin-inline: var(--layout-margin-standard);
+  --footer-padding-top: var(--space-12);
+  --footer-padding-bottom: calc(var(--space-12) + var(--safe-area-bottom));
+  --footer-elevation: var(--elevation-sticky);
+  --input-height-sm: var(--size-40);
+  --input-height-default: var(--size-48);
+  --input-height-lg: var(--size-52);
+  --input-radius: var(--radius-role-control);
+  --input-padding-inline: var(--space-12);
+  --input-label-gap: var(--space-label-field);
+  --input-helper-gap: var(--space-field-helper);
+  --input-border: var(--border-interactive);
+  --input-border-focus: var(--border-focus);
+  --textarea-min-height: var(--size-96);
+  --search-height: var(--size-44);
+  --search-radius: var(--radius-role-image);
+  --chip-height: var(--size-32);
+  --chip-height-comfortable: var(--size-36);
+  --chip-radius: var(--radius-role-control-sm);
+  --chip-padding-inline: var(--space-12);
+  --chip-gap: var(--space-inline);
+  --chip-icon: var(--size-16);
+  --checkbox-size: var(--size-20);
+  --checkbox-radius: var(--radius-role-checkbox);
+  --checkbox-check: var(--size-16);
+  --radio-size: var(--size-20);
+  --radio-indicator-size: var(--size-10);
+  --toggle-width: var(--size-44);
+  --toggle-height: var(--size-26);
+  --toggle-thumb-size: var(--size-20);
+  --toggle-radius: var(--radius-role-toggle);
+  --segment-height: var(--size-40);
+  --segment-radius: var(--radius-role-control);
+  --segment-selected-radius: var(--radius-role-control-sm);
+  --date-tile-min-height: var(--size-56);
+  --date-tile-radius: var(--radius-role-control);
+  --time-slot-min-height: var(--size-40);
+  --time-slot-radius: var(--radius-role-control);
+  --time-slot-gap: var(--space-inline);
+  --badge-min-size: var(--size-16);
+  --card-radius: var(--radius-role-container);
+  --card-padding: var(--space-16);
+  --card-shadow: var(--elevation-flat);
+  --list-row-min-height: var(--size-48);
+  --list-row-padding-block: var(--space-12);
+  --service-row-min-height: var(--size-64);
+  --service-row-padding-block: var(--space-12);
+  --service-row-thumb: var(--size-72);
+  --service-row-gap: var(--space-inline);
+  --service-action-visual-size: var(--size-32);
+  --service-row-action-radius: var(--radius-role-control-sm);
+  --salon-image-radius: var(--radius-role-image);
+  --salon-image-ratio: var(--aspect-listing);
+  --salon-grid-gap: var(--space-12);
+  --salon-search-image-size: var(--size-100);
+  --specialist-row-min-height: var(--size-64);
+  --specialist-avatar-size: var(--size-48);
+  --icon-size-xs: var(--size-12);
+  --icon-size-sm: var(--size-16);
+  --icon-size-md: var(--size-20);
+  --icon-size-lg: var(--size-24);
+  --icon-size-xl: var(--size-32);
+  --icon-size-display: var(--size-48);
+  --sheet-radius: var(--radius-role-sheet);
+  --sheet-padding: var(--space-16);
+  --sheet-section-gap: var(--space-section);
+  --sheet-handle-width: var(--size-32);
+  --sheet-handle-height: var(--size-4);
+  --sheet-elevation: var(--elevation-flat);
+  --sheet-motion-enter: var(--motion-sheet-enter);
+  --sheet-motion-exit: var(--motion-sheet-exit);
+  --modal-max-width: var(--size-360);
+  --modal-screen-gap: var(--space-24);
+  --modal-padding: var(--space-24);
+  --modal-radius: var(--radius-role-dialog);
+  --dialog-elevation: var(--elevation-dialog);
+  --dialog-motion-enter: var(--motion-dialog-enter);
+  --dialog-motion-exit: var(--motion-dialog-exit);
+  --popover-min-width: var(--size-180);
+  --popover-max-width: var(--size-260);
+  --popover-radius: var(--radius-role-container);
+  --popover-padding: var(--space-8);
+  --popover-row-min-height: var(--size-44);
+  --popover-elevation: var(--elevation-popover);
+  --toast-radius: var(--radius-role-control);
+  --toast-padding-inline: var(--space-16);
+  --toast-padding-block: var(--space-12);
+  --toast-duration: var(--duration-display-toast);
+  --navigation-bottom-height: var(--size-60);
+  --nav-bottom-icon: var(--size-24);
+  --nav-bottom-icon-label: var(--space-nav-icon-label);
+  --navigation-header-height: var(--size-52);
+  --nav-header-icon: var(--size-24);
+  --skeleton-text-radius: var(--radius-xs);
+  --skeleton-text-height: var(--size-12);
+  --skeleton-heading-height: var(--size-20);
+  --progress-height: var(--size-4);
+  --loading-delay: var(--duration-display-loading-delay);
+  --context-radius: var(--radius-role-control);
+  --context-padding: var(--space-12);
+
+  /* ---------- compatibility aliases for existing Design Center names ---------- */
+  --border-width-default: var(--border-width-1);
+  --border-width-selected: var(--border-width-2);
+  --border-width-focus: var(--border-width-2);
+  --elevation-none: var(--shadow-none);
+  --elevation-low: var(--shadow-low);
+  --elevation-medium: var(--shadow-medium);
+  --elevation-high: var(--shadow-high);
+  --duration-instant: var(--duration-instant);
+  --duration-micro: var(--duration-micro);
+  --duration-selection: var(--motion-selection);
+  --duration-fast: var(--duration-fast);
+  --duration-standard: var(--duration-standard);
+  --duration-medium: var(--duration-medium);
+  --duration-extended: var(--duration-extended);
+  --duration-toast: var(--duration-display-toast);
+  --screen-margin: var(--layout-margin-standard);
+  --grid-gutter: var(--layout-gutter-mobile);
+  --touch-target-min: var(--touch-target);
+  --icon-stroke-default: var(--icon-stroke);
+  --content-max-auth: var(--layout-content-auth);
+  --content-max-form: var(--layout-content-form);
+  --content-max-booking: var(--layout-content-booking);
+  --content-max-reading: var(--layout-content-reading);
+  --content-max-wide: var(--layout-content-wide);
+  --motion-instant: var(--duration-instant);
+  --motion-micro: var(--duration-micro);
+  --motion-fast: var(--duration-fast);
+  --motion-standard: var(--duration-standard);
+  --motion-medium: var(--duration-medium);
+  --motion-extended: var(--duration-extended);
+  --focus-width: var(--focus-width);
+  --focus-offset: var(--focus-offset);
+  --surface-scrim-opacity: var(--opacity-scrim);
+}
+
+/* Responsive screen margin (Ch04 §20.4, provisional). Media queries cannot read custom properties, so breakpoint values are literal here. */
+:root { --layout-margin: var(--layout-margin-standard); --layout-gutter: var(--layout-gutter-mobile); }
+@media (max-width: 359.98px) { :root { --layout-margin: var(--layout-margin-narrow); } }
+@media (min-width: 600px) { :root { --layout-margin: var(--layout-margin-tablet); --layout-gutter: var(--layout-gutter-tablet); } }
+@media (min-width: 1200px) { :root { --layout-margin: var(--layout-margin-desktop); --layout-gutter: var(--layout-gutter-wide); } }
+
+/* Reduced motion (Ch07 §14.5): every transition duration becomes 0ms. Display timings (toast, spinner) are not transitions. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms;
+    --duration-fast: 0ms;
+    --duration-standard: 0ms;
+    --duration-medium: 0ms;
+    --duration-extended: 0ms;
+    --motion-selection: 0ms;
+  }
+}
